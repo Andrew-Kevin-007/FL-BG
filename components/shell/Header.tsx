@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ShopMenu from "@/components/shell/ShopMenu";
+import { SHOP_CATEGORIES } from "@/lib/data/shopNav";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -34,31 +36,13 @@ export default function Header() {
         <nav className="css-zaz9mi">
           <div className="css-mnifcz">
             <div data-at="mega-menu" className="css-1eixce1">
-              <div className="css-1twounz">
-                <a href="/shop/all" className="css-b3ywll">
-                  Category 1
-                </a>
-              </div>
-              <div className="css-1twounz">
-                <a href="/shop/all" className="css-b3ywll">
-                  Category 2
-                </a>
-              </div>
-              <div className="css-1twounz">
-                <a href="/shop/all" className="css-b3ywll">
-                  Category 3
-                </a>
-              </div>
-              <div className="css-1twounz">
-                <a href="/shop/all" className="css-b3ywll">
-                  Category 4
-                </a>
-              </div>
-              <div className="css-1twounz">
-                <a href="/shop/all" className="css-b3ywll">
-                  Category 5
-                </a>
-              </div>
+              {SHOP_CATEGORIES.map((c) => (
+                <div className="css-1twounz" key={c.label}>
+                  <a href={c.href} className="css-b3ywll">
+                    {c.label}
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
           <div className="css-1iriafd">
@@ -706,6 +690,7 @@ export default function Header() {
                 </span>
               </div>
             </div>
+            <ShopMenu />
           </div>
         </div>
       </div>

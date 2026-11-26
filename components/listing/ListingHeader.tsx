@@ -7,7 +7,8 @@ import { SORT_OPTIONS, type SortKey } from "@/lib/listing/filtering";
 interface ListingHeaderProps {
   title: string;
   count: number;
-  filtersOpen: boolean;
+  /** null = layout default: open on desktop, closed on phones. */
+  filtersChoice: boolean | null;
   onToggleFilters: () => void;
   sort: SortKey;
   onSort: (key: SortKey) => void;
@@ -15,7 +16,7 @@ interface ListingHeaderProps {
 
 const SLIDERS = ["M21 8.25H10m-5.25 0H3", "M7.5 6v0a2.25 2.25 0 100 4.5 2.25 2.25 0 000-4.5z", "M3 15.75h10.75m5 0H21", "M16.5 13.5v0a2.25 2.25 0 100 4.5 2.25 2.25 0 000-4.5z"];
 
-export default function ListingHeader({ title, count, filtersOpen, onToggleFilters, sort, onSort }: ListingHeaderProps) {
+export default function ListingHeader({ title, count, filtersChoice, onToggleFilters, sort, onSort }: ListingHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -42,8 +43,17 @@ export default function ListingHeader({ title, count, filtersOpen, onToggleFilte
         </span>
       </div>
       <div className="css-1sg2lsz">
-        <button className="css-19w2zr2" onClick={onToggleFilters} aria-expanded={filtersOpen}>
-          {filtersOpen ? "Hide Filters" : "Show Filters"}
+        <button className="css-19w2zr2" onClick={onToggleFilters}>
+          {filtersChoice === null ? (
+            <>
+              <span className="filters-label-desktop">Hide Filters</span>
+              <span className="filters-label-phone">Filter</span>
+            </>
+          ) : filtersChoice ? (
+            "Hide Filters"
+          ) : (
+            "Show Filters"
+          )}
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             {SLIDERS.map((d) => (
               <path key={d} stroke="#111111" strokeWidth="1.5" d={d} />

@@ -8,6 +8,7 @@ import { PRODUCTS, type Product } from "@/lib/data/products";
 import { emptyFilters, matches, sortProducts, type FilterState, type SortKey } from "@/lib/listing/filtering";
 
 const COLUMNS = 3;
+const PHONE_QUERY = "(max-width: 900px)";
 
 const toRows = (items: Product[]) =>
   Array.from({ length: Math.ceil(items.length / COLUMNS) }, (_, i) => items.slice(i * COLUMNS, (i + 1) * COLUMNS));
@@ -16,7 +17,10 @@ const toRows = (items: Product[]) =>
 export default function Listing({ title }: { title: string }) {
   const [filters, setFilters] = useState<FilterState>(emptyFilters);
   const [sort, setSort] = useState<SortKey>("featured");
-  const [filtersOpen, setFiltersOpen] = useState(true);
+  /** null = layout default (open on desktop, closed on phones, decided in CSS); boolean = the shopper's choice. */
+  const [filtersChoice, setFiltersChoice] = useState<boolean | null>(null);
+  // From the default, the visible state is "open" on desktop and "closed" on phones; flip that.
+  const toggleFilters = () => setFiltersChoice((c) => (c === null ? window.matchMedia(PHONE_QUERY).matches : !c));
 
   const visible = useMemo(() => sortProducts(PRODUCTS.filter((p) => matches(p, filters)), sort), [filters, sort]);
   const reset = () => setFilters(emptyFilters());
@@ -28,14 +32,14 @@ export default function Listing({ title }: { title: string }) {
           <ListingHeader
             title={title}
             count={visible.length}
-            filtersOpen={filtersOpen}
-            onToggleFilters={() => setFiltersOpen((o) => !o)}
+            filtersChoice={filtersChoice}
+            onToggleFilters={toggleFilters}
             sort={sort}
             onSort={setSort}
           />
           <div className="css-1cnvn0h">
-            <div className="css-19ez353">
-              {filtersOpen && <FilterSidebar filters={filters} onChange={setFilters} onReset={reset} />}
+            <div className={`css-19ez353${filtersChoice === null ? " filters-default" : ""}`}>
+              {filtersChoice !== false && <FilterSidebar filters={filters} onChange={setFilters} onReset={reset} />}
               <div className="css-1jumelo">
                 <div className="css-1k7lvc4">
                   <div className="css-1ago99h">

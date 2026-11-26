@@ -6,6 +6,7 @@ import "@/styles/reconstructed.css";
 import "@/styles/interactions.css";
 import "@/styles/listing.css";
 import "@/styles/utilities.css";
+import "@/styles/shop-responsive.css";
 
 export const metadata: Metadata = {
   title: { default: BRAND.name, template: `%s | ${BRAND.name}` },
