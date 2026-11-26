@@ -6,18 +6,18 @@ export default function Footer() {
       <div className="css-1prk4he">
         <div className="css-sjnp57">
           <span>
-            {"© 2026 Your Brand. All rights reserved"}
+            {"© 2026 Blossom. All rights reserved"}
           </span>
-          <a href="/help#terms">
+          <a href="/shop/help#terms">
             Terms of Use
           </a>
-          <a href="/help#privacy">
+          <a href="/shop/help#privacy">
             Privacy Policy
           </a>
           <a href="/about">
             About
           </a>
-          <a href="/help">
+          <a href="/shop/help">
             Customer care
           </a>
         </div>

@@ -16,7 +16,7 @@ export default function Hero() {
                   Supporting text goes here.
                 </p>
                 <div className="css-cuz17n">
-                  <a href="/shop" target="_self" aria-label="Shop" className="css-153hd7z">
+                  <a href="/shop/all" target="_self" aria-label="Shop" className="css-153hd7z">
                     Shop
                   </a>
                 </div>
@@ -42,10 +42,10 @@ export default function Hero() {
                   Supporting text goes here.
                 </p>
                 <div className="css-cuz17n">
-                  <a href="/shop" target="_self" aria-label="Shop" className="css-153hd7z">
+                  <a href="/shop/all" target="_self" aria-label="Shop" className="css-153hd7z">
                     Shop
                   </a>
-                  <a href="/shop" aria-label="Watch" className="css-153hd7z">
+                  <a href="/shop/all" aria-label="Watch" className="css-153hd7z">
                     Watch
                     <svg viewBox="0 0 24 24" fill="none">
                       <path fill="currentColor" fillRule="evenodd" d="M19.314 11.35L6.367 3.877a.75.75 0 00-1.125.65v14.949a.75.75 0 001.125.649l12.947-7.474a.75.75 0 000-1.3z" clipRule="evenodd" />
@@ -74,10 +74,10 @@ export default function Hero() {
                   Supporting text goes here.
                 </p>
                 <div className="css-cuz17n">
-                  <a href="/shop" target="_self" aria-label="Shop" className="css-153hd7z">
+                  <a href="/shop/all" target="_self" aria-label="Shop" className="css-153hd7z">
                     Shop
                   </a>
-                  <a href="/shop" aria-label="Watch" className="css-153hd7z">
+                  <a href="/shop/all" aria-label="Watch" className="css-153hd7z">
                     Watch
                     <svg viewBox="0 0 24 24" fill="none">
                       <path fill="currentColor" fillRule="evenodd" d="M19.314 11.35L6.367 3.877a.75.75 0 00-1.125.65v14.949a.75.75 0 001.125.649l12.947-7.474a.75.75 0 000-1.3z" clipRule="evenodd" />
@@ -100,7 +100,7 @@ export default function Hero() {
                   Supporting text goes here.
                 </p>
                 <div className="css-cuz17n">
-                  <a href="/shop" target="_self" aria-label="Shop" className="css-153hd7z">
+                  <a href="/shop/all" target="_self" aria-label="Shop" className="css-153hd7z">
                     Shop
                   </a>
                 </div>
@@ -120,7 +120,7 @@ export default function Hero() {
                   Supporting text goes here.
                 </p>
                 <div className="css-cuz17n">
-                  <a href="/shop" target="_self" aria-label="Shop" className="css-153hd7z">
+                  <a href="/shop/all" target="_self" aria-label="Shop" className="css-153hd7z">
                     Shop
                   </a>
                 </div>
@@ -140,10 +140,10 @@ export default function Hero() {
                   Supporting text goes here.
                 </p>
                 <div className="css-cuz17n">
-                  <a href="/shop" target="_self" aria-label="Shop" className="css-153hd7z">
+                  <a href="/shop/all" target="_self" aria-label="Shop" className="css-153hd7z">
                     Shop
                   </a>
-                  <a href="/shop" aria-label="Watch" className="css-153hd7z">
+                  <a href="/shop/all" aria-label="Watch" className="css-153hd7z">
                     Watch
                     <svg viewBox="0 0 24 24" fill="none">
                       <path fill="currentColor" fillRule="evenodd" d="M19.314 11.35L6.367 3.877a.75.75 0 00-1.125.65v14.949a.75.75 0 001.125.649l12.947-7.474a.75.75 0 000-1.3z" clipRule="evenodd" />

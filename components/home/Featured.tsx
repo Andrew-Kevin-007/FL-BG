@@ -26,7 +26,7 @@ export default function Featured() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-1sly8nn" id="6b03f0d9d3a14a5a9b992b28">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="600" height="583" />
                                   </a>
                                 </div>
@@ -50,7 +50,7 @@ export default function Featured() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-1sly8nn" id="6b03f17d17452e618996db28">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="600" height="583" />
                                   </a>
                                 </div>
@@ -74,7 +74,7 @@ export default function Featured() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-1sly8nn" id="6b03f22fa8bf93a4ec96dbc0">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="600" height="583" />
                                   </a>
                                 </div>
@@ -98,7 +98,7 @@ export default function Featured() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-1sly8nn" id="6b0843060bfbb947c44c3047">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="600" height="583" />
                                   </a>
                                 </div>

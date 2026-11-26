@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { FAQS, TOPICS } from "@/lib/data/help";
-import styles from "@/app/help/help.module.css";
+import styles from "@/app/shop/help/help.module.css";
 
 /** Search box, topic chips and accordion. Filters by text and by selected topic. */
 export default function FaqList() {

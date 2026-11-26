@@ -25,7 +25,7 @@ export default function ShelfDivider() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-43xnun" id="697b788b0a738c780ec0263f">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="1200" height="83" />
                                     </a>
                                   </div>

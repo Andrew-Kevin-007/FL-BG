@@ -26,7 +26,7 @@ export default function Banners() {
                                   <div className="card-view" />
                                   <div className="image-with-logo">
                                     <div className="image-wrapper css-1akg211" id="696dcd7768f2f25c4c8cd37d">
-                                      <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                      <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                         <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="1200" height="78" />
                                       </a>
                                     </div>
@@ -67,7 +67,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b1ae327dcc5499e457ee">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                     </a>
                                   </div>
@@ -91,7 +91,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1dk3obg" id="6b06b1e9a23c42bae672dd77">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="133" />
                                     </a>
                                   </div>
@@ -115,7 +115,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b209a01a921a9136d33b">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                     </a>
                                   </div>
@@ -139,7 +139,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b221cefc627e96deac0b">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                     </a>
                                   </div>
@@ -163,7 +163,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-xq1sqm" id="6b06b237327dcc5499e457f0">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="132" />
                                     </a>
                                   </div>
@@ -188,7 +188,7 @@ export default function Banners() {
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b250a23c42bae672dd7a">
                                     <div className="img-wrap">
-                                      <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                      <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                         <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                       </a>
                                     </div>
@@ -214,7 +214,7 @@ export default function Banners() {
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1dk3obg" id="6b06b262a01a921a9136d33d">
                                     <div className="img-wrap">
-                                      <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                      <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                         <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="133" />
                                       </a>
                                     </div>
@@ -240,7 +240,7 @@ export default function Banners() {
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1uvdp5r" id="6b06b276cefc627e96deac0e">
                                     <div className="img-wrap">
-                                      <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                      <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                         <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="124" />
                                       </a>
                                     </div>
@@ -281,7 +281,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b296a01a921a9136d33f">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                     </a>
                                   </div>
@@ -305,7 +305,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b2ab66b124501e15b717">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                     </a>
                                   </div>
@@ -329,7 +329,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b2f1327dcc5499e457f3">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                     </a>
                                   </div>
@@ -353,7 +353,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1dk3obg" id="6b06b317a23c42bae672dd7f">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="133" />
                                     </a>
                                   </div>
@@ -377,7 +377,7 @@ export default function Banners() {
                                 <div className="card-view" />
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b338a23c42bae672dd81">
-                                    <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                    <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                       <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                     </a>
                                   </div>
@@ -402,7 +402,7 @@ export default function Banners() {
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b34c5a26f14e1f2ce760">
                                     <div className="img-wrap">
-                                      <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                      <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                         <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                       </a>
                                     </div>
@@ -428,7 +428,7 @@ export default function Banners() {
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b36166b124501e15b735">
                                     <div className="img-wrap">
-                                      <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                      <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                         <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                       </a>
                                     </div>
@@ -454,7 +454,7 @@ export default function Banners() {
                                 <div className="image-with-logo">
                                   <div className="image-wrapper css-1an6s9b" id="6b06b380a23c42bae672dd84">
                                     <div className="img-wrap">
-                                      <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                      <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                         <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="150" height="123" />
                                       </a>
                                     </div>
@@ -498,7 +498,7 @@ export default function Banners() {
                                   <div className="card-view" />
                                   <div className="image-with-logo">
                                     <div className="image-wrapper css-2c3kua" id="696f4a053c89eb3824542aa9">
-                                      <a href="/shop" aria-label="  " className="css-1i82ydo">
+                                      <a href="/shop/all" aria-label="  " className="css-1i82ydo">
                                         <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="1200" height="70" />
                                       </a>
                                     </div>

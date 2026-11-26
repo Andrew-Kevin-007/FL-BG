@@ -34,7 +34,7 @@ export default function Trending() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6b03f47fa8bf93a4ec96dbc7">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="614" />
                                   </a>
                                 </div>
@@ -58,7 +58,7 @@ export default function Trending() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6afc214eb858ee865b8c7780">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="614" />
                                   </a>
                                 </div>
@@ -82,7 +82,7 @@ export default function Trending() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6b03f562f72519abbccfe8e4">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="614" />
                                   </a>
                                 </div>
@@ -106,7 +106,7 @@ export default function Trending() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6b03f5fd03f0694dd30e1700">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="614" />
                                   </a>
                                 </div>
@@ -130,7 +130,7 @@ export default function Trending() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6b03f66f17452e618996db2a">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="614" />
                                   </a>
                                 </div>
@@ -154,7 +154,7 @@ export default function Trending() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6b03f736f355c9317d753f8b">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="614" />
                                   </a>
                                 </div>

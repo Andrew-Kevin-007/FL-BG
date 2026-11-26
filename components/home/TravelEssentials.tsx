@@ -58,10 +58,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -125,10 +125,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -192,10 +192,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -259,10 +259,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -326,10 +326,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -393,10 +393,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -460,10 +460,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -524,10 +524,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -591,10 +591,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -658,10 +658,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -725,10 +725,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -792,10 +792,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -859,10 +859,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -923,10 +923,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -990,10 +990,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1057,10 +1057,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1124,10 +1124,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1188,10 +1188,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1255,10 +1255,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1322,10 +1322,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1389,10 +1389,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1456,10 +1456,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1523,10 +1523,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1590,10 +1590,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1657,10 +1657,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1721,10 +1721,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1788,10 +1788,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Brand name
                             </a>
                           </div>
@@ -1855,10 +1855,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1922,10 +1922,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>
@@ -1989,10 +1989,10 @@ export default function TravelEssentials() {
                         <div style={{"position": "relative", "display": "flex", "flexDirection": "column", "height": "108px", "cursor": "pointer"}}>
                           <div style={{"display": "flex", "height": "0px"}} />
                           <div className="css-p4alaj">
-                            <a href="/shop" aria-label="Product" className="css-19i6to5">
+                            <a href="/shop/all" aria-label="Product" className="css-19i6to5">
                               Brand name
                             </a>
-                            <a href="/shop" aria-label="Product" className="css-167fyow">
+                            <a href="/shop/all" aria-label="Product" className="css-167fyow">
                               Product description
                             </a>
                           </div>

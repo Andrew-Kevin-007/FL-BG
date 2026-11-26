@@ -9,10 +9,10 @@ export default function TopBar() {
           <div className="css-d3b20h">
             Announcement text goes here.
             <div className="css-i4lz3h">
-              <a href="/shop" color="#111111" aria-label="" className="css-z8kjur">
+              <a href="/shop/all" color="#111111" aria-label="" className="css-z8kjur">
                 Download Now
               </a>
-              <a href="/help#terms" color="#111111" aria-label="" className="css-z8kjur">
+              <a href="/shop/help#terms" color="#111111" aria-label="" className="css-z8kjur">
                 T&Cs
               </a>
             </div>

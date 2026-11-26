@@ -30,9 +30,9 @@ export default async function ProductPage({ params }: { params: Params }) {
   return (
     <main tabIndex={-1} id="mainContent" className={styles.page}>
       <nav className={styles.crumbs} aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <Link href="/shop">Home</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/shop">Shop</Link>
+        <Link href="/shop/all">Shop</Link>
         <span aria-hidden="true">/</span>
         <span>{product.name}</span>
       </nav>

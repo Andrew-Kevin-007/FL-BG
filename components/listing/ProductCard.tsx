@@ -39,7 +39,7 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <div className="css-dy3i81">
       <div className="css-1a8n5un">
-        <a href={`/product/${product.slug}`} aria-labelledby={`${titleId} ${subId}`} className="css-1o8jw7q">
+        <a href={`/shop/product/${product.slug}`} aria-labelledby={`${titleId} ${subId}`} className="css-1o8jw7q">
           <div className="css-1wz6xkv">
             <Placeholder width={357} height={357} className="plp-mweb-img css-1wobb2e" />
             <div className="css-1u8c6un" data-at="wishlist-icon" role="button" aria-label="Add to wishlist">

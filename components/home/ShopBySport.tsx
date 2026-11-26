@@ -34,7 +34,7 @@ export default function ShopBySport() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6a54bf598cf1343507837df7">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="625" />
                                   </a>
                                 </div>
@@ -74,7 +74,7 @@ export default function ShopBySport() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6a54bfafcbdc542bab0d5553">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="625" />
                                   </a>
                                 </div>
@@ -114,7 +114,7 @@ export default function ShopBySport() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6a54bffe8cf1343507837dfc">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="625" />
                                   </a>
                                 </div>
@@ -154,7 +154,7 @@ export default function ShopBySport() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6a54c04bcbdc542bab0d555a">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="625" />
                                   </a>
                                 </div>
@@ -194,7 +194,7 @@ export default function ShopBySport() {
                               <div className="card-view" />
                               <div className="image-with-logo">
                                 <div className="image-wrapper css-wtu4tf" id="6a54c0a88cf1343507837e00">
-                                  <a href="/shop" aria-label="Banner" className="css-1i82ydo">
+                                  <a href="/shop/all" aria-label="Banner" className="css-1i82ydo">
                                     <img src="/placeholder.svg" alt="Placeholder" loading="eager" width="500" height="625" />
                                   </a>
                                 </div>
