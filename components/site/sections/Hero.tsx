@@ -1,42 +1,36 @@
 import Link from "next/link";
 import Placeholder from "@/components/ui/Placeholder";
-import { HERO, STATS } from "@/lib/content/site";
+import { HOME } from "@/lib/content/site";
 import s from "./sections.module.css";
 
-/** Opening: promise, two calls to action, wide photo, proof numbers. */
+/** Home opening: the brand image first, then one statement and the two main doors. */
 export default function Hero() {
-  return (
-    <>
-      <section className={`${s.wrap} ${s.hero}`} aria-labelledby="hero-heading">
-        <p className={s.eyebrow}>{HERO.eyebrow}</p>
-        <h1 id="hero-heading" className={s.headline}>
-          {HERO.headline}
-        </h1>
-        <div className={s.heroFoot}>
-          <p className={s.heroLede}>{HERO.lede}</p>
-          <div className={s.pills}>
-            <Link href="/#book" className={s.pill}>
-              Book a meeting
-            </Link>
-            <Link href="/shop" className={`${s.pill} ${s.pillGhost}`}>
-              Shop online
-            </Link>
-          </div>
-        </div>
-      </section>
+  const { eyebrow, headline, lede } = HOME.hero;
 
+  return (
+    <section className={s.homeHero} aria-labelledby="hero-heading">
       <div className={s.wrap}>
         <Placeholder className={s.heroMedia} />
       </div>
-
-      <section className={`${s.wrap} ${s.stats}`} aria-label="By the numbers">
-        {STATS.map((st) => (
-          <div className={s.stat} key={st.label}>
-            <strong>{st.value}</strong>
-            <span>{st.label}</span>
+      <div className={`${s.wrap} ${s.heroText}`}>
+        <div>
+          <p className={s.eyebrow}>{eyebrow}</p>
+          <h1 id="hero-heading" className={s.headline}>
+            {headline}
+          </h1>
+        </div>
+        <div className={s.heroSide}>
+          <p className={s.heroLede}>{lede}</p>
+          <div className={s.pills}>
+            <Link href="/shop" className={s.pill}>
+              Shop the collection
+            </Link>
+            <Link href="/partnerships" className={`${s.pill} ${s.pillGhost}`}>
+              Partner with us
+            </Link>
           </div>
-        ))}
-      </section>
-    </>
+        </div>
+      </div>
+    </section>
   );
 }

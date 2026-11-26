@@ -18,7 +18,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const product = getProduct((await params).slug);
-  return { title: product?.name ?? "Product" };
+  if (!product) return { title: "Product" };
+  return {
+    title: product.name,
+    description: `${product.name}: ${product.subtitle}. Available online from Blossom.`,
+    alternates: { canonical: `/shop/product/${product.slug}` },
+  };
 }
 
 export default async function ProductPage({ params }: { params: Params }) {

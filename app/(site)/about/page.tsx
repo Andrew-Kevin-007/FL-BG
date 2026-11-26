@@ -1,27 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CtaBand from "@/components/site/sections/CtaBand";
+import Founders from "@/components/site/sections/Founders";
+import Process from "@/components/site/sections/Process";
+import StatsRow from "@/components/site/sections/StatsRow";
 import Placeholder from "@/components/ui/Placeholder";
 import { BRAND } from "@/lib/brand";
-import { ABOUT, STATS, STEPS } from "@/lib/content/site";
+import { ABOUT } from "@/lib/content/site";
 import styles from "./about.module.css";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description: `The story, founders and craft behind ${BRAND.name}, a clothing brand from ${BRAND.city}, ${BRAND.region}.`,
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
   return (
     <main tabIndex={-1} id="mainContent" className={styles.page}>
       <section className={`${styles.wrap} ${styles.hero}`}>
         <p className={styles.eyebrow}>About {BRAND.name}</p>
-        <h1 className={styles.headline}>{ABOUT.headline}</h1>
-        <p className={styles.lede}>{ABOUT.lede}</p>
-        <Link href="/#book" className={styles.pill}>
-          Book a meeting
+        <h1 className={styles.headline}>{ABOUT.hero.headline}</h1>
+        <p className={styles.lede}>{ABOUT.hero.lede}</p>
+        <Link href="/shop" className={styles.pill}>
+          Shop the collection
         </Link>
       </section>
 
       <div className={styles.wrap}>
         <Placeholder className={styles.media} />
       </div>
+
+      <Founders />
 
       <section className={`${styles.wrap} ${styles.split}`}>
         <h2 className={styles.h2}>Our story</h2>
@@ -42,33 +52,11 @@ export default function AboutPage() {
         ))}
       </section>
 
-      <section className={`${styles.wrap} ${styles.stats}`} aria-label="By the numbers">
-        {STATS.map((s) => (
-          <div className={styles.stat} key={s.label}>
-            <strong>{s.value}</strong>
-            <span>{s.label}</span>
-          </div>
-        ))}
-      </section>
+      <StatsRow />
 
-      <section className={`${styles.wrap} ${styles.steps}`} aria-label="Inside our unit">
-        {STEPS.map((s) => (
-          <div className={styles.step} key={s.title}>
-            <Placeholder />
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </div>
-        ))}
-      </section>
+      <Process id="craft" eyebrow="Inside our unit" headline="Every piece passes through four hands." steps={ABOUT.craft} />
 
-      <section className={styles.cta}>
-        <div className={styles.wrap}>
-          <h2>Your next uniform order starts with one conversation.</h2>
-          <Link href="/#book" className={`${styles.pill} ${styles.pillLight}`}>
-            Book a meeting
-          </Link>
-        </div>
-      </section>
+      <CtaBand headline="Dressing a school, team or organisation?" cta="Explore partnerships" href="/partnerships" />
     </main>
   );
 }

@@ -1,24 +1,27 @@
 import { BRAND } from "@/lib/brand";
+import { CONTACT } from "@/lib/content/site";
 import s from "./sections.module.css";
 
-/** Booking (Calendly inline) and direct contact. Shows a placeholder panel until the Calendly link is set. */
+/** Contact page body: direct contact details beside the Calendly scheduler.
+ *  Shows a placeholder panel until the Calendly link is set in lib/brand.ts. */
 export default function BookMeeting() {
   const calendlySrc = BRAND.calendlyUrl ? `${BRAND.calendlyUrl}?hide_gdpr_banner=1` : "";
   const contacts = [
     { label: "Phone", value: BRAND.phone, href: `tel:${BRAND.phone.replace(/\s/g, "")}` },
     { label: "WhatsApp", value: "Message us", href: `https://wa.me/${BRAND.whatsapp}` },
     { label: "Email", value: BRAND.email, href: `mailto:${BRAND.email}` },
+    { label: "Visit", value: BRAND.address, href: `https://maps.google.com/?q=${encodeURIComponent(BRAND.address)}` },
   ];
 
   return (
-    <section id="book" className={`${s.wrap} ${s.section}`} aria-labelledby="book-heading">
+    <section className={`${s.wrap} ${s.pageHero}`} aria-labelledby="page-heading">
       <div className={s.book}>
-        <div id="contact">
-          <p className={s.eyebrow}>Book a meeting</p>
-          <h2 id="book-heading" className={s.h2}>
-            Let’s talk about your next uniform order.
-          </h2>
-          <p className={s.lead}>Pick a time that suits you. We come to your institution with fabric samples and a sample set.</p>
+        <div>
+          <p className={s.eyebrow}>Contact</p>
+          <h1 id="page-heading" className={s.headline}>
+            {CONTACT.headline}
+          </h1>
+          <p className={s.heroLede}>{CONTACT.lede}</p>
           <ul className={s.contactList}>
             {contacts.map((c) => (
               <li key={c.label}>
@@ -29,14 +32,12 @@ export default function BookMeeting() {
               </li>
             ))}
             <li>
-              <span>Visit</span>
-              <a href={`https://maps.google.com/?q=${encodeURIComponent(BRAND.address)}`} target="_blank" rel="noopener noreferrer">
-                {BRAND.address}
-              </a>
+              <span>Hours</span>
+              <span className={s.contactValue}>{CONTACT.hours}</span>
             </li>
           </ul>
           {BRAND.profilePdf && (
-            <p style={{ marginTop: "2rem" }}>
+            <p className={s.profileLink}>
               <a href={BRAND.profilePdf} className={`${s.pill} ${s.pillGhost}`} download>
                 Download company profile
               </a>
@@ -44,14 +45,16 @@ export default function BookMeeting() {
           )}
         </div>
 
-        {calendlySrc ? (
-          <iframe className={s.calendar} src={calendlySrc} title={`Book a meeting with ${BRAND.name}`} loading="lazy" />
-        ) : (
-          <div className={s.calendarEmpty} role="note">
-            <strong>Booking calendar</strong>
-            <span>The Calendly scheduler appears here once the link is added in lib/brand.ts.</span>
-          </div>
-        )}
+        <div id="book">
+          {calendlySrc ? (
+            <iframe className={s.calendar} src={calendlySrc} title={`Book a meeting with ${BRAND.name}`} loading="lazy" />
+          ) : (
+            <div className={s.calendarEmpty} role="note">
+              <strong>Book a meeting</strong>
+              <span>The Calendly scheduler appears here once the link is added in lib/brand.ts.</span>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

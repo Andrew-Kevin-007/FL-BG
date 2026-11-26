@@ -1,20 +1,27 @@
-import { STEPS } from "@/lib/content/site";
+import type { Step } from "@/lib/content/site";
 import s from "./sections.module.css";
 
-/** How we work: four numbered steps, from measurement to delivery. */
-export default function Process() {
+type Props = {
+  id: string;
+  eyebrow: string;
+  headline: string;
+  steps: Step[];
+};
+
+/** Numbered steps with a rule above each (used for the partnership process and the craft). */
+export default function Process({ id, eyebrow, headline, steps }: Props) {
   return (
-    <section id="process" className={`${s.wrap} ${s.section}`} aria-labelledby="process-heading">
+    <section id={id} className={`${s.wrap} ${s.section}`} aria-labelledby={`${id}-heading`}>
       <div className={s.head}>
         <div>
-          <p className={s.eyebrow}>How we work</p>
-          <h2 id="process-heading" className={s.h2}>
-            Four steps. One date you can plan around.
+          <p className={s.eyebrow}>{eyebrow}</p>
+          <h2 id={`${id}-heading`} className={s.h2}>
+            {headline}
           </h2>
         </div>
       </div>
       <ol className={s.steps}>
-        {STEPS.map((st, i) => (
+        {steps.map((st, i) => (
           <li className={s.step} key={st.title}>
             <span className={s.num}>0{i + 1}</span>
             <h3>{st.title}</h3>

@@ -3,7 +3,11 @@ export interface Brand {
   name: string;
   tagline: string;
   description: string;
+  /** Public site address, used for canonical links, the sitemap and search markup. */
+  siteUrl: string;
+  founded: string;
   city: string;
+  region: string;
   phone: string;
   whatsapp: string;
   email: string;
@@ -12,19 +16,26 @@ export interface Brand {
   calendlyUrl: string;
   /** Company profile PDF in /public. Empty = button hidden. */
   profilePdf: string;
+  /** Official social profiles (Instagram, Facebook, LinkedIn...). Feeds search markup too. */
+  socials: { label: string; href: string }[];
 }
 
 export const BRAND: Brand = {
   name: "Blossom",
-  tagline: "Uniforms and clothing, made with care.",
-  description: "Blossom makes school uniforms, sports kits and everyday clothing, supplied directly to institutions and sold online.",
+  tagline: "Clothing made to be lived in.",
+  description:
+    "Blossom is a clothing brand from Tamil Nadu. Shop our collection online, or partner with us to dress your school, college, team or organisation.",
+  siteUrl: "https://www.example.com",
+  founded: "[Year]",
   city: "Dindigul",
+  region: "Tamil Nadu",
   phone: "+91 00000 00000",
   whatsapp: "910000000000",
   email: "hello@example.com",
   address: "Street, area, Dindigul, Tamil Nadu 000000",
   calendlyUrl: "",
   profilePdf: "",
+  socials: [],
 };
 
 export interface NavLink {
@@ -32,10 +43,10 @@ export interface NavLink {
   href: string;
 }
 
+/** Main navigation: real pages only (they become search-result sitelinks). */
 export const SITE_NAV: NavLink[] = [
+  { label: "Shop", href: "/shop" },
+  { label: "Partnerships", href: "/partnerships" },
   { label: "About", href: "/about" },
-  { label: "What we make", href: "/#make" },
-  { label: "How we work", href: "/#process" },
-  { label: "Institutions", href: "/#institutions" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];

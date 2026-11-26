@@ -1,19 +1,16 @@
-import { INSTITUTIONS, type Institution } from "@/lib/content/site";
+import { INSTITUTIONS } from "@/lib/content/site";
+import { swatch } from "./swatch";
 import s from "./sections.module.css";
 
-/** A fabric-like swatch in the institution's two uniform colours. Crests are never shown. */
-function swatch([a, b]: Institution["colours"]): string {
-  return `repeating-linear-gradient(135deg, ${a} 0 14px, ${b} 14px 18px, ${a} 18px 32px)`;
-}
-
+/** Partner wall: each partner as a swatch of its colours, with its name. */
 export default function Institutions() {
   return (
-    <section id="institutions" className={`${s.wrap} ${s.section}`} aria-labelledby="institutions-heading">
+    <section id="partners" className={`${s.wrap} ${s.section}`} aria-labelledby="partners-wall-heading">
       <div className={s.head}>
         <div>
-          <p className={s.eyebrow}>Institutions we serve</p>
-          <h2 id="institutions-heading" className={s.h2}>
-            Trusted by schools and colleges across the region.
+          <p className={s.eyebrow}>Our partners</p>
+          <h2 id="partners-wall-heading" className={s.h2}>
+            Trusted across the region.
           </h2>
         </div>
       </div>

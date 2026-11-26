@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { BRAND, SITE_NAV } from "@/lib/brand";
 import styles from "./site.module.css";
 
-/** Pitch-site header: wordmark, section links, shop link and the booking call to action. */
+/** Site header: wordmark, links to the real pages, and the booking call to action. */
 export default function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
   const close = () => setIsOpen(false);
 
   return (
@@ -20,20 +22,14 @@ export default function SiteHeader() {
 
         <nav aria-label="Main" className={`${styles.nav}${isOpen ? ` ${styles.navOpen}` : ""}`}>
           {SITE_NAV.map((l) => (
-            <Link key={l.href} href={l.href} onClick={close}>
+            <Link key={l.href} href={l.href} onClick={close} aria-current={pathname === l.href ? "page" : undefined}>
               {l.label}
             </Link>
           ))}
-          <Link href="/shop" className={styles.navShop} onClick={close}>
-            Shop online
-          </Link>
         </nav>
 
         <div className={styles.actions}>
-          <Link href="/shop" className={styles.shopLink}>
-            Shop online
-          </Link>
-          <Link href="/#book" className={styles.pill}>
+          <Link href="/contact" className={styles.pill}>
             Book a meeting
           </Link>
           <button

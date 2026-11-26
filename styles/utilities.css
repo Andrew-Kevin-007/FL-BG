@@ -11,3 +11,6 @@
   --gutter:3rem;
 }
 @media (max-width:900px){:root{--gutter:1.5rem;}}
+
+/* Site pages (Blossom front door) */
+.site-main{background:#fff;color:var(--ink);font-family:var(--font-text);}

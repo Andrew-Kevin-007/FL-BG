@@ -3,7 +3,11 @@ import ContactForm from "@/components/help/ContactForm";
 import FaqList from "@/components/help/FaqList";
 import styles from "./help.module.css";
 
-export const metadata: Metadata = { title: "Customer care" };
+export const metadata: Metadata = {
+  title: "Customer care",
+  description: "Orders, delivery, returns, sizing and payment help from the Blossom team.",
+  alternates: { canonical: "/shop/help" },
+};
 
 const CHANNELS = [
   { title: "Chat", text: "Talk to a person, usually within a few minutes.", detail: "Mon-Sat, 9:00-18:00" },
@@ -44,6 +48,10 @@ export default function HelpPage() {
         </section>
 
         <section className={`${styles.section} ${styles.bottom}`} aria-label="Policies">
+          <div className={styles.policy} id="returns">
+            <h3>Delivery and returns</h3>
+            <p>Replace with the delivery areas and times, shipping charges, and how and when a customer can return or exchange an item.</p>
+          </div>
           <div className={styles.policy} id="terms">
             <h3>Terms of use</h3>
             <p>Replace with the terms of use. State who the terms apply to, what the customer agrees to and how changes are communicated.</p>

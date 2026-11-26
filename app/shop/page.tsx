@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Banners from "@/components/home/Banners";
 import Featured from "@/components/home/Featured";
 import Hero from "@/components/home/Hero";
@@ -6,6 +7,13 @@ import ShelfDivider from "@/components/home/ShelfDivider";
 import ShopBySport from "@/components/home/ShopBySport";
 import TravelEssentials from "@/components/home/TravelEssentials";
 import Trending from "@/components/home/Trending";
+import { BRAND } from "@/lib/brand";
+
+export const metadata: Metadata = {
+  title: "Shop",
+  description: `Shop the ${BRAND.name} collection online: everyday clothing, uniforms and kits, delivered to your door.`,
+  alternates: { canonical: "/shop" },
+};
 
 export default function Home() {
   return (

@@ -1,10 +1,12 @@
+import OrganizationJsonLd from "@/components/site/OrganizationJsonLd";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 
-/** Pitch-site shell: the face institutions see. No cart, no prices. */
+/** Site shell (home, partnerships, about, contact). No cart, no prices in the header. */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <OrganizationJsonLd />
       <SiteHeader />
       {children}
       <SiteFooter />

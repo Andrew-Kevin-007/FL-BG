@@ -3,7 +3,7 @@ import s from "./sections.module.css";
 
 export default function Testimonials() {
   return (
-    <section className={`${s.wrap} ${s.section}`} aria-labelledby="voices-heading" style={{ paddingTop: 0 }}>
+    <section className={`${s.wrap} ${s.section} ${s.sectionTight}`} aria-labelledby="voices-heading">
       <p id="voices-heading" className={s.eyebrow}>
         In their words
       </p>

@@ -9,8 +9,12 @@ import "@/styles/utilities.css";
 import "@/styles/shop-responsive.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(BRAND.siteUrl),
   title: { default: BRAND.name, template: `%s | ${BRAND.name}` },
   description: BRAND.description,
+  applicationName: BRAND.name,
+  openGraph: { type: "website", siteName: BRAND.name, locale: "en_IN" },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
