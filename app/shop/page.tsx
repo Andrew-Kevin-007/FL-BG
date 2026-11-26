@@ -1,6 +1,7 @@
 import Banners from "@/components/home/Banners";
 import Featured from "@/components/home/Featured";
 import Hero from "@/components/home/Hero";
+import HomeBehaviors from "@/components/home/HomeBehaviors";
 import ShelfDivider from "@/components/home/ShelfDivider";
 import ShopBySport from "@/components/home/ShopBySport";
 import TravelEssentials from "@/components/home/TravelEssentials";
@@ -20,6 +21,7 @@ export default function Home() {
       </div>
       <div className="css-0" />
       <Banners />
+      <HomeBehaviors />
     </main>
   );
 }
