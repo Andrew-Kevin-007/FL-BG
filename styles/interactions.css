@@ -1,0 +1,29 @@
+
+/* ---- interaction layer ---- */
+.css-1sqetoh{position:sticky;top:0;transition:box-shadow .2s ease;}
+.css-1sqetoh.is-stuck{box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.06);}
+/* mega menu */
+.css-1iriafd{pointer-events:none;}
+.css-1iriafd.mm-open{height:auto !important;opacity:1 !important;transform:none !important;pointer-events:auto;box-shadow:0 12px 24px rgba(0,0,0,.08);}
+.css-1iriafd.mm-open .css-1h5u6ki{opacity:1 !important;transform:none !important;}
+.css-1twounz.mm-active::after{content:"";position:absolute;bottom:16px;left:12px;right:12px;height:2px;background:#111111;}
+/* shelf arrows */
+.css-1ojspo7.css-1ojspo7,.css-33o18z.css-33o18z{background-color:#FFFFFF;background-position:center;background-repeat:no-repeat;background-size:24px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.14);transition:background-color .15s ease,box-shadow .15s ease;}
+.css-1ojspo7.css-1ojspo7{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5'%3E%3Cpath d='M8.474 18.966L15.44 12 8.474 5.033'/%3E%3C/svg%3E");}
+.css-33o18z.css-33o18z{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5'%3E%3Cpath d='M15.525 18.966L8.558 12l6.967-6.967'/%3E%3C/svg%3E");}
+.css-1ojspo7.css-1ojspo7:hover,.css-33o18z.css-33o18z:hover{background-color:#E5E5E5;}
+.tpl-prev{right:auto !important;left:48px;}
+.css-1mi6w3,.css-16ajtdd{transition:opacity .2s ease;}
+.disable-scrollbars,.css-1ragp37{overflow-x:auto !important;scroll-snap-type:x proximity;overscroll-behavior-x:contain;cursor:grab;}
+.disable-scrollbars.is-dragging,.css-1ragp37.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none;}
+.disable-scrollbars > *,.css-1ragp37 .css-ozrqkj{scroll-snap-align:start;}
+.disable-scrollbars img,.css-1ragp37 img{-webkit-user-drag:none;user-select:none;}
+/* hero */
+[aria-label="Auto-play carousel"]{outline:none;}
+[aria-label="Auto-play carousel"]:focus-visible{outline:2px solid #111111;outline-offset:-4px;}
+.css-1pr4nw9 span{cursor:pointer;}
+/* wishlist heart on product cards */
+.wishlist.nf-wishlist{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5'%3E%3Cpath d='M16.794 3.75c1.324 0 2.568.516 3.504 1.451a4.96 4.96 0 010 7.008L12 20.508l-8.299-8.299a4.96 4.96 0 010-7.008A4.94 4.94 0 017.5 3.75c1.324 0 2.568.516 3.504 1.451l.996.995.996-.995a4.94 4.94 0 013.798-1.451z'/%3E%3C/svg%3E") center/22px no-repeat;border-radius:50%;cursor:pointer;}
+.wishlist.nf-wishlist.is-on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23111111' stroke='%23111111' stroke-width='1.5'%3E%3Cpath d='M16.794 3.75c1.324 0 2.568.516 3.504 1.451a4.96 4.96 0 010 7.008L12 20.508l-8.299-8.299a4.96 4.96 0 010-7.008A4.94 4.94 0 017.5 3.75c1.324 0 2.568.516 3.504 1.451l.996.995.996-.995a4.94 4.94 0 013.798-1.451z'/%3E%3C/svg%3E");}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px solid #111111;outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition-duration:.01ms !important;}}

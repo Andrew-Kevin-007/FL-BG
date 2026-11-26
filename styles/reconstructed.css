@@ -1,0 +1,17 @@
+
+/* ---- rules the saved page did not contain (emotion inserted them at runtime) ---- */
+a{color:inherit;}
+body{margin:0;font-family:var(--brand-font),Helvetica,Arial,sans-serif;}
+.css-1sqetoh{position:relative;z-index:1000;}
+.css-1gqk4tr{display:flex;}
+.css-1kzyaz1,.css-1dza2f3{display:block;width:100%;height:auto;}
+.css-aa2rd6,.css-fdfc2h,.css-uvmg7p{position:relative;width:100%;}
+.css-v3w3sm,.css-trx0qc,.css-1q1r7hk{width:100%;}
+.css-6tvebc,.css-ubid0{display:flex;flex-direction:row;width:100%;}
+.css-ypqnl2{flex:1 1 0;min-width:0;}
+.css-7wkphy{list-style:none;margin:0;padding:0;display:flex;}
+.css-1akg211,.css-1an6s9b,.css-1dk3obg,.css-xq1sqm,.css-1uvdp5r,.css-2c3kua{position:relative;width:100%;overflow:hidden;}
+.image-wrapper img{display:block;width:100%;height:auto;}
+/* video placeholder: same ratio as the image slides (1101x535) inside the original player wrapper */
+[data-vjs-player].video-js{position:relative;display:block;width:100% !important;max-width:100%;height:0 !important;padding-top:48.61% !important;}
+.video-js .tpl-media{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;}

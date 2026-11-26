@@ -1,0 +1,67 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import FilterSidebar from "./FilterSidebar";
+import ListingHeader from "./ListingHeader";
+import ProductCard from "./ProductCard";
+import { PRODUCTS, type Product } from "@/lib/data/products";
+import { emptyFilters, matches, sortProducts, type FilterState, type SortKey } from "@/lib/listing/filtering";
+
+const COLUMNS = 3;
+
+const toRows = (items: Product[]) =>
+  Array.from({ length: Math.ceil(items.length / COLUMNS) }, (_, i) => items.slice(i * COLUMNS, (i + 1) * COLUMNS));
+
+/** Collection page: header (count, filter toggle, sort), filter sidebar and 3-column grid. */
+export default function Listing({ title }: { title: string }) {
+  const [filters, setFilters] = useState<FilterState>(emptyFilters);
+  const [sort, setSort] = useState<SortKey>("featured");
+  const [filtersOpen, setFiltersOpen] = useState(true);
+
+  const visible = useMemo(() => sortProducts(PRODUCTS.filter((p) => matches(p, filters)), sort), [filters, sort]);
+  const reset = () => setFilters(emptyFilters());
+
+  return (
+    <main tabIndex={-1} id="mainContent" className="css-gbdqd8">
+      <div className="css-3mig4u">
+        <div className="css-s0azom">
+          <ListingHeader
+            title={title}
+            count={visible.length}
+            filtersOpen={filtersOpen}
+            onToggleFilters={() => setFiltersOpen((o) => !o)}
+            sort={sort}
+            onSort={setSort}
+          />
+          <div className="css-1cnvn0h">
+            <div className="css-19ez353">
+              {filtersOpen && <FilterSidebar filters={filters} onChange={setFilters} onReset={reset} />}
+              <div className="css-1jumelo">
+                <div className="css-1k7lvc4">
+                  <div className="css-1ago99h">
+                    {visible.length === 0 ? (
+                      <div className="listing-empty">
+                        <p>No products match these filters.</p>
+                        <button className="css-1rbp3h5" onClick={reset}>
+                          Reset filters
+                        </button>
+                      </div>
+                    ) : (
+                      toRows(visible).map((row) => (
+                        <div className="css-h5w17f" key={row[0].slug}>
+                          {row.map((p) => (
+                            <ProductCard key={p.slug} product={p} />
+                          ))}
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

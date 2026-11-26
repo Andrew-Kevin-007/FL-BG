@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ProductCard from "@/components/listing/ProductCard";
+import ProductDetail from "@/components/product/ProductDetail";
+import styles from "@/components/product/product.module.css";
+import Placeholder from "@/components/ui/Placeholder";
+import { getProduct, PRODUCTS } from "@/lib/data/products";
+
+const RELATED_COUNT = 4;
+const GALLERY = ["wide", "", "", "", ""] as const;
+
+type Params = Promise<{ slug: string }>;
+
+export function generateStaticParams() {
+  return PRODUCTS.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const product = getProduct((await params).slug);
+  return { title: product?.name ?? "Product" };
+}
+
+export default async function ProductPage({ params }: { params: Params }) {
+  const product = getProduct((await params).slug);
+  if (!product) notFound();
+
+  const related = PRODUCTS.filter((p) => p.slug !== product.slug && p.category === product.category).slice(0, RELATED_COUNT);
+
+  return (
+    <main tabIndex={-1} id="mainContent" className={styles.page}>
+      <nav className={styles.crumbs} aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/shop">Shop</Link>
+        <span aria-hidden="true">/</span>
+        <span>{product.name}</span>
+      </nav>
+
+      <div className={styles.layout}>
+        <div className={styles.gallery}>
+          {GALLERY.map((kind, i) => (
+            <Placeholder key={i} className={`${styles.shot}${kind === "wide" ? ` ${styles.shotWide}` : ""}`} />
+          ))}
+        </div>
+        <ProductDetail product={product} />
+      </div>
+
+      {related.length > 0 && (
+        <section className={styles.related} aria-label="You might also like">
+          <h2>You might also like</h2>
+          <div className={styles.relatedGrid}>
+            {related.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}

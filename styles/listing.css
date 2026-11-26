@@ -1,0 +1,42 @@
+/* Collection page: rules the saved page never contained, rebuilt by hand. */
+.css-xkuc06{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem 1rem;}
+.css-13ifhf1{display:flex;align-items:baseline;gap:0.5rem;}
+.css-19ez353{display:flex;align-items:flex-start;}
+.css-wsb7bf{box-sizing:border-box;width:288px;flex-shrink:0;padding-left:3rem;position:sticky;top:112px;max-height:calc(100vh - 128px);overflow-y:auto;scrollbar-width:thin;}
+.css-1cc9z67{padding:0.5rem 0 1rem;}
+.css-qzuxc3{padding:0.25rem 0 1.25rem;}
+
+/* filter sections */
+.css-oa9zzt .filter-body{padding-bottom:0.75rem;}
+.css-oa9zzt[data-collapsed="true"] .filter-body{display:none;}
+.css-oa9zzt .css-1i0igmr{width:24px;height:24px;transition:transform 0.2s ease;transform:rotate(180deg);}
+.css-oa9zzt[data-collapsed="true"] .css-1i0igmr{transform:none;}
+.css-4ujqbs.is-checked .css-1q6tc9l{background-color:#111111 !important;border-color:#111111 !important;}
+.css-4ujqbs.is-checked .css-s08zu8{opacity:1;}
+.css-ftywds{cursor:pointer;}
+.css-ftywds.is-selected{box-shadow:inset 0 0 0 1px #111111;}
+
+/* product cards */
+.css-1wobb2e{display:block;width:100%;height:auto;}
+.css-1do65pn{display:flex;justify-content:space-between;align-items:baseline;margin-top:0.5rem;}
+.css-6k8kzr{margin:0 0.5rem 0 0;font-size:1rem;font-weight:500;}
+.css-1iowrtp{margin:0;font-size:1rem;font-weight:400;color:#707072;text-decoration:line-through;}
+.css-1k77056{font-size:1rem;color:#007D48;}
+.css-1u8c6un{cursor:pointer;}
+
+/* sort menu + empty state */
+.sort-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;margin:0;padding:8px;list-style:none;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:20;}
+.sort-menu li{padding:0.5rem 0.75rem;border-radius:6px;cursor:pointer;}
+.sort-menu li:hover,.sort-menu li:focus-visible{background:#F5F5F5;}
+.sort-menu li[aria-selected="true"]{font-weight:500;}
+.listing-empty{padding:4rem 0;text-align:center;}
+.listing-empty p{margin:0 0 1.5rem;}
+
+@media (max-width:900px){
+  .css-xkuc06{padding:1rem 1.5rem;}
+  .css-19ez353{flex-direction:column;}
+  .css-wsb7bf{position:static;width:100%;max-height:none;padding:0 1.5rem;}
+  .css-18w1vjc{width:100%;}
+  .css-1jumelo{padding:1.5rem;}
+  .css-h5w17f{grid-template-columns:repeat(2,1fr);}
+}

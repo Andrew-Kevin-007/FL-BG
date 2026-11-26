@@ -1,0 +1,13 @@
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+[data-at="wishlist-icon"].is-on svg{fill:#111111;}
+:root{
+  --font-text:var(--brand-font),Helvetica,Arial,sans-serif;
+  --font-medium:var(--brand-font),var(--brand-font),Helvetica,Arial,sans-serif;
+  --font-display:var(--brand-font),var(--brand-font),Helvetica,Arial,sans-serif;
+  --ink:#111111;
+  --ink-muted:#707072;
+  --line:#E5E5E5;
+  --surface:#F5F5F5;
+  --gutter:3rem;
+}
+@media (max-width:900px){:root{--gutter:1.5rem;}}
