@@ -125,19 +125,19 @@ export const TESTIMONIALS: Testimonial[] = [
 /* ---------- About ---------- */
 
 export const ABOUT = {
-  intro: "Blossom began in Dindigul in 2012, when V. X. Samuel Selva Rajan opened a workshop to make uniforms. Today we make clothing for hospitals, workplaces, schools and sports teams, alongside the formal and casual shirts we make under our own label, KEECAT.",
+  intro: "Blossom began in a small Dindigul workshop, where V. X. Samuel Selva Rajan started making uniforms in 2012. Today the cloth leaving our workrooms takes many shapes. It becomes workwear for a long shift, a kit for the playing field or a shirt that carries our own label, KEECAT.",
   founders: [
     { name: "V. X. Samuel Selva Rajan", role: "Founder and proprietor", bio: "In 2012, V. X. Samuel Selva Rajan founded Blossom in Dindigul with five industrial sewing machines. Our early work was in uniforms. Orders from schools and colleges helped us grow, and making house T-shirts and track pants took us into knitting." },
   ] satisfies Founder[],
   work: {
-    lead: "A garment should hold up to the day it was made for.",
-    text: "That means room to move in a sports kit, workwear that holds up through a shift, and a shirt someone reaches for again. For institutional orders, we take measurements and make a sample so the people who will wear it can check the fit before we cut the full order.",
+    lead: "We think of cloth in motion.",
+    text: "A sleeve has to follow an arm as it reaches. A collar has to sit comfortably through a long day. We make a sample for each institutional order so the people who will wear it can feel how it fits before we cut the rest.",
   },
   people: {
-    text: "The women in our workrooms help turn those samples into the clothes people wear every day. Blossom also runs a free tailoring school where women learn to sew garments and check the finished work.",
+    text: "The women in our workrooms turn a fitted sample into clothes people wear day after day. At Blossom’s free tailoring school, women learn to sew a garment and look closely at the piece they’ve made.",
   },
   label: {
-    text: "We make KEECAT shirts for retailers across Tamil Nadu. Our ambition is to bring clothing made here to customers around the world. As we grow, we want that work to create more opportunities for people learning the trade close to home.",
+    text: "We want a shirt made in Tamil Nadu to feel at home anywhere. As we work to bring KEECAT beyond India, we want that growth to give more people here a chance to learn the trade.",
   },
   stats: [
     { value: "2012", label: "Founded in Dindigul" },
