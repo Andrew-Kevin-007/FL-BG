@@ -22,7 +22,8 @@
 .css-6k8kzr{margin:0 0.5rem 0 0;font-size:1rem;font-weight:500;}
 .css-1iowrtp{margin:0;font-size:1rem;font-weight:400;color:#707072;text-decoration:line-through;}
 .css-1k77056{font-size:1rem;color:#007D48;}
-.css-1u8c6un{cursor:pointer;}
+.css-1a8n5un{position:relative;}
+.css-1u8c6un{cursor:pointer;padding:0;border:0;background:transparent;}
 
 /* sort menu + empty state */
 .sort-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;margin:0;padding:8px;list-style:none;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:20;}

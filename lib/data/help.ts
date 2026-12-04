@@ -1,4 +1,4 @@
-/** Customer-care content. Replace the copy; the structure (topics -> questions) drives the page. */
+/** Questions about the services currently available in the shop. */
 export interface Faq {
   id: string;
   topic: string;
@@ -6,19 +6,35 @@ export interface Faq {
   answer: string;
 }
 
-export const TOPICS = ["Orders", "Shipping", "Returns", "Payments", "Sizing", "Account"] as const;
-
-const ANSWER = "Replace this with the real answer. Keep it short, specific and free of jargon, and link to the next step if there is one.";
+export const TOPICS = ["Shopping", "Delivery", "Returns", "Email updates", "Complaints"] as const;
 
 export const FAQS: Faq[] = [
-  { id: "o1", topic: "Orders", question: "How do I track my order?", answer: ANSWER },
-  { id: "o2", topic: "Orders", question: "Can I change or cancel an order?", answer: ANSWER },
-  { id: "s1", topic: "Shipping", question: "How long does delivery take?", answer: ANSWER },
-  { id: "s2", topic: "Shipping", question: "Do you ship internationally?", answer: ANSWER },
-  { id: "r1", topic: "Returns", question: "What is your returns policy?", answer: ANSWER },
-  { id: "r2", topic: "Returns", question: "How do I start a return or exchange?", answer: ANSWER },
-  { id: "p1", topic: "Payments", question: "Which payment methods do you accept?", answer: ANSWER },
-  { id: "p2", topic: "Payments", question: "When will I be charged?", answer: ANSWER },
-  { id: "z1", topic: "Sizing", question: "How do I find my size?", answer: ANSWER },
-  { id: "a1", topic: "Account", question: "How do I reset my password?", answer: ANSWER },
+  {
+    id: "wishlist", topic: "Shopping", question: "How is my wishlist different from my cart?",
+    answer: "Save a shirt to your wishlist to find it again. Add it to your cart to keep a particular size, colour and quantity. Both lists stay in this browser. Neither reserves stock or places an order.",
+  },
+  {
+    id: "payment", topic: "Shopping", question: "Can I place an order or pay here?",
+    answer: "The online shop currently offers catalogue browsing and a cart. Checkout and payment are closed. For an order you placed directly with Blossom, keep your quotation or invoice and use the seller contact on it.",
+  },
+  {
+    id: "delivery", topic: "Delivery", question: "When will my garments arrive, and what will delivery cost?",
+    answer: "For a direct purchase, check the delivery date, destination and charges in your written order. If any of these are missing, ask the seller to confirm them before paying. There is currently no online delivery tariff.",
+  },
+  {
+    id: "wrong-item", topic: "Returns", question: "I ordered a medium and received a small. What should I do?",
+    answer: "Keep the invoice and tell customer care which size you ordered, what arrived and whether you want a refund or the correct item. A photograph of the size label can help identify the error.",
+  },
+  {
+    id: "fit", topic: "Returns", question: "I received the size I ordered. Can I exchange it for a different fit?",
+    answer: "Check the exchange terms offered when you purchased. If the seller supplied the agreed garment and measurements, a change of fit depends on that offer. If the label or measurements differ from what was promised, tell customer care about the discrepancy.",
+  },
+  {
+    id: "stock", topic: "Email updates", question: "Can I hear when my size is back?",
+    answer: "When alerts are available for an item, use its stock-alert form and choose the unavailable size. A stock alert is separate from seasonal product emails. You can request either without opening an account.",
+  },
+  {
+    id: "complaint", topic: "Complaints", question: "How can I follow up on a complaint?",
+    answer: "Give the seller your order or invoice number, describe what happened and say how you would like it resolved. Keep your complaint reference and a copy of the correspondence. The consumer grievance section below explains how to escalate.",
+  },
 ];

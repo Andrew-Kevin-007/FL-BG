@@ -126,29 +126,40 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const ABOUT = {
   hero: {
-    headline: "The people behind the name.",
-    lede: "[One paragraph: who founded Blossom, when, and what they set out to make.]",
+    headline: "About Blossom",
+    lede: "We make clothing in Tamil Nadu. Our garments take different paths from our workrooms. Some become the uniform of an institution or a workplace. Others carry KEECAT, our clothing label, into shops across the state.",
   },
   founders: [
-    { name: "[Founder name]", role: "Founder", bio: "[Two or three lines: background, what they look after today, what they care about in every piece.]" },
-    { name: "[Co-founder name]", role: "[Role]", bio: "[Two or three lines: background, what they look after today, what they care about in every piece.]" },
+    { name: "V. X. Samuel Selva Rajan", role: "Founder and proprietor", bio: "In 2012, V. X. Samuel Selva Rajan founded Blossom in Dindigul with five industrial sewing machines. Our early work was in uniforms. Orders from schools and colleges helped us grow, and making house T-shirts and track pants took us into knitting." },
   ] satisfies Founder[],
   story: [
-    "[The origin story: the first shop, the first machine, the first customers.]",
-    "[How it grew: the unit, the team, the first institution that trusted Blossom.]",
-    "[Where Blossom is going: the collection, the online store, the next partners.]",
+    "From that first workshop in Dindigul, we grew to six production locations across Tamil Nadu. Today our work spans institutional clothing, sportswear, workwear and retail shirts. Schools and colleges are part of that story, alongside hospitals, industrial workplaces and service stations.",
+    "Whichever name a garment carries, we want three things to hold true. It should wear well, its price should make sense to the buyer, and the person waiting for it should be able to count on the date we gave them.",
   ],
-  values: [
-    { title: "Made to last", text: "Fabric and stitching chosen for daily wear and hundreds of washes." },
-    { title: "On time, every time", text: "A delivery date is a promise. We plan production backwards from it." },
-    { title: "Close to home", text: "Designed, cut and stitched in our own unit in [city]." },
-  ],
+  people: {
+    title: "The women behind the work",
+    paragraphs: [
+      "More than 145 women earn a living through Blossom, directly and indirectly. Their work reaches from our production units to the institutions and shops we supply.",
+      "We run a free tailoring school in association with PMKVY–NSDC. There, women, including those who have been widowed, learn to sew garments and check the quality of the finished work.",
+    ],
+  },
+  label: {
+    title: "KEECAT, a label by Blossom",
+    text: "With KEECAT, we make formal and casual shirts that people choose for themselves. Today we supply retailers across Tamil Nadu. We’re developing our online store so that, in time, someone discovering KEECAT overseas can buy directly from the people who make it.",
+  },
+  stats: [
+    { value: "2012", label: "Founded in Dindigul" },
+    { value: "6", label: "Production locations" },
+    { value: "125+", label: "Machines across our units" },
+    { value: "98+", label: "Schools and colleges served" },
+  ] satisfies Stat[],
   craft: [
-    { title: "Fabric", text: "Chosen and tested before a single cut." },
-    { title: "Cutting", text: "Precise patterns for every size." },
-    { title: "Stitching", text: "Reinforced where clothes work hardest." },
-    { title: "Finishing", text: "Checked, pressed and packed by hand." },
+    { title: "Institutional clothing", text: "Uniform fabrics and finished garments for schools, colleges, hospitals and workplaces." },
+    { title: "Sportswear", text: "Knitted T-shirts, track pants and jackets for sports and house programmes." },
+    { title: "Occasion and programme wear", text: "Convocation gowns, Scout and NCC uniforms, and the accessories that complete a uniform." },
+    { title: "Retail shirts", text: "Formal and casual shirts made by Blossom under the KEECAT label." },
   ] satisfies Step[],
+  invitation: "If you’re planning apparel for an institution, a programme or a retail business, we’d like to hear what you have in mind.",
 };
 
 /* ---------- Contact ---------- */

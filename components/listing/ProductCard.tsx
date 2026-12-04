@@ -1,4 +1,7 @@
+"use client";
+
 import Placeholder from "@/components/ui/Placeholder";
+import { toggleFavourite, useWishlist } from "@/lib/cart/selections";
 import { discountPercent, formatPrice, type Product } from "@/lib/data/products";
 
 const SWATCH_CLASS = { White: "css-4u9z0c", Black: "css-1c51k3q", Grey: "css-1d1n64j" } as const;
@@ -34,6 +37,7 @@ function Price({ product }: { product: Product }) {
 
 /** Product tile used by the listing (and reusable anywhere products are shown). */
 export default function ProductCard({ product }: { product: Product }) {
+  const saved = useWishlist().includes(product.slug);
   const titleId = `${product.slug}-title`;
   const subId = `${product.slug}-sub`;
   return (
@@ -42,13 +46,6 @@ export default function ProductCard({ product }: { product: Product }) {
         <a href={`/shop/product/${product.slug}`} aria-labelledby={`${titleId} ${subId}`} className="css-1o8jw7q">
           <div className="css-1wz6xkv">
             <Placeholder width={357} height={357} className="plp-mweb-img css-1wobb2e" />
-            <div className="css-1u8c6un" data-at="wishlist-icon" role="button" aria-label="Add to wishlist">
-              <div className="circle css-72m9h2">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="#FFFFFF">
-                  <path stroke="#111111" strokeWidth="1.5" d={HEART} />
-                </svg>
-              </div>
-            </div>
           </div>
           <div className="product__description css-owizmr">
             {product.isNew && (
@@ -74,6 +71,19 @@ export default function ProductCard({ product }: { product: Product }) {
             <Price product={product} />
           </div>
         </a>
+        <button
+          type="button"
+          className="css-1u8c6un"
+          aria-label={`Favourite ${product.name}`}
+          aria-pressed={saved}
+          onClick={() => toggleFavourite(product.slug)}
+        >
+          <span className="circle css-72m9h2">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill={saved ? "#111111" : "#FFFFFF"}>
+              <path stroke="#111111" strokeWidth="1.5" d={HEART} />
+            </svg>
+          </span>
+        </button>
       </div>
     </div>
   );

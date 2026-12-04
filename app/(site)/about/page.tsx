@@ -4,37 +4,30 @@ import CtaBand from "@/components/site/sections/CtaBand";
 import Founders from "@/components/site/sections/Founders";
 import Process from "@/components/site/sections/Process";
 import StatsRow from "@/components/site/sections/StatsRow";
-import Placeholder from "@/components/ui/Placeholder";
-import { BRAND } from "@/lib/brand";
 import { ABOUT } from "@/lib/content/site";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `The story, founders and craft behind ${BRAND.name}, a clothing brand from ${BRAND.city}, ${BRAND.region}.`,
+  description: "Meet Blossom, the Tamil Nadu garment manufacturer behind institutional clothing, workwear and KEECAT shirts. Discover our founder, workrooms and tailoring school.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <main tabIndex={-1} id="mainContent" className={styles.page}>
-      <section className={`${styles.wrap} ${styles.hero}`}>
-        <p className={styles.eyebrow}>About {BRAND.name}</p>
-        <h1 className={styles.headline}>{ABOUT.hero.headline}</h1>
+      <section className={`${styles.wrap} ${styles.split} ${styles.hero}`}>
+        <div>
+          <p className={styles.eyebrow}>Dindigul, Tamil Nadu</p>
+          <h1 className={styles.headline}>{ABOUT.hero.headline}</h1>
+        </div>
         <p className={styles.lede}>{ABOUT.hero.lede}</p>
-        <Link href="/shop" className={styles.pill}>
-          Shop the collection
-        </Link>
       </section>
-
-      <div className={styles.wrap}>
-        <Placeholder className={styles.media} />
-      </div>
 
       <Founders />
 
       <section className={`${styles.wrap} ${styles.split}`}>
-        <h2 className={styles.h2}>Our story</h2>
+        <h2 className={styles.h2}>Our work today</h2>
         <div className={styles.copy}>
           {ABOUT.story.map((p) => (
             <p key={p}>{p}</p>
@@ -42,21 +35,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={`${styles.wrap} ${styles.values}`} aria-label="What we stand for">
-        {ABOUT.values.map((v, i) => (
-          <div className={styles.value} key={v.title}>
-            <span className={styles.num}>0{i + 1}</span>
-            <h3 className={styles.h3}>{v.title}</h3>
-            <p>{v.text}</p>
-          </div>
-        ))}
+      <StatsRow stats={ABOUT.stats} />
+
+      <Process id="craft" eyebrow="Our range" headline="What we make and supply." steps={ABOUT.craft} />
+
+      <section className={`${styles.wrap} ${styles.split} ${styles.chapter}`}>
+        <h2 className={styles.h2}>{ABOUT.people.title}</h2>
+        <div className={styles.copy}>
+          {ABOUT.people.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
       </section>
 
-      <StatsRow />
+      <section className={`${styles.wrap} ${styles.split} ${styles.chapter}`}>
+        <h2 className={styles.h2}>{ABOUT.label.title}</h2>
+        <div className={styles.copy}>
+          <p>{ABOUT.label.text}</p>
+          <Link href="/shop" className={styles.shopLink}>Explore KEECAT</Link>
+        </div>
+      </section>
 
-      <Process id="craft" eyebrow="Inside our unit" headline="Every piece passes through four hands." steps={ABOUT.craft} />
-
-      <CtaBand headline="Dressing a school, team or organisation?" cta="Explore partnerships" href="/partnerships" />
+      <CtaBand headline="Work with Blossom" description={ABOUT.invitation} cta="Schedule a meeting" href="/contact#book" />
     </main>
   );
 }

@@ -1,0 +1,64 @@
+import { getProduct } from "@/lib/data/products";
+
+/** Only identifiers and quantity are stored; prices always come from product data. */
+export interface CartLine {
+  slug: string;
+  size: string;
+  colour: string;
+  qty: number;
+}
+
+export const MAX_QTY = 10;
+export const MAX_LINES = 20;
+const MAX_RAW = 10_000;
+
+export const sameVariant = (a: CartLine, b: CartLine) => a.slug === b.slug && a.size === b.size && a.colour === b.colour;
+const clamp = (n: number) => Math.min(MAX_QTY, Math.max(1, n));
+
+export const addLine = (cart: CartLine[], add: CartLine): CartLine[] => {
+  const i = cart.findIndex((l) => sameVariant(l, add));
+  if (i === -1) return cart.length >= MAX_LINES ? cart : [...cart, { ...add, qty: clamp(add.qty) }];
+  if (cart[i].qty === MAX_QTY) return cart;
+  return cart.map((l, j) => (j === i ? { ...l, qty: clamp(l.qty + add.qty) } : l));
+};
+
+export const summary = (cart: CartLine[]) =>
+  cart.reduce(
+    (t, l) => {
+      const p = getProduct(l.slug);
+      if (!p) return t;
+      return {
+        count: t.count + l.qty,
+        subtotal: t.subtotal + p.price * l.qty,
+        savings: t.savings + (p.mrp ? (p.mrp - p.price) * l.qty : 0),
+      };
+    },
+    { count: 0, subtotal: 0, savings: 0 },
+  );
+
+/** localStorage is untrusted: bad input yields an empty or filtered cart, never a throw. */
+export function parseCart(raw: string | null): CartLine[] {
+  if (!raw || raw.length > MAX_RAW) return [];
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(data)) return [];
+  const out: CartLine[] = [];
+  for (const item of data.slice(0, MAX_LINES)) {
+    if (typeof item !== "object" || item === null) continue;
+    const { slug, size, colour, qty } = item as Record<string, unknown>;
+    const p = typeof slug === "string" ? getProduct(slug) : undefined;
+    if (!p || typeof size !== "string" || typeof colour !== "string") continue;
+    if (!p.sizes.some((s) => s === size) || !p.colours.some((c) => c === colour)) continue;
+    if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) continue;
+    const entry = { slug: p.slug, size, colour, qty };
+    const dup = out.findIndex((l) => sameVariant(l, entry));
+    // Duplicate variants merge so React keys stay unique.
+    if (dup === -1) out.push(entry);
+    else out[dup] = { ...out[dup], qty: clamp(out[dup].qty + qty) };
+  }
+  return out;
+}

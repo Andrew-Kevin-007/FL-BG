@@ -1,8 +1,7 @@
 import Link from "next/link";
 import ShopMenu from "@/components/shell/ShopMenu";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { SHOP_CATEGORIES } from "@/lib/data/shopNav";
-
-/* eslint-disable @next/next/no-img-element */
 
 export default function Header() {
   return (
@@ -30,8 +29,8 @@ export default function Header() {
         </div>
       </div>
       <div className="css-11jy8qo">
-        <Link aria-label="Home" href="/shop" className="css-ejdz07">
-          <img width="60" height="60" src="/placeholder.svg" className="css-678r2j" alt="Placeholder" />
+        <Link aria-label="Blossom shop home" href="/shop" className="css-ejdz07">
+          <BrandLogo />
         </Link>
         <nav className="css-zaz9mi">
           <div className="css-mnifcz">

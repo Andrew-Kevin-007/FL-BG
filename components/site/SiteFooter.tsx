@@ -1,75 +1,67 @@
 import Link from "next/link";
 import CurrentYear from "@/components/ui/CurrentYear";
 import { BRAND } from "@/lib/brand";
-import { SHOP_CATEGORIES } from "@/lib/data/shopNav";
-import styles from "./site.module.css";
+import styles from "./footer.module.css";
 
-const COMPANY = [
-  { label: "About Blossom", href: "/about" },
-  { label: "Partnerships", href: "/partnerships" },
-  { label: "Contact", href: "/contact" },
+const footerNavigation = [
+  {
+    title: "Blossom",
+    links: [
+      { label: "Our story", href: "/about" },
+      { label: "What we make", href: "/about#craft" },
+      { label: "Partnerships", href: "/partnerships" },
+    ],
+  },
+  {
+    title: "Shop",
+    links: [
+      { label: "KEECAT store", href: "/shop" },
+      { label: "Shop all", href: "/shop/all" },
+    ],
+  },
+  {
+    title: "Customer care",
+    links: [
+      { label: "Help and FAQs", href: "/shop/help" },
+      { label: "Delivery and returns", href: "/shop/help#returns" },
+      { label: "Privacy policy", href: "/shop/help#privacy" },
+      { label: "Terms of use", href: "/shop/help#terms" },
+    ],
+  },
 ];
 
-const HELP = [
-  { label: "Customer care", href: "/shop/help" },
-  { label: "Delivery and returns", href: "/shop/help#returns" },
-  { label: "Terms of use", href: "/shop/help#terms" },
-  { label: "Privacy policy", href: "/shop/help#privacy" },
-];
-
-/** Footer: brand block plus link columns to every section of the site (also helps search engines). */
 export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.footerGrid}>
-        <div>
-          <p className={styles.footerBrand}>{BRAND.name}</p>
-          <p className={styles.footerMuted}>{BRAND.tagline}</p>
-          <p className={styles.footerMuted}>{BRAND.address}</p>
-          <p>
-            <a href={`tel:${BRAND.phone.replace(/\s/g, "")}`}>{BRAND.phone}</a>
-          </p>
+      <div className={styles.inner}>
+        <div className={styles.grid}>
+          <div className={styles.intro}>
+            <p className={styles.tagline}>{BRAND.tagline}</p>
+            <Link className={styles.contact} href="/contact">
+              Get in touch <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          {footerNavigation.map(({ title, links }) => (
+            <nav key={title} className={styles.nav} aria-label={`Footer · ${title}`}>
+              <p className={styles.navTitle}>{title}</p>
+              <ul>
+                {links.map(({ label, href }) => (
+                  <li key={href}>
+                    <Link href={href}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-        <nav aria-label="Shop">
-          <p className={styles.footerHead}>Shop</p>
-          <p>
-            <Link href="/shop">Store home</Link>
-          </p>
-          <p>
-            <Link href="/shop/all">All products</Link>
-          </p>
-          {SHOP_CATEGORIES.map((c) => (
-            <p key={c.label}>
-              <Link href={c.href}>{c.label}</Link>
-            </p>
+
+        <div className={styles.legal}>
+          <small>© <CurrentYear /> {BRAND.name}</small>
+          {BRAND.socials.map(({ label, href }) => (
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
           ))}
-        </nav>
-        <nav aria-label="Company">
-          <p className={styles.footerHead}>Company</p>
-          {COMPANY.map((l) => (
-            <p key={l.href}>
-              <Link href={l.href}>{l.label}</Link>
-            </p>
-          ))}
-        </nav>
-        <nav aria-label="Help">
-          <p className={styles.footerHead}>Help</p>
-          {HELP.map((l) => (
-            <p key={l.href}>
-              <Link href={l.href}>{l.label}</Link>
-            </p>
-          ))}
-        </nav>
-      </div>
-      <div className={styles.legal}>
-        <span>
-          © <CurrentYear /> {BRAND.name}. All rights reserved.
-        </span>
-        {BRAND.socials.map((s) => (
-          <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">
-            {s.label}
-          </a>
-        ))}
+          <span className={styles.location}>{BRAND.city}, {BRAND.region}</span>
+        </div>
       </div>
     </footer>
   );

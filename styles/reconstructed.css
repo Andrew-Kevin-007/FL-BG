@@ -1,7 +1,7 @@
 
 /* ---- rules the saved page did not contain (emotion inserted them at runtime) ---- */
 a{color:inherit;}
-body{margin:0;font-family:var(--brand-font),Helvetica,Arial,sans-serif;}
+body{margin:0;font-family:var(--brand-font);}
 .css-1sqetoh{position:relative;z-index:1000;}
 .css-1gqk4tr{display:flex;}
 .css-1kzyaz1,.css-1dza2f3{display:block;width:100%;height:auto;}

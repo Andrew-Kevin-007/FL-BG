@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { addToCart, toggleFavourite, useWishlist } from "@/lib/cart/selections";
 import { discountPercent, formatPrice, SIZES, type Colour, type Product } from "@/lib/data/products";
 import styles from "./product.module.css";
 
@@ -13,7 +14,8 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [size, setSize] = useState<string | null>(null);
   const [error, setError] = useState(false);
   const [added, setAdded] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [bagFull, setBagFull] = useState(false);
+  const saved = useWishlist().includes(product.slug);
 
   const addToBag = () => {
     if (!size) {
@@ -22,7 +24,9 @@ export default function ProductDetail({ product }: { product: Product }) {
       return;
     }
     setError(false);
-    setAdded(true);
+    const success = addToCart({ slug: product.slug, size, colour, qty: 1 });
+    setAdded(success);
+    setBagFull(!success);
   };
 
   return (
@@ -54,7 +58,7 @@ export default function ProductDetail({ product }: { product: Product }) {
             title={c}
             className={`${styles.swatch}${colour === c ? ` ${styles.swatchOn}` : ""}`}
             style={{ background: SWATCH[c] }}
-            onClick={() => setColour(c)}
+            onClick={() => { setColour(c); setAdded(false); setBagFull(false); }}
           />
         ))}
       </div>
@@ -75,7 +79,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 aria-checked={size === s}
                 disabled={!available}
                 className={`${styles.size}${size === s ? ` ${styles.sizeOn}` : ""}`}
-                onClick={() => (setSize(s), setError(false), setAdded(false))}
+                onClick={() => { setSize(s); setError(false); setAdded(false); setBagFull(false); }}
               >
                 {s}
               </button>
@@ -89,9 +93,10 @@ export default function ProductDetail({ product }: { product: Product }) {
         <button type="button" className={styles.primary} onClick={addToBag}>
           {added ? "Added to bag" : "Add to bag"}
         </button>
-        <button type="button" className={styles.secondary} aria-pressed={saved} onClick={() => setSaved((v) => !v)}>
+        <button type="button" className={styles.secondary} aria-pressed={saved} onClick={() => toggleFavourite(product.slug)}>
           {saved ? "Saved to favourites" : "Favourite"}
         </button>
+        {bagFull && <p role="status">Your bag has reached its limit for this selection.</p>}
         {added && (
           <p className={styles.confirm} role="status">
             Size {size} added to your bag.

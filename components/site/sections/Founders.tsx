@@ -8,9 +8,9 @@ export default function Founders() {
     <section className={`${s.wrap} ${s.section}`} aria-labelledby="founders-heading">
       <div className={s.head}>
         <div>
-          <p className={s.eyebrow}>Founders</p>
+          <p className={s.eyebrow}>Founder</p>
           <h2 id="founders-heading" className={s.h2}>
-            Built by a family that loves the trade.
+            Five machines in Dindigul.
           </h2>
         </div>
       </div>

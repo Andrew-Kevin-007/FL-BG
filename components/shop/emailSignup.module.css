@@ -1,0 +1,32 @@
+.signup {
+  margin-block: 1.5rem;
+  max-width: 32rem;
+  font-family: inherit;
+}
+.signup h3 { margin: 0 0 .5rem; font-size: 1.12rem; }
+.signup p { margin: 0; font-size: .91rem; line-height: 1.5; }
+.form { display: grid; gap: .65rem; margin-top: .8rem; }
+.field { display: grid; gap: .3rem; font-size: .875rem; }
+.field input, .field select {
+  border: 1px solid #837c74;
+  border-radius: .3rem;
+  padding: .65rem;
+  color: inherit;
+  font: inherit;
+  background: #fff;
+}
+.consent { display: flex; gap: .55rem; align-items: baseline; font-size: .875rem; line-height: 1.4; }
+.consent input { flex: none; accent-color: #211e1a; }
+.form small { font-size: .8rem; }
+.form a { color: inherit; text-decoration: underline; }
+.form button {
+  justify-self: start;
+  border: 0;
+  border-radius: 999px;
+  background: #211e1a;
+  color: white;
+  padding: .7rem 1.2rem;
+  font: inherit;
+  cursor: pointer;
+}
+.form button:disabled { opacity: .6; cursor: wait; }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { BRAND } from "@/lib/brand";
 import { SHOP_CATEGORIES } from "@/lib/data/shopNav";
 import styles from "./shopMenu.module.css";
@@ -30,8 +31,8 @@ export default function ShopMenu() {
       <button type="button" className={styles.scrim} aria-label="Close menu" onClick={close} />
       <div className={styles.panel} role="dialog" aria-modal="true" aria-label="Store menu">
         <div className={styles.top}>
-          <Link href="/shop" className={styles.brand} onClick={close}>
-            {BRAND.name}
+          <Link href="/shop" className={styles.brand} onClick={close} aria-label="Blossom shop home">
+            <BrandLogo />
           </Link>
           <button type="button" className={styles.closeButton} aria-label="Close menu" onClick={close}>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

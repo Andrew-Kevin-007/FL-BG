@@ -3,8 +3,7 @@
    categories and search move into the phone menu (components/shell/ShopMenu.tsx). */
 @media (max-width:959px){
   .css-11jy8qo{display:flex;justify-content:space-between;gap:0.5rem;padding:0 0.75rem 0 1rem;}
-  .css-ejdz07{width:44px;flex:0 0 auto;}
-  .css-678r2j{width:44px;height:44px;transform:none;}
+  .css-ejdz07{width:clamp(76px,25vw,94px);flex:0 0 auto;}
   .css-zaz9mi,.css-1iriafd{display:none !important;}
   .css-110y1a0{flex:0 0 auto;}
   .css-1dzq1w8{flex-wrap:nowrap;align-items:center;}
