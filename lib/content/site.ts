@@ -125,24 +125,19 @@ export const TESTIMONIALS: Testimonial[] = [
 /* ---------- About ---------- */
 
 export const ABOUT = {
-  intro: "When V. X. Samuel Selva Rajan opened his workshop in Dindigul, he began with school uniforms. House teams came to him for T-shirts and track pants, and the workshop took up knitting. Today, alongside those uniforms, we make shirts that leave our workrooms with a label of their own: KEECAT.",
+  intro: "V. X. Samuel Selva Rajan opened a workshop in Dindigul in 2012 and began making school uniforms. When schools asked for house T-shirts and track pants, Blossom took up knitting. We still make uniforms in Tamil Nadu, alongside the formal and casual shirts we sell under our own label, KEECAT.",
   founders: [
     { name: "V. X. Samuel Selva Rajan", role: "Founder and proprietor", bio: "In 2012, V. X. Samuel Selva Rajan founded Blossom in Dindigul with five industrial sewing machines. Our early work was in uniforms. Orders from schools and colleges helped us grow, and making house T-shirts and track pants took us into knitting." },
   ] satisfies Founder[],
-  story: [
-    "From that first workshop in Dindigul, we grew to six production locations across Tamil Nadu. Today our work spans institutional clothing, sportswear, workwear and retail shirts. Schools and colleges are part of that story, alongside hospitals, industrial workplaces and service stations.",
-    "Whichever name a garment carries, we want three things to hold true. It should wear well, its price should make sense to the buyer, and the person waiting for it should be able to count on the date we gave them.",
-  ],
+  work: {
+    lead: "A uniform begins with the day someone will spend in it.",
+    text: "A school kit has to move from the classroom to the playing field. A uniform for a hospital or a factory has to work through a shift. We measure first, then make a sample so the people who will wear it can try it on before we cut the full order.",
+  },
   people: {
-    title: "The women behind the work",
-    paragraphs: [
-      "More than 145 women earn a living through Blossom, directly and indirectly. Their work reaches from our production units to the institutions and shops we supply.",
-      "We run a free tailoring school in association with PMKVY–NSDC. There, women, including those who have been widowed, learn to sew garments and check the quality of the finished work.",
-    ],
+    text: "The women in our workrooms help turn those samples into the clothes people wear every day. Blossom also runs a free tailoring school where women learn to sew garments and check the finished work.",
   },
   label: {
-    title: "KEECAT, a label by Blossom",
-    text: "With KEECAT, we make formal and casual shirts that people choose for themselves. Today we supply retailers across Tamil Nadu. We’re developing our online store so that, in time, someone discovering KEECAT overseas can buy directly from the people who make it.",
+    text: "KEECAT is Blossom’s own shirt label. We make formal and casual shirts for retailers across Tamil Nadu.",
   },
   stats: [
     { value: "2012", label: "Founded in Dindigul" },
