@@ -1,43 +1,73 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CtaBand from "@/components/site/sections/CtaBand";
-import FamilyBand from "@/components/site/sections/FamilyBand";
-import Institutions from "@/components/site/sections/Institutions";
-import Offerings from "@/components/site/sections/Offerings";
-import PageHero from "@/components/site/sections/PageHero";
-import Process from "@/components/site/sections/Process";
-import StatsRow from "@/components/site/sections/StatsRow";
-import Testimonials from "@/components/site/sections/Testimonials";
 import { BRAND } from "@/lib/brand";
-import { PARTNERS } from "@/lib/content/site";
-import s from "@/components/site/sections/sections.module.css";
+import { INSTITUTIONS, PARTNERS } from "@/lib/content/site";
+import styles from "./partnerships.module.css";
 
 export const metadata: Metadata = {
   title: "Partnerships",
-  description: `${BRAND.name} designs, makes and delivers uniforms, kits and merchandise for schools, colleges, teams and organisations.`,
+  description: "Work with Blossom on uniforms, workwear, sports kits and KEECAT retail partnerships. Made in Tamil Nadu, from the first fitting to delivery.",
   alternates: { canonical: "/partnerships" },
 };
 
+const enquiry = BRAND.calendlyUrl
+  ? { href: "/contact#book", label: "Book a meeting" }
+  : { href: "/contact", label: "Discuss your project" };
+
 export default function PartnershipsPage() {
-  const { eyebrow, headline, lede } = PARTNERS.hero;
+  const { hero, offerings, institutionalHistory, steps, enquiryText } = PARTNERS;
+  const institutions = INSTITUTIONS.filter(({ name }) => !name.startsWith("["));
 
   return (
-    <main tabIndex={-1} id="mainContent" className="site-main">
-      <PageHero eyebrow={eyebrow} headline={headline} lede={lede}>
-        <Link href="/contact" className={s.pill}>
-          Book a meeting
-        </Link>
-        <Link href="#process" className={`${s.pill} ${s.pillGhost}`}>
-          How it works
-        </Link>
-      </PageHero>
-      <StatsRow />
-      <Offerings />
-      <FamilyBand />
-      <Process id="process" eyebrow="How it works" headline="Four steps. One date you can plan around." steps={PARTNERS.steps} />
-      <Institutions />
-      <Testimonials />
-      <CtaBand headline="Let’s dress your team." cta="Book a meeting" href="/contact" />
+    <main tabIndex={-1} id="mainContent" className={styles.page}>
+      <section className={styles.opening} aria-labelledby="partnerships-title">
+        <h1 id="partnerships-title" className={styles.headline}>{hero.headline}</h1>
+        <div className={styles.intro}>
+          <p>{hero.lede}</p>
+          <Link href={enquiry.href} className={styles.link}>{enquiry.label}</Link>
+        </div>
+      </section>
+
+      <section id="partners" className={styles.split} aria-labelledby="partners-title">
+        <h2 id="partners-title" className={styles.title}>Who we make for</h2>
+        <div>
+          <dl className={styles.offerings}>
+            {offerings.map(({ slug, title, text }) => (
+              <div key={slug} className={styles.offering}>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className={styles.institutions}>
+            <h3>Our work with institutions</h3>
+            <p>{institutionalHistory}</p>
+            {institutions.length > 0 && (
+              <ul>
+                {institutions.map(({ name }) => <li key={name}>{name}</li>)}
+              </ul>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section id="process" className={styles.process} aria-labelledby="process-title">
+        <h2 id="process-title" className={styles.title}>From first fitting to delivery</h2>
+        <ol className={styles.steps} role="list">
+          {steps.map(({ title, text }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={styles.enquiry} aria-labelledby="enquiry-title">
+        <h2 id="enquiry-title" className={styles.title}>Tell us what you have in mind.</h2>
+        <p>{enquiryText}</p>
+        <Link href={enquiry.href} className={styles.link}>{enquiry.label}</Link>
+      </section>
     </main>
   );
 }

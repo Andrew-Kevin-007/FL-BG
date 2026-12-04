@@ -78,23 +78,22 @@ export const HOME = {
 
 export const PARTNERS = {
   hero: {
-    eyebrow: "Blossom for institutions",
-    headline: "Your colours. Our craft.",
-    lede: "We partner with schools, colleges, sports teams and organisations to design, make and deliver everything their people wear, with the same care as our own collection.",
+    headline: "Made for the people who wear your name.",
+    lede: "Blossom makes uniforms, sportswear and workwear in Tamil Nadu. From the first length of cloth to the finished garment, we make for the people who will spend their days in it.",
   },
   offerings: [
-    { slug: "schools", title: "Schools", text: "Daily uniforms, house kits and blazers, cut for a full school day and a full school year." },
-    { slug: "colleges", title: "Colleges", text: "Lab coats, department wear and event merchandise that stay sharp after every wash." },
-    { slug: "teams", title: "Teams and clubs", text: "Match kits, training wear and supporter merchandise in your team's colours." },
-    { slug: "organisations", title: "Organisations", text: "Staff uniforms and branded merchandise for companies, hospitals and events." },
-    { slug: "accessories", title: "Accessories", text: "Ties, belts, socks, caps and bags, matched to every set." },
+    { slug: "education", title: "Schools and colleges", text: "Uniform cloth and stitched sets for everyday wear, Scout and NCC uniforms, and gowns for graduation day." },
+    { slug: "sport", title: "Sport and house programmes", text: "House T-shirts, track pants and jackets with room to move." },
+    { slug: "workwear", title: "Hospitals and workplaces", text: "Staff uniforms and overcoats made for a full shift." },
+    { slug: "retail", title: "Retail partners", text: "Formal and casual shirts made under our own label, KEECAT." },
   ] satisfies Offering[],
+  institutionalHistory: "Over the years, Blossom has supplied uniforms to Catholic institutions across Tamil Nadu, including Jesuit and Capuchin schools and colleges, Salesian schools, and schools run by diocesan and Servite communities.",
   steps: [
-    { title: "Measure", text: "We visit and measure every person, group by group." },
-    { title: "Sample", text: "You approve fabric, colour and fit on a real sample before production." },
-    { title: "Make", text: "Cut and stitched in our own unit, checked piece by piece." },
-    { title: "Deliver", text: "Packed by name, delivered on the date we agree, and reorderable online." },
+    { title: "Start with the wearer", text: "We talk through who will wear the garment, what their day looks like and when they’ll need it." },
+    { title: "Try the first piece", text: "We take measurements and make a sample so you can feel the fabric and see how it fits before we cut the order." },
+    { title: "Make it and deliver it", text: "We stitch and check the garments in our workrooms, then deliver to the schedule we agreed." },
   ] satisfies Step[],
+  enquiryText: "Tell us who you’re dressing, what they need and when. We can talk through fabrics, quantities and delivery from there.",
   family: {
     headline: "Families order online. No queues.",
     text: "Every partner gets its own page in the Blossom store. Families pick the partner, pick the size, and we deliver to their door.",
