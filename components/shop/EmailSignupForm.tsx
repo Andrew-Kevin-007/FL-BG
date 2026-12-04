@@ -18,9 +18,32 @@ export default function EmailSignupForm({ options, productName }: { options: Opt
   if (result === "requested") {
     return <p role="status">Check your inbox for a confirmation link to finish signing up.</p>;
   }
+  if (!productName) {
+    const closed = options.length === 0;
+    return (
+      <form action={submit} className={s.mailingForm}>
+        <input name="topic" type="hidden" value={options[0]?.topic ?? ""} />
+        <div className={s.emailLine}>
+          <input aria-label="Email address" placeholder="Enter e-mail" type="email" name="email" autoComplete="email" maxLength={254} required disabled={closed} />
+          <button type="submit" aria-label="Subscribe to Blossom emails" disabled={closed || pending}>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        {!closed && (
+          <div className={s.permissions}>
+            <label className={s.consent}>
+              <input type="checkbox" name="consent" value="yes" required />
+              <span>Email me about new products and seasonal collections.</span>
+            </label>
+            <small>Unsubscribe in any update. <Link href="/shop/help/privacy">Privacy policy</Link></small>
+          </div>
+        )}
+        {messages[result] && <p role="status">{messages[result]}</p>}
+      </form>
+    );
+  }
   return (
     <form action={submit} className={s.form}>
-      {productName ? (
         <label className={s.field}>
           Unavailable size
           <select name="topic" required defaultValue="">
@@ -28,17 +51,16 @@ export default function EmailSignupForm({ options, productName }: { options: Opt
             {options.map((option) => <option value={option.topic} key={option.topic}>{option.label}</option>)}
           </select>
         </label>
-      ) : <input name="topic" type="hidden" value={options[0].topic} />}
       <label className={s.field}>
         Email address
         <input type="email" name="email" autoComplete="email" maxLength={254} required />
       </label>
       <label className={s.consent}>
         <input type="checkbox" name="consent" value="yes" required />
-        <span>{productName ? `Email me when my selected size of ${productName} returns.` : "Email me about new products and seasonal collections."}</span>
+        <span>Email me when my selected size of {productName} returns.</span>
       </label>
       <small>Unsubscribe in any update. <Link href="/shop/help/privacy">Privacy policy</Link></small>
-      <button type="submit" disabled={pending}>{pending ? "Submitting…" : productName ? "Request stock alerts" : "Subscribe"}</button>
+      <button type="submit" disabled={pending}>{pending ? "Submitting…" : "Request stock alerts"}</button>
       {messages[result] && <p role="status">{messages[result]}</p>}
     </form>
   );

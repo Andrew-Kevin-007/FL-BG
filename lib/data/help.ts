@@ -10,6 +10,14 @@ export const TOPICS = ["Shopping", "Delivery", "Returns", "Email updates", "Comp
 
 export const FAQS: Faq[] = [
   {
+    id: "uniforms", topic: "Shopping", question: "Can Blossom make uniforms for our school or team?",
+    answer: "Yes. Blossom supplies uniforms and sports kits for institutions. Open Partnerships to see the range and how fittings and samples work. When you enquire, include the garments you need, approximate quantities and your delivery date.",
+  },
+  {
+    id: "keecat", topic: "Shopping", question: "Where can I find Blossom’s KEECAT shirts?",
+    answer: "Choose Shop in the navigation to open Blossom’s retail catalogue. You can browse styles and sizes there, or use the heart on a product to keep it in your wishlist.",
+  },
+  {
     id: "wishlist", topic: "Shopping", question: "How is my wishlist different from my cart?",
     answer: "Save a shirt to your wishlist to find it again. Add it to your cart to keep a particular size, colour and quantity. Both lists stay in this browser. Neither reserves stock or places an order.",
   },
@@ -30,7 +38,7 @@ export const FAQS: Faq[] = [
     answer: "Check the exchange terms offered when you purchased. If the seller supplied the agreed garment and measurements, a change of fit depends on that offer. If the label or measurements differ from what was promised, tell customer care about the discrepancy.",
   },
   {
-    id: "stock", topic: "Email updates", question: "Can I hear when my size is back?",
+    id: "stock", topic: "Email updates", question: "Can you email me when my shirt size is back?",
     answer: "When alerts are available for an item, use its stock-alert form and choose the unavailable size. A stock alert is separate from seasonal product emails. You can request either without opening an account.",
   },
   {

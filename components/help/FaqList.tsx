@@ -2,9 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { FAQS, TOPICS } from "@/lib/data/help";
-import styles from "@/app/shop/help/help.module.css";
+import styles from "./help.module.css";
 
-/** Search box, topic chips and accordion. Filters by text and by selected topic. */
 export default function FaqList() {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState<string | null>(null);
@@ -16,35 +15,22 @@ export default function FaqList() {
 
   return (
     <>
-      <div className={styles.search}>
+      <div className={styles.tools}>
         <label htmlFor="help-search" className="visually-hidden">
           Search help articles
         </label>
-        <input id="help-search" type="search" placeholder="Search for help" value={query} onChange={(e) => setQuery(e.target.value)} />
-      </div>
-
-      <div className={styles.topics} role="group" aria-label="Help topics">
-        {TOPICS.map((t) => (
-          <button
-            key={t}
-            type="button"
-            className={`${styles.topic}${topic === t ? ` ${styles.topicOn}` : ""}`}
-            aria-pressed={topic === t}
-            onClick={() => setTopic(topic === t ? null : t)}
-          >
-            {t}
-          </button>
-        ))}
+        <input id="help-search" type="search" placeholder="Search questions" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <select aria-label="Filter by topic" value={topic ?? ""} onChange={(e) => setTopic(e.target.value || null)}>
+          <option value="">All topics</option>
+          {TOPICS.map((t) => <option key={t}>{t}</option>)}
+        </select>
       </div>
 
       <div className={styles.faqs} id="faq">
         {visible.length === 0 && <p className={styles.empty}>No articles match your search. Try another word or contact us below.</p>}
         {visible.map((f) => (
           <details key={f.id} className={styles.faq}>
-            <summary>
-              <span className={styles.faqTopic}>{f.topic}</span>
-              {f.question}
-            </summary>
+            <summary>{f.question}</summary>
             <p>{f.answer}</p>
           </details>
         ))}

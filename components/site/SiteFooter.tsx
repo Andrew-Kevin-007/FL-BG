@@ -1,68 +1,41 @@
 import Link from "next/link";
-import CurrentYear from "@/components/ui/CurrentYear";
+import EmailSignup from "@/components/shop/EmailSignup";
 import { BRAND } from "@/lib/brand";
 import styles from "./footer.module.css";
 
-const footerNavigation = [
-  {
-    title: "Blossom",
-    links: [
-      { label: "Our story", href: "/about" },
-      { label: "What we make", href: "/about#craft" },
-      { label: "Partnerships", href: "/partnerships" },
-    ],
-  },
-  {
-    title: "Shop",
-    links: [
-      { label: "KEECAT store", href: "/shop" },
-      { label: "Shop all", href: "/shop/all" },
-    ],
-  },
-  {
-    title: "Customer care",
-    links: [
-      { label: "Help and FAQs", href: "/shop/help" },
-      { label: "Delivery and returns", href: "/shop/help#returns" },
-      { label: "Privacy policy", href: "/shop/help#privacy" },
-      { label: "Terms of use", href: "/shop/help#terms" },
-    ],
-  },
+const brandLinks = [
+  { label: "Our Story", href: "/about" },
+  { label: "Our Production", href: "/about#craft" },
+  { label: "Material & Care", href: "/journal#material-care" },
+  { label: "Partnerships", href: "/partnerships" },
+  { label: "Journal", href: "/journal" },
+  { label: "Shop KEECAT", href: "/shop" },
+];
+
+const careLinks = [
+  { label: "Contact", href: "/contact" },
+  { label: "FAQ", href: "/shop/help" },
+  { label: "Shipping", href: "/shop/help/delivery-returns#shipping" },
+  { label: "Returns", href: "/shop/help/delivery-returns#returns" },
+  { label: "Privacy Policy", href: "/shop/help/privacy" },
+  { label: "Terms & Conditions", href: "/shop/help/terms" },
 ];
 
 export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
-        <div className={styles.grid}>
-          <div className={styles.intro}>
-            <p className={styles.tagline}>{BRAND.tagline}</p>
-            <Link className={styles.contact} href="/contact">
-              Get in touch <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          {footerNavigation.map(({ title, links }) => (
-            <nav key={title} className={styles.nav} aria-label={`Footer · ${title}`}>
-              <p className={styles.navTitle}>{title}</p>
-              <ul>
-                {links.map(({ label, href }) => (
-                  <li key={href}>
-                    <Link href={href}>{label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
-
-        <div className={styles.legal}>
-          <small>© <CurrentYear /> {BRAND.name}</small>
-          {BRAND.socials.map(({ label, href }) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
-          ))}
-          <span className={styles.location}>{BRAND.city}, {BRAND.region}</span>
-        </div>
-      </div>
+      <EmailSignup />
+      <dl className={styles.locale}>
+        <div><dt>Language</dt><dd>English</dd></div>
+        <div><dt>Country</dt><dd>India / INR</dd></div>
+      </dl>
+      <nav aria-label="About Blossom" className={styles.links}>
+        {brandLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
+        {BRAND.socials.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
+      </nav>
+      <nav aria-label="Customer care" className={styles.links}>
+        {careLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
+      </nav>
     </footer>
   );
 }

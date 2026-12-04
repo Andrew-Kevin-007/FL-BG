@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import styles from "@/app/shop/help/help.module.css";
+import styles from "./help.module.css";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
