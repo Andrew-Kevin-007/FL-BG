@@ -28,9 +28,14 @@ export default function PartnershipsPage() {
         </div>
       </section>
 
-      <section id="partners" className={styles.split} aria-labelledby="partners-title">
-        <h2 id="partners-title" className={styles.title}>Who we make for</h2>
-        <div>
+      <section id="partners" className={styles.section} aria-labelledby="partners-title">
+        <h2 id="partners-title" className={styles.title}>{PARTNERS.offeringsTitle}</h2>
+        <div className={styles.split}>
+          <figure className={styles.figure}>
+            {/* Replace the reserved surfaces with client photographs when supplied. */}
+            <div className={`${styles.frame} ${styles.uniform}`} aria-hidden="true" />
+            <figcaption>{PARTNERS.uniformCaption}</figcaption>
+          </figure>
           <dl className={styles.offerings}>
             {offerings.map(({ slug, title, text }) => (
               <div key={slug} className={styles.offering}>
@@ -39,20 +44,29 @@ export default function PartnershipsPage() {
               </div>
             ))}
           </dl>
-          <div className={styles.institutions}>
-            <h3>Our work with institutions</h3>
-            <p>{institutionalHistory}</p>
-            {institutions.length > 0 && (
-              <ul>
-                {institutions.map(({ name }) => <li key={name}>{name}</li>)}
-              </ul>
-            )}
-          </div>
         </div>
       </section>
 
-      <section id="process" className={styles.process} aria-labelledby="process-title">
-        <h2 id="process-title" className={styles.title}>From first fitting to delivery</h2>
+      <section id="institutions" className={styles.institutions} aria-labelledby="institutions-title">
+        <h2 id="institutions-title" className={styles.title}>{PARTNERS.institutionsTitle}</h2>
+        <p>{institutionalHistory}</p>
+        {institutions.length > 0 && (
+          <ul>
+            {institutions.map(({ name }) => <li key={name}>{name}</li>)}
+          </ul>
+        )}
+      </section>
+
+      <section id="process" className={styles.section} aria-labelledby="process-title">
+        <h2 id="process-title" className={styles.title}>{PARTNERS.processTitle}</h2>
+        <div className={styles.gallery}>
+          {PARTNERS.processCaptions.map((caption) => (
+            <figure key={caption} className={styles.figure}>
+              <div className={styles.frame} aria-hidden="true" />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
         <ol className={styles.steps} role="list">
           {steps.map(({ title, text }) => (
             <li key={title}>
@@ -64,7 +78,7 @@ export default function PartnershipsPage() {
       </section>
 
       <section className={styles.enquiry} aria-labelledby="enquiry-title">
-        <h2 id="enquiry-title" className={styles.title}>Tell us what you have in mind.</h2>
+        <h2 id="enquiry-title" className={styles.title}>{PARTNERS.enquiryTitle}</h2>
         <p>{enquiryText}</p>
         <Link href={enquiry.href} className={styles.link}>{enquiry.label}</Link>
       </section>

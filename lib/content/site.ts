@@ -79,21 +79,27 @@ export const HOME = {
 export const PARTNERS = {
   hero: {
     headline: "Made for the people who wear your name.",
-    lede: "Blossom makes uniforms, sportswear and workwear in Tamil Nadu. From the first length of cloth to the finished garment, we make for the people who will spend their days in it.",
+    lede: "From our workrooms in Tamil Nadu, we make uniforms, sportswear and workwear for people who spend their days learning, playing and working together.",
   },
+  offeringsTitle: "Cloth for the days we share.",
+  uniformCaption: "Uniform cloth and stitched garments.",
   offerings: [
     { slug: "education", title: "Schools and colleges", text: "Uniform cloth and stitched sets for everyday wear, Scout and NCC uniforms, and gowns for graduation day." },
     { slug: "sport", title: "Sport and house programmes", text: "House T-shirts, track pants and jackets with room to move." },
     { slug: "workwear", title: "Hospitals and workplaces", text: "Staff uniforms and overcoats made for a full shift." },
     { slug: "retail", title: "Retail partners", text: "Formal and casual shirts made under our own label, KEECAT." },
   ] satisfies Offering[],
+  institutionsTitle: "The schools that shaped our work.",
   institutionalHistory: "Over the years, Blossom has supplied uniforms to Catholic institutions across Tamil Nadu, including Jesuit and Capuchin schools and colleges, Salesian schools, and schools run by diocesan and Servite communities.",
+  processTitle: "The first piece sets the measure.",
+  processCaptions: ["Cutting cloth for the first fitting.", "The finished seam, checked by hand."],
   steps: [
     { title: "Start with the wearer", text: "We talk through who will wear the garment, what their day looks like and when they’ll need it." },
     { title: "Try the first piece", text: "We take measurements and make a sample so you can feel the fabric and see how it fits before we cut the order." },
     { title: "Make it and deliver it", text: "We stitch and check the garments in our workrooms, then deliver to the schedule we agreed." },
   ] satisfies Step[],
-  enquiryText: "Tell us who you’re dressing, what they need and when. We can talk through fabrics, quantities and delivery from there.",
+  enquiryTitle: "The next garment begins with a conversation.",
+  enquiryText: "Tell us who you’re dressing, what they need to wear and the day it has to be ready.",
   family: {
     headline: "Families order online. No queues.",
     text: "Every partner gets its own page in the Blossom store. Families pick the partner, pick the size, and we deliver to their door.",
