@@ -31,9 +31,9 @@ export const BRAND: Brand = {
   region: "Tamil Nadu",
   phone: "+91 00000 00000",
   whatsapp: "910000000000",
-  email: "hello@example.com",
+  email: process.env.BLOSSOM_PARTNERSHIP_EMAIL?.trim() ?? "hello@example.com",
   address: "Street, area, Dindigul, Tamil Nadu 000000",
-  calendlyUrl: "",
+  calendlyUrl: process.env.BLOSSOM_CALENDLY_URL?.trim() ?? "",
   profilePdf: "",
   socials: [],
 };

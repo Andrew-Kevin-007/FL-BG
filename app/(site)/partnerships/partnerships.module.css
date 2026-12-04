@@ -16,7 +16,6 @@
 }
 
 .opening,
-.institutions,
 .enquiry {
   text-align: center;
 }
@@ -49,7 +48,6 @@
 }
 
 .intro,
-.institutions p,
 .enquiry p {
   max-width: 52ch;
   margin: 1.25rem auto 0;
@@ -67,20 +65,14 @@
   scroll-margin-top: 4.5rem;
 }
 
-.split,
+.collection,
 .gallery {
-  display: grid;
   max-width: 70rem;
   margin: clamp(2rem, 4vw, 3.5rem) auto 0;
 }
 
-.split {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 5.5rem);
-}
-
 .gallery {
+  display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
   gap: clamp(1rem, 2vw, 2rem);
 }
@@ -88,6 +80,10 @@
 .frame {
   aspect-ratio: 1 / 1;
   background: #f3f1ed;
+}
+
+.uniform {
+  aspect-ratio: 5 / 2;
 }
 
 .gallery .frame {
@@ -106,16 +102,20 @@
   line-height: 1.45;
 }
 
-.offering {
+.page .offerings {
   display: grid;
-  grid-template-columns: minmax(8rem, 1fr) minmax(0, 1.35fr);
-  gap: .375rem clamp(1rem, 2vw, 2rem);
-  padding-block: 1.05rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem clamp(1rem, 3vw, 3rem);
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.offering {
+  padding-top: 1rem;
   border-top: 1px solid var(--rule);
 }
 
-.offering:last-child {
-  border-bottom: 1px solid var(--rule);
+.offering dd {
+  margin-top: .5rem;
 }
 
 .offering dt,
@@ -129,14 +129,28 @@
   color: #53504b;
 }
 
-.institutions ul {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: .5rem 1.5rem;
-  list-style: none;
-  padding: 0;
-  margin-top: 1rem;
+.institutions {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: clamp(1.5rem, 6vw, 6rem);
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.institutions .title {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.history {
+  display: grid;
+  gap: 1rem;
+  max-width: 50ch;
+}
+
+.history ul {
+  padding-inline-start: 1.25rem;
 }
 
 .steps {
@@ -156,6 +170,21 @@
 .enquiry {
   padding: clamp(3rem, 7vw, 6rem) var(--inset);
   background: #f3f1ed;
+  scroll-margin-top: 4.5rem;
+}
+
+.enquiryLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 2rem;
+}
+
+.pending {
+  margin-top: 1.25rem;
+  color: #706e6d;
+  font-size: .875rem;
 }
 
 .link {
@@ -180,14 +209,14 @@
 }
 
 @media (max-width: 780px) {
-  .split,
+  .institutions,
   .steps {
     grid-template-columns: 1fr;
     gap: 1.75rem;
   }
 
-  .split {
-    max-width: 37rem;
+  .page .offerings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .uniform {
@@ -205,7 +234,7 @@
 }
 
 @media (max-width: 400px) {
-  .offering {
+  .page .offerings {
     grid-template-columns: 1fr;
   }
 }

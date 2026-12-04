@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BRAND } from "@/lib/brand";
 import { INSTITUTIONS, PARTNERS } from "@/lib/content/site";
+import { getBookingUrl, partnershipEmail } from "@/lib/partnershipContact";
 import styles from "./partnerships.module.css";
 
 export const metadata: Metadata = {
@@ -10,13 +10,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/partnerships" },
 };
 
-const enquiry = BRAND.calendlyUrl
-  ? { href: "/contact#book", label: "Book a meeting" }
-  : { href: "/contact", label: "Discuss your project" };
-
 export default function PartnershipsPage() {
   const { hero, offerings, institutionalHistory, steps, enquiryText } = PARTNERS;
   const institutions = INSTITUTIONS.filter(({ name }) => !name.startsWith("["));
+  const bookingUrl = getBookingUrl();
 
   return (
     <main tabIndex={-1} id="mainContent" className={styles.page}>
@@ -24,13 +21,13 @@ export default function PartnershipsPage() {
         <h1 id="partnerships-title" className={styles.headline}>{hero.headline}</h1>
         <div className={styles.intro}>
           <p>{hero.lede}</p>
-          <Link href={enquiry.href} className={styles.link}>{enquiry.label}</Link>
+          <Link href="#enquire" className={styles.link}>Tell us what you have in mind</Link>
         </div>
       </section>
 
       <section id="partners" className={styles.section} aria-labelledby="partners-title">
         <h2 id="partners-title" className={styles.title}>{PARTNERS.offeringsTitle}</h2>
-        <div className={styles.split}>
+        <div className={styles.collection}>
           <figure className={styles.figure}>
             {/* Replace the reserved surfaces with client photographs when supplied. */}
             <div className={`${styles.frame} ${styles.uniform}`} aria-hidden="true" />
@@ -49,12 +46,14 @@ export default function PartnershipsPage() {
 
       <section id="institutions" className={styles.institutions} aria-labelledby="institutions-title">
         <h2 id="institutions-title" className={styles.title}>{PARTNERS.institutionsTitle}</h2>
-        <p>{institutionalHistory}</p>
-        {institutions.length > 0 && (
-          <ul>
-            {institutions.map(({ name }) => <li key={name}>{name}</li>)}
-          </ul>
-        )}
+        <div className={styles.history}>
+          {institutionalHistory.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {institutions.length > 0 && (
+            <ul>
+              {institutions.map(({ name }) => <li key={name}>{name}</li>)}
+            </ul>
+          )}
+        </div>
       </section>
 
       <section id="process" className={styles.section} aria-labelledby="process-title">
@@ -77,10 +76,17 @@ export default function PartnershipsPage() {
         </ol>
       </section>
 
-      <section className={styles.enquiry} aria-labelledby="enquiry-title">
+      <section id="enquire" className={styles.enquiry} aria-labelledby="enquiry-title">
         <h2 id="enquiry-title" className={styles.title}>{PARTNERS.enquiryTitle}</h2>
         <p>{enquiryText}</p>
-        <Link href={enquiry.href} className={styles.link}>{enquiry.label}</Link>
+        <div className={styles.enquiryLinks}>
+          {bookingUrl
+            ? <a href={bookingUrl.href} className={styles.link}>Book a meeting</a>
+            : <span className={styles.pending}>Booking link coming soon</span>}
+          {partnershipEmail
+            ? <a href={`mailto:${partnershipEmail}?subject=Blossom%20partnership`} className={styles.link}>Write to Blossom</a>
+            : <span className={styles.pending}>Email address coming soon</span>}
+        </div>
       </section>
     </main>
   );

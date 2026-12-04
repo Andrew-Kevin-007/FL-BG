@@ -1,15 +1,16 @@
 import { BRAND } from "@/lib/brand";
 import { CONTACT } from "@/lib/content/site";
+import { getBookingUrl, partnershipEmail } from "@/lib/partnershipContact";
 import s from "./sections.module.css";
 
 /** Contact page body: direct contact details beside the Calendly scheduler.
  *  Shows a placeholder panel until the Calendly link is set in lib/brand.ts. */
 export default function BookMeeting() {
-  const calendlySrc = BRAND.calendlyUrl ? `${BRAND.calendlyUrl}?hide_gdpr_banner=1` : "";
+  const calendlySrc = getBookingUrl();
   const contacts = [
     { label: "Phone", value: BRAND.phone, href: `tel:${BRAND.phone.replace(/\s/g, "")}` },
     { label: "WhatsApp", value: "Message us", href: `https://wa.me/${BRAND.whatsapp}` },
-    { label: "Email", value: BRAND.email, href: `mailto:${BRAND.email}` },
+    ...(partnershipEmail ? [{ label: "Email", value: partnershipEmail, href: `mailto:${partnershipEmail}` }] : []),
     { label: "Visit", value: BRAND.address, href: `https://maps.google.com/?q=${encodeURIComponent(BRAND.address)}` },
   ];
 
@@ -47,11 +48,11 @@ export default function BookMeeting() {
 
         <div id="book">
           {calendlySrc ? (
-            <iframe className={s.calendar} src={calendlySrc} title={`Book a meeting with ${BRAND.name}`} loading="lazy" />
+            <iframe className={s.calendar} src={calendlySrc.href} title={`Book a meeting with ${BRAND.name}`} loading="lazy" />
           ) : (
             <div className={s.calendarEmpty} role="note">
               <strong>Book a meeting</strong>
-              <span>The Calendly scheduler appears here once the link is added in lib/brand.ts.</span>
+              <span>Online booking is currently unavailable.</span>
             </div>
           )}
         </div>
