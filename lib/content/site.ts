@@ -125,19 +125,19 @@ export const TESTIMONIALS: Testimonial[] = [
 /* ---------- About ---------- */
 
 export const ABOUT = {
-  intro: "V. X. Samuel Selva Rajan opened a workshop in Dindigul in 2012 and began making school uniforms. When schools asked for house T-shirts and track pants, Blossom took up knitting. We still make uniforms in Tamil Nadu, alongside the formal and casual shirts we sell under our own label, KEECAT.",
+  intro: "Blossom began in Dindigul in 2012, when V. X. Samuel Selva Rajan opened a workshop to make uniforms. Today we make clothing for hospitals, workplaces, schools and sports teams, alongside the formal and casual shirts we make under our own label, KEECAT.",
   founders: [
     { name: "V. X. Samuel Selva Rajan", role: "Founder and proprietor", bio: "In 2012, V. X. Samuel Selva Rajan founded Blossom in Dindigul with five industrial sewing machines. Our early work was in uniforms. Orders from schools and colleges helped us grow, and making house T-shirts and track pants took us into knitting." },
   ] satisfies Founder[],
   work: {
-    lead: "A uniform begins with the day someone will spend in it.",
-    text: "A school kit has to move from the classroom to the playing field. A uniform for a hospital or a factory has to work through a shift. We measure first, then make a sample so the people who will wear it can try it on before we cut the full order.",
+    lead: "A garment should hold up to the day it was made for.",
+    text: "That means room to move in a sports kit, workwear that holds up through a shift, and a shirt someone reaches for again. For institutional orders, we take measurements and make a sample so the people who will wear it can check the fit before we cut the full order.",
   },
   people: {
     text: "The women in our workrooms help turn those samples into the clothes people wear every day. Blossom also runs a free tailoring school where women learn to sew garments and check the finished work.",
   },
   label: {
-    text: "KEECAT is Blossom’s own shirt label. We make formal and casual shirts for retailers across Tamil Nadu.",
+    text: "We make KEECAT shirts for retailers across Tamil Nadu. Our ambition is to bring clothing made here to customers around the world. As we grow, we want that work to create more opportunities for people learning the trade close to home.",
   },
   stats: [
     { value: "2012", label: "Founded in Dindigul" },

@@ -5,7 +5,7 @@ import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Meet Blossom, the Tamil Nadu garment manufacturer behind institutional clothing, workwear and KEECAT shirts. Discover our founder, workrooms and tailoring school.",
+  description: "From Dindigul workrooms to an international ambition. Discover Blossom’s workwear, sportswear and KEECAT shirts, and the people who make them.",
   alternates: { canonical: "/about" },
 };
 
