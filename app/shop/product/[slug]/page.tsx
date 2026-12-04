@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/listing/ProductCard";
 import ProductDetail from "@/components/product/ProductDetail";
+import EmailSignup from "@/components/shop/EmailSignup";
 import styles from "@/components/product/product.module.css";
 import Placeholder from "@/components/ui/Placeholder";
 import { getProduct, PRODUCTS } from "@/lib/data/products";
@@ -48,7 +49,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             <Placeholder key={i} className={`${styles.shot}${kind === "wide" ? ` ${styles.shotWide}` : ""}`} />
           ))}
         </div>
-        <ProductDetail product={product} />
+        <ProductDetail product={product}><EmailSignup product={product} /></ProductDetail>
       </div>
 
       {related.length > 0 && (

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Placeholder from "@/components/ui/Placeholder";
 import { HOME } from "@/lib/content/site";
-import { formatPrice, PRODUCTS } from "@/lib/data/products";
+import MarketPrice from "@/components/shop/MarketPrice";
+import { PRODUCTS } from "@/lib/data/products";
 import s from "./sections.module.css";
 
 const FEATURED_COUNT = 4;
@@ -26,7 +27,7 @@ export default function FeaturedProducts() {
             <Placeholder />
             <h3>{p.name}</h3>
             <p>{p.subtitle}</p>
-            <strong>₹{formatPrice(p.price)}</strong>
+            <strong><MarketPrice product={p} /></strong>
           </Link>
         ))}
       </div>

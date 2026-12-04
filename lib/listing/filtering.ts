@@ -1,4 +1,4 @@
-import { discountPercent, PRODUCTS, type Product } from "@/lib/data/products";
+import { discountPercent, type Product } from "@/lib/data/products";
 
 export type SortKey = "featured" | "newest" | "price-asc" | "price-desc";
 
@@ -19,26 +19,28 @@ export interface FilterState {
   price: [number, number];
 }
 
-const prices = PRODUCTS.map((p) => p.price);
-export const PRICE_BOUNDS: [number, number] = [Math.min(...prices), Math.max(...prices)];
+export function priceBounds(products: Product[]): FilterState["price"] {
+  const prices = products.map(({ price }) => price);
+  return [Math.min(...prices), Math.max(...prices)];
+}
 
-export const emptyFilters = (): FilterState => ({
+export const emptyFilters = (bounds: FilterState["price"]): FilterState => ({
   category: [],
   colour: [],
   newOnly: false,
   discount: null,
   sizes: [],
-  price: [...PRICE_BOUNDS],
+  price: [...bounds],
 });
 
-export const hasActiveFilters = (f: FilterState) =>
+export const hasActiveFilters = (f: FilterState, bounds: FilterState["price"]) =>
   f.category.length > 0 ||
   f.colour.length > 0 ||
   f.newOnly ||
   f.discount !== null ||
   f.sizes.length > 0 ||
-  f.price[0] > PRICE_BOUNDS[0] ||
-  f.price[1] < PRICE_BOUNDS[1];
+  f.price[0] > bounds[0] ||
+  f.price[1] < bounds[1];
 
 const anyOf = (selected: string[], have: string[]) => selected.length === 0 || selected.some((s) => have.includes(s));
 
@@ -63,10 +65,10 @@ export function sortProducts(list: Product[], key: SortKey): Product[] {
 }
 
 /** Selected filters as removable chips for the sidebar summary. */
-export function activeChips(f: FilterState): string[] {
+export function activeChips(f: FilterState, bounds: FilterState["price"], money: (amount: number) => string): string[] {
   const chips = [...f.category, ...f.colour, ...f.sizes];
   if (f.newOnly) chips.push("New");
   if (f.discount !== null) chips.push(`${f.discount}% and above`);
-  if (f.price[0] > PRICE_BOUNDS[0] || f.price[1] < PRICE_BOUNDS[1]) chips.push(`₹${f.price[0]} - ₹${f.price[1]}`);
+  if (f.price[0] > bounds[0] || f.price[1] < bounds[1]) chips.push(`${money(f.price[0])} – ${money(f.price[1])}`);
   return chips;
 }

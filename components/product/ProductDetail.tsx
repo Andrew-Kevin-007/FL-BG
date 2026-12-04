@@ -1,15 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import type { ReactNode } from "react";
+import Link from "next/link";
 import { addToCart, toggleFavourite, useWishlist } from "@/lib/cart/selections";
-import { discountPercent, formatPrice, SIZES, type Colour, type Product } from "@/lib/data/products";
+import { discountPercent, SIZES, type Colour, type Product } from "@/lib/data/products";
+import { localizedProduct } from "@/lib/market";
+import { useMarket } from "@/components/shop/MarketProvider";
 import styles from "./product.module.css";
 
 const SWATCH: Record<Colour, string> = { White: "#FFFFFF", Black: "#000000", Grey: "#808080" };
 const DETAILS = ["Description", "Delivery & returns", "Reviews"];
 
 /** Colour, size, add-to-bag and favourite controls. Front-end state only. */
-export default function ProductDetail({ product }: { product: Product }) {
+export default function ProductDetail({ product: baseProduct, children }: { product: Product; children?: ReactNode }) {
+  const { market, money, colourLabel } = useMarket();
+  const product = localizedProduct(baseProduct, market);
   const [colour, setColour] = useState<Colour>(product.colours[0]);
   const [size, setSize] = useState<string | null>(null);
   const [error, setError] = useState(false);
@@ -35,19 +41,19 @@ export default function ProductDetail({ product }: { product: Product }) {
       <h1 className={styles.title}>{product.name}</h1>
       <p className={styles.sub}>{product.subtitle}</p>
       <p className={styles.price}>
-        <span>₹{formatPrice(product.price)}</span>
+        <span>{money(product.price)}</span>
         {product.mrp && (
           <>
-            <span className={styles.mrp}>₹{formatPrice(product.mrp)}</span>
+            <span className={styles.mrp}>{money(product.mrp)}</span>
             <span className={styles.off}>{discountPercent(product)}% off</span>
           </>
         )}
       </p>
 
       <div className={styles.label}>
-        <span>Colour: {colour}</span>
+        <span>{colourLabel}: {colour}</span>
       </div>
-      <div className={styles.swatches} role="radiogroup" aria-label="Colour">
+      <div className={styles.swatches} role="radiogroup" aria-label={colourLabel}>
         {product.colours.map((c) => (
           <button
             key={c}
@@ -104,11 +110,12 @@ export default function ProductDetail({ product }: { product: Product }) {
         )}
       </div>
 
+      {children}
       <div className={styles.details}>
         {DETAILS.map((d, i) => (
           <details key={d} open={i === 0}>
             <summary>{d}</summary>
-            <p>Replace with {d.toLowerCase()} copy: concise, scannable and specific to this product.</p>
+            <p>{d === "Delivery & returns" ? <Link href="/shop/help/delivery-returns">Read the delivery and returns policy</Link> : d === "Description" ? product.subtitle : "No reviews yet."}</p>
           </details>
         ))}
       </div>

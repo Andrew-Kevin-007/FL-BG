@@ -5,7 +5,7 @@ import Hero from "@/components/home/Hero";
 import HomeBehaviors from "@/components/home/HomeBehaviors";
 import ShelfDivider from "@/components/home/ShelfDivider";
 import ShopBySport from "@/components/home/ShopBySport";
-import TravelEssentials from "@/components/home/TravelEssentials";
+import FeaturedProducts from "@/components/site/sections/FeaturedProducts";
 import Trending from "@/components/home/Trending";
 import { BRAND } from "@/lib/brand";
 
@@ -23,7 +23,7 @@ export default function Home() {
       <div>
         <Featured />
         <Trending />
-        <TravelEssentials />
+        <FeaturedProducts />
         <ShopBySport />
         <ShelfDivider />
       </div>

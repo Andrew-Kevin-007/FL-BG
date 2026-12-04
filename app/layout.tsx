@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { BRAND } from "@/lib/brand";
+import MarketProvider from "@/components/shop/MarketProvider";
 import "@/styles/fonts.css";
 import "@/styles/scraped.css";
 import "@/styles/reconstructed.css";
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><MarketProvider>{children}</MarketProvider></body>
     </html>
   );
 }

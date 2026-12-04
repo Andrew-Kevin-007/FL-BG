@@ -1,5 +1,7 @@
 import Link from "next/link";
 import EmailSignup from "@/components/shop/EmailSignup";
+import CurrentYear from "@/components/ui/CurrentYear";
+import MarketDetails from "@/components/shop/MarketDetails";
 import { BRAND } from "@/lib/brand";
 import styles from "./footer.module.css";
 
@@ -25,10 +27,7 @@ export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <EmailSignup />
-      <dl className={styles.locale}>
-        <div><dt>Language</dt><dd>English</dd></div>
-        <div><dt>Country</dt><dd>India / INR</dd></div>
-      </dl>
+      <MarketDetails className={styles.locale} />
       <nav aria-label="About Blossom" className={styles.links}>
         {brandLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
         {BRAND.socials.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
@@ -36,6 +35,10 @@ export default function SiteFooter() {
       <nav aria-label="Customer care" className={styles.links}>
         {careLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
       </nav>
+      <div className={styles.credits}>
+        <small>© <CurrentYear /> {BRAND.name}. All rights reserved.</small>
+        <small>Made by Red Studio</small>
+      </div>
     </footer>
   );
 }

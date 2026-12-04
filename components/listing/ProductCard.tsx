@@ -2,19 +2,20 @@
 
 import Placeholder from "@/components/ui/Placeholder";
 import { toggleFavourite, useWishlist } from "@/lib/cart/selections";
-import { discountPercent, formatPrice, type Product } from "@/lib/data/products";
+import { discountPercent, type Product } from "@/lib/data/products";
+import { localizedProduct } from "@/lib/market";
+import { useMarket } from "@/components/shop/MarketProvider";
 
 const SWATCH_CLASS = { White: "css-4u9z0c", Black: "css-1c51k3q", Grey: "css-1d1n64j" } as const;
 
 const HEART =
   "M16.794 3.75c1.324 0 2.568.516 3.504 1.451a4.96 4.96 0 010 7.008L12 20.508l-8.299-8.299a4.96 4.96 0 010-7.007A4.923 4.923 0 017.205 3.75c1.324 0 2.568.516 3.504 1.451l.76.76.531.531.53-.531.76-.76a4.926 4.926 0 013.504-1.451";
 
-function Price({ product }: { product: Product }) {
+function Price({ product, money }: { product: Product; money: (amount: number) => string }) {
   if (!product.mrp) {
     return (
       <h3 className="css-1a142u8">
-        <span>₹</span>
-        {formatPrice(product.price)}
+        {money(product.price)}
       </h3>
     );
   }
@@ -22,12 +23,10 @@ function Price({ product }: { product: Product }) {
     <div className="css-1do65pn">
       <div className="css-ov1ktg">
         <h3 className="css-6k8kzr">
-          <span>₹</span>
-          {formatPrice(product.price)}
+          {money(product.price)}
         </h3>
         <h3 className="css-1iowrtp">
-          <span>₹</span>
-          {formatPrice(product.mrp)}
+          {money(product.mrp)}
         </h3>
       </div>
       <span className="css-1k77056">{discountPercent(product)}% off</span>
@@ -36,7 +35,9 @@ function Price({ product }: { product: Product }) {
 }
 
 /** Product tile used by the listing (and reusable anywhere products are shown). */
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product: baseProduct }: { product: Product }) {
+  const { market, money } = useMarket();
+  const product = localizedProduct(baseProduct, market);
   const saved = useWishlist().includes(product.slug);
   const titleId = `${product.slug}-title`;
   const subId = `${product.slug}-sub`;
@@ -68,7 +69,7 @@ export default function ProductCard({ product }: { product: Product }) {
                 ))}
               </div>
             )}
-            <Price product={product} />
+            <Price product={product} money={money} />
           </div>
         </a>
         <button

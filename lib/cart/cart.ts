@@ -1,4 +1,4 @@
-import { getProduct } from "@/lib/data/products";
+import { getProduct, type Product } from "@/lib/data/products";
 
 /** Only identifiers and quantity are stored; prices always come from product data. */
 export interface CartLine {
@@ -22,10 +22,10 @@ export const addLine = (cart: CartLine[], add: CartLine): CartLine[] => {
   return cart.map((l, j) => (j === i ? { ...l, qty: clamp(l.qty + add.qty) } : l));
 };
 
-export const summary = (cart: CartLine[]) =>
+export const summary = (cart: CartLine[], productFor: (slug: string) => Product | undefined = getProduct) =>
   cart.reduce(
     (t, l) => {
-      const p = getProduct(l.slug);
+      const p = productFor(l.slug);
       if (!p) return t;
       return {
         count: t.count + l.qty,

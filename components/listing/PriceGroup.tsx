@@ -2,33 +2,45 @@
 
 import { useState } from "react";
 import { FilterSection } from "./FilterGroup";
-import { formatPrice } from "@/lib/data/products";
-import { PRICE_BOUNDS } from "@/lib/listing/filtering";
-
-const [LOW, HIGH] = PRICE_BOUNDS;
-const pct = (v: number) => ((v - LOW) / (HIGH - LOW)) * 100;
-const clamp = (v: number) => Math.min(HIGH, Math.max(LOW, v));
+import { useMarket } from "@/components/shop/MarketProvider";
 
 interface PriceGroupProps {
   applied: [number, number];
+  bounds: [number, number];
   onApply: (range: [number, number]) => void;
 }
 
 /** Min/max inputs + dual slider. Changes are staged until Apply, as on the original. */
-export default function PriceGroup({ applied, onApply }: PriceGroupProps) {
+export default function PriceGroup({ applied, bounds: [low, high], onApply }: PriceGroupProps) {
+  const { money, priceStep, market } = useMarket();
+  const step = market.country === "IN" ? 1 : priceStep;
+  const scale = 1 / step;
+  const pct = (value: number) => high === low ? 0 : ((value - low) / (high - low)) * 100;
+  const clamp = (value: number) => Math.min(high, Math.max(low, Number.isFinite(value) ? value : low));
   // Staged (not yet applied) values; cleared whenever the applied range changes.
   const [draft, setDraft] = useState<[number, number] | null>(null);
+  const [input, setInput] = useState<{ edge: "min" | "max"; value: string } | null>(null);
   const [seen, setSeen] = useState(applied);
   if (seen !== applied) {
     setSeen(applied);
     setDraft(null);
+    setInput(null);
   }
   const [min, max] = draft ?? applied;
 
   const dirty = draft !== null && (min !== applied[0] || max !== applied[1]);
   const setLow = (v: number) => setDraft([Math.min(clamp(v), max), max]);
   const setHigh = (v: number) => setDraft([min, Math.max(clamp(v), min)]);
-  const number = (s: string) => Number(s.replace(/\D/g, "")) || 0;
+  const updateInput = (edge: "min" | "max", value: string) => {
+    if (!/^\d*[.,]?\d*$/.test(value)) return;
+    setInput({ edge, value });
+    const amount = Number(value.replace(",", "."));
+    if (Number.isFinite(amount)) {
+      const rounded = Math.round(amount * scale) / scale;
+      if (edge === "min") setLow(rounded);
+      else setHigh(rounded);
+    }
+  };
 
   return (
     <FilterSection title="Shop By Price">
@@ -39,7 +51,7 @@ export default function PriceGroup({ applied, onApply }: PriceGroupProps) {
             <div className="css-110u7ph">
               <div className="css-xj113m">
                 <div className="css-1il9616">
-                  <input className="css-bz0elk" inputMode="numeric" name="minAmount" value={min} onChange={(e) => setLow(number(e.target.value))} />
+                  <input className="css-bz0elk" inputMode="decimal" name="minAmount" aria-label="Minimum amount" value={input?.edge === "min" ? input.value : min} onBlur={() => setInput(null)} onChange={(e) => updateInput("min", e.target.value)} />
                   <label className="css-1ynminv">Min. Amount</label>
                 </div>
               </div>
@@ -47,7 +59,7 @@ export default function PriceGroup({ applied, onApply }: PriceGroupProps) {
             <div className="css-110u7ph">
               <div className="css-xj113m">
                 <div className="css-1il9616">
-                  <input className="css-bz0elk" inputMode="numeric" name="maxAmount" value={max} onChange={(e) => setHigh(number(e.target.value))} />
+                  <input className="css-bz0elk" inputMode="decimal" name="maxAmount" aria-label="Maximum amount" value={input?.edge === "max" ? input.value : max} onBlur={() => setInput(null)} onChange={(e) => updateInput("max", e.target.value)} />
                   <label className="css-1ynminv">Max. Amount</label>
                 </div>
               </div>
@@ -58,12 +70,12 @@ export default function PriceGroup({ applied, onApply }: PriceGroupProps) {
             <div className="css-ml0fzh">
               <div className="css-19dh5l8" style={{ left: `${pct(min)}%`, right: `${100 - pct(max)}%` }} />
             </div>
-            <input type="range" aria-label="Minimum price" min={LOW} max={HIGH} value={min} onChange={(e) => setLow(Number(e.target.value))} className="css-3l8agm" />
-            <input type="range" aria-label="Maximum price" min={LOW} max={HIGH} value={max} onChange={(e) => setHigh(Number(e.target.value))} className="css-3l8agm" />
+            <input type="range" aria-label="Minimum price" min={low} max={high} step={step} value={min} onChange={(e) => setLow(Number(e.target.value))} className="css-3l8agm" />
+            <input type="range" aria-label="Maximum price" min={low} max={high} step={step} value={max} onChange={(e) => setHigh(Number(e.target.value))} className="css-3l8agm" />
           </div>
           <div className="css-vtv1ol">
-            <div className="css-10o7qrz">₹{formatPrice(LOW)}</div>
-            <div className="css-10o7qrz">₹{formatPrice(HIGH)}</div>
+            <div className="css-10o7qrz">{money(low)}</div>
+            <div className="css-10o7qrz">{money(high)}</div>
           </div>
           <button className="css-1wqpzwk" disabled={!dirty} onClick={() => onApply([min, max])}>
             Apply
