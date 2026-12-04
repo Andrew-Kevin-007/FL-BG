@@ -125,10 +125,7 @@ export const TESTIMONIALS: Testimonial[] = [
 /* ---------- About ---------- */
 
 export const ABOUT = {
-  hero: {
-    headline: "About Blossom",
-    lede: "We make clothing in Tamil Nadu. Our garments take different paths from our workrooms. Some become the uniform of an institution or a workplace. Others carry KEECAT, our clothing label, into shops across the state.",
-  },
+  intro: "When V. X. Samuel Selva Rajan opened his workshop in Dindigul, he began with school uniforms. House teams came to him for T-shirts and track pants, and the workshop took up knitting. Today, alongside those uniforms, we make shirts that leave our workrooms with a label of their own: KEECAT.",
   founders: [
     { name: "V. X. Samuel Selva Rajan", role: "Founder and proprietor", bio: "In 2012, V. X. Samuel Selva Rajan founded Blossom in Dindigul with five industrial sewing machines. Our early work was in uniforms. Orders from schools and colleges helped us grow, and making house T-shirts and track pants took us into knitting." },
   ] satisfies Founder[],

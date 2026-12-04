@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBand from "@/components/site/sections/CtaBand";
-import Founders from "@/components/site/sections/Founders";
 import Process from "@/components/site/sections/Process";
-import StatsRow from "@/components/site/sections/StatsRow";
 import { ABOUT } from "@/lib/content/site";
 import styles from "./about.module.css";
 
@@ -16,15 +14,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main tabIndex={-1} id="mainContent" className={styles.page}>
-      <section className={`${styles.wrap} ${styles.split} ${styles.hero}`}>
-        <div>
-          <p className={styles.eyebrow}>Dindigul, Tamil Nadu</p>
-          <h1 className={styles.headline}>{ABOUT.hero.headline}</h1>
-        </div>
-        <p className={styles.lede}>{ABOUT.hero.lede}</p>
+      <section className={styles.opening} aria-labelledby="about-title">
+        <h1 id="about-title" className="visually-hidden">About Blossom</h1>
+        {/* Holds the crop for the client's opening photograph. */}
+        <div className={styles.photoSpace} aria-hidden="true" />
+        <p className={styles.intro}>{ABOUT.intro}</p>
       </section>
-
-      <Founders />
 
       <section className={`${styles.wrap} ${styles.split}`}>
         <h2 className={styles.h2}>Our work today</h2>
@@ -34,8 +29,6 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-
-      <StatsRow stats={ABOUT.stats} />
 
       <Process id="craft" eyebrow="Our range" headline="What we make and supply." steps={ABOUT.craft} />
 
