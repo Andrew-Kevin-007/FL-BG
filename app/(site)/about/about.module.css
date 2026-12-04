@@ -2,7 +2,7 @@
 .wrap{max-width:1600px;margin:0 auto;padding:0 var(--gutter);}
 .opening{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;column-gap:clamp(3rem,8vw,9rem);max-width:1480px;margin-inline:auto;padding:clamp(3rem,7vw,7rem) clamp(24px,5vw,80px);}
 .photoSpace{aspect-ratio:6/5;width:100%;background:#f5f4f1;}
-.intro{max-width:35ch;margin:0;font:400 clamp(1.1rem,1.55vw,1.55rem)/1.65 var(--font-text);text-wrap:pretty;}
+.intro{max-width:39ch;margin:0;font:400 clamp(1rem,1.2vw,1.25rem)/1.7 "Blossom Nav",Arial,sans-serif;text-wrap:pretty;}
 @media(max-width:700px){.opening{grid-template-columns:1fr;row-gap:2.25rem;}.photoSpace{aspect-ratio:4/3;}.intro{margin-inline:auto;}}
 .pill{display:inline-flex;align-items:center;justify-content:center;padding:0.75rem 1.75rem;border-radius:24px;background:var(--ink);color:#fff;font:500 1rem/1.5 var(--font-medium);text-decoration:none;transition:background .15s ease;}
 .pill:hover{background:#39393b;}

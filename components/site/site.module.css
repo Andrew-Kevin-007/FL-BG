@@ -1,12 +1,5 @@
-@font-face {
-  font-family: "Blossom Nav";
-  src: url("/fonts/inter-latin-opsz-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 .header {
-  --nav-inset: clamp(16px, 2vw, 26px);
+  --nav-inset: clamp(20px, 2.15vw, 48px);
   --nav-height: 61px;
   position: sticky;
   top: 0;
@@ -23,8 +16,7 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   box-sizing: border-box;
-  width: 94%;
-  max-width: 1200px;
+  width: 100%;
   min-height: var(--nav-height);
   margin-inline: auto;
   padding-inline: var(--nav-inset);
@@ -99,7 +91,6 @@
 
 @media (max-width: 760px) {
   .header { --nav-inset: 16px; --nav-height: 51px; }
-  .bar { width: 100%; }
   .wordmark { width: 68px; }
   .mobileMenu { display: inline-flex; justify-self: start; }
   .primary, .utilities > :not(:last-child) { display: none; }

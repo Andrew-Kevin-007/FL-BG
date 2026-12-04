@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Blossom Nav";
+  src: url("/fonts/inter-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /* Marcellus by Astigmatic, distributed under the SIL Open Font License 1.1. */
 @font-face {
   font-family: "Marcellus";

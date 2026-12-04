@@ -86,7 +86,7 @@ export default function SiteHeader() {
         <div className={styles.primary}>
           {link("Shop", "/shop")}
           {trigger("Explore")}
-          {link("Journal", "/about")}
+          {link("Journal", "/journal")}
         </div>
         {trigger("Menu", styles.mobileMenu)}
         <Link href="/about" className={styles.wordmark} aria-label="About Blossom" onClick={() => setPanel(null)}>
@@ -110,7 +110,7 @@ export default function SiteHeader() {
               <>
                 {link("Shop", "/shop")}
                 {trigger("Explore")}
-                {link("Journal", "/about")}
+                {link("Journal", "/journal")}
                 {trigger("Search")}
                 {trigger("Wishlist")}
               </>
