@@ -1,8 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { getProduct } from "@/lib/data/products";
-import { addLine, parseCart, sameVariant, type CartLine } from "./cart";
+import { addLine, isProductSlug, MAX_QTY, parseCart, sameVariant, type CartLine } from "./cart";
 
 // The store worktree uses the same cart key and variant format.
 const CART = "blossom-cart-v1";
@@ -37,11 +36,11 @@ function subscribe(notify: () => void) {
 }
 
 function wishlist(raw: string | null): string[] {
-  if (!raw) return [];
+  if (!raw || raw.length > 16000) return [];
   try {
     const data: unknown = JSON.parse(raw);
     return Array.isArray(data)
-      ? [...new Set(data.filter((slug): slug is string => typeof slug === "string" && !!getProduct(slug)))]
+      ? [...new Set(data.filter(isProductSlug))].slice(0, 120)
       : [];
   } catch { return []; }
 }
@@ -52,8 +51,9 @@ export function useWishlist() {
 }
 
 export function toggleFavourite(slug: string) {
+  if (!isProductSlug(slug)) return;
   const saved = wishlist(read(WISHLIST));
-  write(WISHLIST, saved.includes(slug) ? saved.filter((item) => item !== slug) : [...saved, slug]);
+  write(WISHLIST, saved.includes(slug) ? saved.filter((item) => item !== slug) : [slug, ...saved].slice(0, 120));
 }
 
 export function useCart() {
@@ -71,4 +71,9 @@ export function addToCart(line: CartLine) {
 
 export function removeFromCart(line: CartLine) {
   write(CART, parseCart(read(CART)).filter((item) => !sameVariant(item, line)));
+}
+
+export function setCartQuantity(line: CartLine, qty: number) {
+  if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return;
+  write(CART, parseCart(read(CART)).map((item) => sameVariant(item, line) ? { ...item, qty } : item));
 }

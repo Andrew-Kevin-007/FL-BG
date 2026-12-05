@@ -1,6 +1,9 @@
 import { BRAND } from "@/lib/brand";
 import { CONTACT } from "@/lib/content/site";
 import { getBookingUrl, partnershipEmail } from "@/lib/partnershipContact";
+import { enquiryMailbox } from "@/lib/email/subscriptions";
+import ContactForm from "@/components/help/ContactForm";
+import Link from "next/link";
 import s from "./sections.module.css";
 
 /** Contact page body: direct contact details beside the Calendly scheduler.
@@ -8,10 +11,10 @@ import s from "./sections.module.css";
 export default function BookMeeting() {
   const calendlySrc = getBookingUrl();
   const contacts = [
-    { label: "Phone", value: BRAND.phone, href: `tel:${BRAND.phone.replace(/\s/g, "")}` },
-    { label: "WhatsApp", value: "Message us", href: `https://wa.me/${BRAND.whatsapp}` },
+    ...(BRAND.phone ? [{ label: "Phone", value: BRAND.phone, href: `tel:${BRAND.phone.replace(/\s/g, "")}` }] : []),
+    ...(/^\d{7,15}$/.test(BRAND.whatsapp) ? [{ label: "WhatsApp", value: "Message us", href: `https://wa.me/${BRAND.whatsapp}` }] : []),
     ...(partnershipEmail ? [{ label: "Email", value: partnershipEmail, href: `mailto:${partnershipEmail}` }] : []),
-    { label: "Visit", value: BRAND.address, href: `https://maps.google.com/?q=${encodeURIComponent(BRAND.address)}` },
+    ...(BRAND.address ? [{ label: "Visit", value: BRAND.address, href: `https://maps.google.com/?q=${encodeURIComponent(BRAND.address)}` }] : []),
   ];
 
   return (
@@ -32,11 +35,8 @@ export default function BookMeeting() {
                 </a>
               </li>
             ))}
-            <li>
-              <span>Hours</span>
-              <span className={s.contactValue}>{CONTACT.hours}</span>
-            </li>
           </ul>
+          {enquiryMailbox() ? <ContactForm /> : <Link className={s.profileLink} href="/shop/help">Visit customer care</Link>}
           {BRAND.profilePdf && (
             <p className={s.profileLink}>
               <a href={BRAND.profilePdf} className={`${s.pill} ${s.pillGhost}`} download>

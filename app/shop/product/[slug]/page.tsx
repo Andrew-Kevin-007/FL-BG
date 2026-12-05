@@ -1,65 +1,70 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import ProductCard from "@/components/listing/ProductCard";
 import ProductDetail from "@/components/product/ProductDetail";
 import EmailSignup from "@/components/shop/EmailSignup";
-import styles from "@/components/product/product.module.css";
-import Placeholder from "@/components/ui/Placeholder";
-import { getProduct, PRODUCTS } from "@/lib/data/products";
-
-const RELATED_COUNT = 4;
-const GALLERY = ["wide", "", "", "", ""] as const;
+import s from "@/components/product/product.module.css";
+import { catalogConfigured, getCatalogProduct, getRelatedProducts } from "@/lib/commerce/catalog";
+import { PRODUCTS } from "@/lib/data/products";
+import { unavailableSizes } from "@/lib/email/subscriptions";
+import { publicOrigin } from "@/lib/seo";
 
 type Params = Promise<{ slug: string }>;
+const readProduct = cache(getCatalogProduct);
 
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return catalogConfigured() ? [{ slug: "__catalogue__" }] : PRODUCTS.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const product = getProduct((await params).slug);
-  if (!product) return { title: "Product" };
+  const product = await readProduct((await params).slug);
+  if (!product) return { title: "Piece unavailable", robots: { index: false, follow: true } };
+  const canonical = `/shop/product/${product.slug}`;
   return {
-    title: product.name,
-    description: `${product.name}: ${product.subtitle}. Available online from Blossom.`,
-    alternates: { canonical: `/shop/product/${product.slug}` },
+    title: product.name, description: product.subtitle,
+    robots: { index: Boolean(publicOrigin && !product.preview), follow: true },
+    alternates: publicOrigin ? { canonical } : undefined,
+    openGraph: { title: product.name, description: product.subtitle, url: publicOrigin ? canonical : undefined },
   };
 }
 
 export default async function ProductPage({ params }: { params: Params }) {
-  const product = getProduct((await params).slug);
+  const product = await readProduct((await params).slug);
   if (!product) notFound();
-
-  const related = PRODUCTS.filter((p) => p.slug !== product.slug && p.category === product.category).slice(0, RELATED_COUNT);
-
+  const related = await getRelatedProducts(product);
+  const path = `/shop/product/${product.slug}`;
+  const categoryPath = `/shop/all?category=${encodeURIComponent(product.category)}`;
+  const hasMissingSizes = unavailableSizes(product).length > 0;
+  const structured = publicOrigin && !product.preview ? {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Product", "@id": publicOrigin + path + "#product", url: publicOrigin + path, name: product.name,
+        description: product.subtitle, category: product.category, brand: { "@type": "Brand", name: "Blossom" },
+        color: product.colours, size: product.sizes },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Collection", item: publicOrigin + "/shop/all" },
+        { "@type": "ListItem", position: 2, name: product.name, item: publicOrigin + path },
+      ] },
+    ],
+  } : null;
   return (
-    <main tabIndex={-1} id="mainContent" className={styles.page}>
-      <nav className={styles.crumbs} aria-label="Breadcrumb">
-        <Link href="/shop">Home</Link>
-        <span aria-hidden="true">/</span>
-        <Link href="/shop/all">Shop</Link>
-        <span aria-hidden="true">/</span>
-        <span>{product.name}</span>
+    <main tabIndex={-1} id="mainContent" className={s.page}>
+      {structured && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />}
+      <nav className={s.crumbs} aria-label="Breadcrumb">
+        <Link href="/shop/all">Collection</Link><span aria-hidden="true">/</span><Link href={categoryPath}>{product.category}</Link>
       </nav>
-
-      <div className={styles.layout}>
-        <div className={styles.gallery}>
-          {GALLERY.map((kind, i) => (
-            <Placeholder key={i} className={`${styles.shot}${kind === "wide" ? ` ${styles.shotWide}` : ""}`} />
-          ))}
-        </div>
-        <ProductDetail product={product}><EmailSignup product={product} /></ProductDetail>
+      <div className={s.layout}>
+        <div className={s.shot} aria-hidden="true" />
+        <ProductDetail key={product.slug} product={product}>
+          {hasMissingSizes ? <EmailSignup product={product} /> : null}
+        </ProductDetail>
       </div>
-
       {related.length > 0 && (
-        <section className={styles.related} aria-label="You might also like">
-          <h2>You might also like</h2>
-          <div className={styles.relatedGrid}>
-            {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
+        <section className={s.related} aria-labelledby="related-heading">
+          <div className={s.relatedHeader}><h2 id="related-heading">More from {product.category.toLowerCase()}</h2><Link href={categoryPath}>View the selection</Link></div>
+          <div className={s.relatedGrid}>{related.map((other) => <ProductCard key={other.slug} product={other} />)}</div>
         </section>
       )}
     </main>

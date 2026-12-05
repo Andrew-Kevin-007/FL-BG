@@ -1,0 +1,33 @@
+.page { color: #292721; margin: auto; width: min(100%, 66rem); padding: clamp(2.5rem,7vw,6rem) clamp(1rem,4vw,3rem); font: 400 .94rem/1.6 "Blossom Nav",Arial,sans-serif; overflow-wrap: anywhere; }
+.page :where(h1,h2,p,ul,fieldset) { margin: 0; }
+.page h1,.page h2,.page legend { font-family: var(--font-display); font-weight: 400; line-height: 1.2; }
+.page h1 { font-size: clamp(2.4rem,7vw,4rem); }
+.page h2 { font-size: clamp(1.65rem,4vw,2.1rem); }
+.page section { padding-block: 1.6rem; border-top: 1px solid #d9d5cc; margin-top: 1.2rem; }
+.line,.list li { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.list { padding: 0; list-style: none; margin-block: .75rem; }
+.list li { border-bottom: 1px solid #e7e3dc; padding-block: .65rem; }
+.list strong,.list small { font-weight: 400; font-size: .82rem; }
+.list small { display: block; color: #655f56; }
+.page button { font: inherit; color: inherit; border: 0; background: transparent; text-decoration: underline; text-underline-offset: .24em; min-height: 44px; cursor: pointer; }
+.page button:disabled { opacity: .55; }
+.page button.primary { padding-inline: 1rem; color: #fff; background: #292721; text-decoration: none; }
+.page label { display: grid; gap: .22rem; max-width: 30rem; font-size: .87rem; }
+.page :where(input,textarea,select) { width: 100%; min-width: 0; color: inherit; background: white; padding: .55rem .65rem; min-height: 44px; border-radius: 0; border: 1px solid #a69f95; font: inherit; font-size: 1rem; }
+.fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem 1.5rem; }
+.fields label { max-width: none; }
+.fields .check { display: flex; align-items: center; gap: .5rem; }
+.check input { width: 1.2rem; min-height: 1.2rem; height: 1.2rem; }
+.wide { grid-column: 1 / -1; }
+.variant { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto auto; gap: .65rem; align-items: end; margin-block: .75rem; }
+.variant span { align-self: center; font-size: .8rem; }
+.page fieldset { min-width: 0; border: none; padding: 1.6rem 0 .4rem; }
+.page legend { float: left; width: 100%; font-size: 1.4rem; margin-bottom: .7rem; }
+.page fieldset p { margin-bottom: 1rem; }
+.editor { background: #f7f6f3; padding-inline: clamp(.8rem,3vw,2rem); }
+.editor form { padding-top: .8rem; }
+.order { padding-block: .75rem; border-bottom: 1px solid #dedbd4; }
+.order summary { cursor: pointer; }
+.order address { margin-top: .6rem; font-style: normal; }
+.page :focus-visible { outline: 2px solid #685d45; outline-offset: 3px; }
+@media(max-width: 640px) { .fields { grid-template-columns: 1fr; } .variant { grid-template-columns: repeat(3,minmax(0,1fr)); border-bottom: 1px solid #d9d5cc; padding-block: .5rem; } .variant button { grid-column: span 2; } }

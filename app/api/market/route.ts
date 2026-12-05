@@ -1,4 +1,4 @@
-import { PRODUCTS } from "@/lib/data/products";
+import { getCatalogProducts } from "@/lib/commerce/catalog";
 import { getMarket, india, type ProductPrice } from "@/lib/market";
 
 function browserCountry(languages: string) {
@@ -18,7 +18,7 @@ function browserCountry(languages: string) {
   return "IN";
 }
 
-function loadPriceBook(country: string, currency: string) {
+async function loadPriceBook(country: string, currency: string) {
   try {
     const books = JSON.parse(process.env.BLOSSOM_MARKET_PRICE_BOOKS || "{}");
     const source = books?.[country];
@@ -28,7 +28,7 @@ function loadPriceBook(country: string, currency: string) {
       typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 1e8 && Number(value.toFixed(digits)) === value;
 
     const prices: Record<string, ProductPrice> = {};
-    for (const { slug } of PRODUCTS) {
+    for (const { slug } of await getCatalogProducts()) {
       const entry = source[slug];
       if (!entry || !validAmount(entry.price)) return null;
       if (entry.mrp !== undefined && (!validAmount(entry.mrp) || entry.mrp <= entry.price)) return null;
@@ -40,14 +40,14 @@ function loadPriceBook(country: string, currency: string) {
   }
 }
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   // The hosting edge supplies country. Browser preferences cover hosts without geolocation.
   const edgeCountry = request.headers.get("x-vercel-ip-country") ?? request.headers.get("cf-ipcountry") ?? "";
   const country = /^[A-Z]{2}$/.test(edgeCountry) && !["XX", "T1"].includes(edgeCountry)
     ? edgeCountry
     : browserCountry(request.headers.get("accept-language") ?? "");
   const market = getMarket(country);
-  const prices = country !== "IN" && market ? loadPriceBook(country, market.currency) : null;
+  const prices = country !== "IN" && market ? await loadPriceBook(country, market.currency) : null;
   return Response.json(
     prices && market ? { ...market, country, prices } : india,
     { headers: { "Cache-Control": "private, no-store", "Vary": "Accept-Language, X-Vercel-IP-Country, CF-IPCountry" } },

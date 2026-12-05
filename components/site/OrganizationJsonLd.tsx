@@ -1,28 +1,31 @@
 import { BRAND } from "@/lib/brand";
+import { publicOrigin } from "@/lib/seo";
 
 /** Structured data telling search engines who Blossom is (store + website).
  *  Built only from our own constants; "<" is escaped so the JSON can never close the script tag. */
 export default function OrganizationJsonLd() {
+  if (!publicOrigin) return null;
   const data = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ClothingStore",
-        "@id": `${BRAND.siteUrl}/#organization`,
+        "@type": "Organization",
+        "@id": `${publicOrigin}/#organization`,
         name: BRAND.name,
         description: BRAND.description,
-        url: BRAND.siteUrl,
-        telephone: BRAND.phone,
-        email: BRAND.email,
-        address: { "@type": "PostalAddress", streetAddress: BRAND.address, addressLocality: BRAND.city, addressRegion: BRAND.region, addressCountry: "IN" },
+        url: publicOrigin,
+        logo: `${publicOrigin}/blossom-logo.svg`,
+        foundingDate: BRAND.founded,
+        telephone: BRAND.phone || undefined,
+        email: BRAND.email || undefined,
         sameAs: BRAND.socials.map((s) => s.href),
       },
       {
         "@type": "WebSite",
-        "@id": `${BRAND.siteUrl}/#website`,
+        "@id": `${publicOrigin}/#website`,
         name: BRAND.name,
-        url: BRAND.siteUrl,
-        publisher: { "@id": `${BRAND.siteUrl}/#organization` },
+        url: publicOrigin,
+        publisher: { "@id": `${publicOrigin}/#organization` },
       },
     ],
   };

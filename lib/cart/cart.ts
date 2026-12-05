@@ -50,15 +50,19 @@ export function parseCart(raw: string | null): CartLine[] {
   for (const item of data.slice(0, MAX_LINES)) {
     if (typeof item !== "object" || item === null) continue;
     const { slug, size, colour, qty } = item as Record<string, unknown>;
-    const p = typeof slug === "string" ? getProduct(slug) : undefined;
-    if (!p || typeof size !== "string" || typeof colour !== "string") continue;
-    if (!p.sizes.some((s) => s === size) || !p.colours.some((c) => c === colour)) continue;
+    // An archived product still needs a removable line; availability is resolved against today's catalogue.
+    if (!isProductSlug(slug) || typeof size !== "string" || typeof colour !== "string" ||
+        !size.trim() || !colour.trim() || size.length > 30 || colour.length > 60) continue;
     if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) continue;
-    const entry = { slug: p.slug, size, colour, qty };
+    const entry = { slug, size, colour, qty };
     const dup = out.findIndex((l) => sameVariant(l, entry));
     // Duplicate variants merge so React keys stay unique.
     if (dup === -1) out.push(entry);
     else out[dup] = { ...out[dup], qty: clamp(out[dup].qty + qty) };
   }
   return out;
+}
+
+export function isProductSlug(value: unknown): value is string {
+  return typeof value === "string" && value.length <= 120 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 }

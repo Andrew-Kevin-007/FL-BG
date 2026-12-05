@@ -15,6 +15,7 @@ const brandLinks = [
 ];
 
 const careLinks = [
+  { label: "My account", href: "/account" },
   { label: "Contact", href: "/contact" },
   { label: "FAQ", href: "/shop/help" },
   { label: "Shipping", href: "/shop/help/delivery-returns#shipping" },

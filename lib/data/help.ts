@@ -23,11 +23,11 @@ export const FAQS: Faq[] = [
   },
   {
     id: "payment", topic: "Shopping", question: "Can I place an order or pay here?",
-    answer: "The online shop currently offers catalogue browsing and a cart. Checkout and payment are closed. For an order you placed directly with Blossom, keep your quotation or invoice and use the seller contact on it.",
+    answer: "Open your cart and choose Review checkout. You’ll see whether your selection and destination are eligible and can review the total before payment. Sample pieces are for preview only. For a direct order, use the seller contact on your quotation or invoice.",
   },
   {
     id: "delivery", topic: "Delivery", question: "When will my garments arrive, and what will delivery cost?",
-    answer: "For a direct purchase, check the delivery date, destination and charges in your written order. If any of these are missing, ask the seller to confirm them before paying. There is currently no online delivery tariff.",
+    answer: "For an online order, review the delivery charge in checkout. For a direct purchase, check the delivery date, destination and charges in your written order. Ask the seller to confirm any missing details before paying.",
   },
   {
     id: "wrong-item", topic: "Returns", question: "I ordered a medium and received a small. What should I do?",

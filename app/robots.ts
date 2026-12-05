@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { BRAND } from "@/lib/brand";
+import { publicOrigin } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
+  if (!publicOrigin) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin"] },
-    sitemap: new URL("/sitemap.xml", BRAND.siteUrl).toString(),
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/account", "/api/", "/shop/checkout"] },
+    sitemap: new URL("/sitemap.xml", publicOrigin).href,
   };
 }

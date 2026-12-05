@@ -1,53 +1,25 @@
-# Brand template (Next.js)
+# Blossom
 
-A layout-only storefront template: shared header and announcement bar, home, collection, product, About and Customer care. All photos are one gray placeholder and all copy is placeholder text.
+Run `npm ci`, then `npm run dev`. Open the homepage, collection at `/shop/all`, customer account at `/account`, or owner workspace at `/admin`. The sample collection works without credentials. Its garments and prices are previews.
 
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build
-```
+[Storefront research and section plan](docs/storefront-plan.md) · [Account, owner access and stock reminders](docs/accounts-and-inventory.md)
 
-## Structure
+## Connect a merchant environment
 
-| Path | What |
-| --- | --- |
-| `app/layout.tsx` | Shared shell: header, announcement bar, footer, behaviours |
-| `app/(site)/page.tsx` | Blossom landing page |
-| `app/shop` | Collection page: filters, sort, 3-column grid |
-| `app/product/[slug]` | Product detail |
-| `app/(site)/our-story`, `app/(site)/shop/help` | Our Story and customer care (FAQ and policies) |
-| `components/shell`, `home`, `listing`, `product`, `help`, `ui` | Components by area |
-| `lib/data` | **Placeholder products and FAQs. Replace these first.** |
-| `lib/listing` | Filtering and sorting logic |
-| `lib/behaviors` | Carousel, shelves, mega-menu, wishlist wiring |
-| `styles/` | Global CSS: `scraped.css` (layout rules), `reconstructed.css`, `interactions.css`, `listing.css`, `utilities.css`, `fonts.css` |
-| `public/fonts` | Inter with optical sizing (open source, SIL OFL): the "Brand Sans" family, closest open match to San Francisco |
+1. Set `BLOSSOM_PUBLIC_URL` and `BLOSSOM_APP_ORIGIN` to the site's HTTPS origin. Use the public domain for production indexing. Preview deployments should omit the public origin or set the preview hosting environment. Rebuild after changing the origin or catalogue configuration.
+2. Provision a PostgreSQL database and apply [the schema](docs/commerce/schema.sql) once using a migration role. For the runtime login grant CONNECT on the database, USAGE on schema blossom_store, SELECT on its tables and views, INSERT and UPDATE on products, variants and orders, DELETE on variants, INSERT on audit and payment_events, and USAGE on its sequences. Use a dedicated runtime login without schema ownership or DDL privileges. Set its TLS connection string as `DATABASE_URL`. For a private CA set `BLOSSOM_DATABASE_CA`. A different database engine needs a replacement for the transactional adapter.
+3. Connect identity, Redis and the verified owner as described in the account guide. Add approved catalogue pieces, prices and opening stock through the owner workspace. Configure verified seller and grievance details using the settings in `lib/customerCare.ts`.
+4. For Indian online payment, set Razorpay test credentials `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and a separate `RAZORPAY_WEBHOOK_SECRET`. Register the HTTPS endpoint `/api/checkout/webhook` for payment_link.paid, payment_link.expired, payment_link.partially_paid and payment_link.cancelled. Use signed provider events to confirm payment. Configure `BLOSSOM_DELIVERY_KEY` as 32 random bytes in hex, `BLOSSOM_DELIVERY_FEE_PAISE` as an integer and `BLOSSOM_DELIVERY_PINCODES` as approved comma-separated PIN codes (* for nationwide coverage). Preserve the encryption key with encrypted backups so existing delivery records remain readable.
+5. Set a separate random secret of at least 32 characters in `BLOSSOM_RECONCILE_SECRET`. Schedule authenticated POST requests to `/api/checkout/reconcile` every few minutes with the secret in the Bearer header. Monitor failed runs and orders marked for review. Exercise payment, cancellation, delayed confirmation, delivery lookup and recovery in the merchant's test account before enabling live credentials. The checkout supports INR and delivery in India.
+6. Other catalogue markets can enable display pricing via `BLOSSOM_MARKET_PRICE_BOOKS`, JSON keyed by US, GB, CA, SG or LK, then by product slug. Enter price and optional higher mrp in local major currency units for every published product in a market. An incomplete market book falls back to India.
+7. Verify the public sitemap and published product pages on the production origin, then submit the sitemap to the owner's Search Console property.
 
-## Before launch
+## Mail and meetings
 
-- Typeface: change the two files in `styles/fonts.css` to switch the brand font everywhere.
-- The help hub and three policies live under `/shop/help`. Configure the verified public seller name, principal and branch addresses, care email and phone, and named grievance officer, designation, email and phone using the `BLOSSOM_*` settings in `lib/customerCare.ts`. The owner must confirm delivery coverage, charges, return postage and any voluntary exchange terms before accepting online orders. The help hub uses the verified contacts directly.
-- Add to bag / favourites are front-end only.
+The footer uses Brevo double opt-in. Set `BREVO_API_KEY`, `BREVO_DOI_TEMPLATE_ID`, `BREVO_NEWSLETTER_LIST_ID`, and configure the shared Redis request limiter. The template needs a verified sender and confirmation link. Optional `BREVO_STOCK_LISTS` maps a slug and unavailable size to a separate list, such as `{"day-shirt:M":42}`. Send seasonal campaigns to confirmed newsletter subscribers and restock campaigns to the corresponding size list. Include unsubscribe links and honour suppressions.
 
-## Product emails and restocks
+For contact enquiries set `BREVO_SENDER_EMAIL` to a verified sender and `BLOSSOM_CARE_EMAIL` to the receiving mailbox. The partnership address is a fallback. Configure `BLOSSOM_PARTNERSHIP_EMAIL` and `BLOSSOM_CALENDLY_URL` to enable the direct partnership channels. Owner inventory reminders use the separate scheduler and recipients in the account guide.
 
-The footer and product alerts use Brevo double opt-in without customer accounts. Configure the following server-side settings before building or deploying. Use separate Brevo lists for each consent purpose.
+## Verify
 
-| Setting | Value |
-| --- | --- |
-| `BLOSSOM_PUBLIC_URL` | The site's public HTTPS origin for confirmation redirects |
-| `BREVO_API_KEY` | Server-only key with access to the contacts API |
-| `BREVO_DOI_TEMPLATE_ID` | Active double opt-in template with a verified sender and Brevo's confirmation link |
-| `BREVO_NEWSLETTER_LIST_ID` | List for seasonal news and new products |
-| `BREVO_STOCK_LISTS` | JSON map from product slug and unavailable size to a distinct numeric list ID, for example `{"product-01:XS":42}` |
-
-When a size returns, update availability in the catalogue and send a restock campaign to that size's confirmed list in Brevo. Seasonal campaigns use only the newsletter list. Include the provider's unsubscribe link in every campaign and retain its suppression settings. Stock levels in this catalogue are maintained manually. Configure the provider's retention rules and confirm delivery, consent and unsubscribe with an address you own before inviting customers. [Brevo confirmation API](https://developers.brevo.com/reference/create-doi-contact)
-
-## Partnership enquiries and catalogue markets
-
-Set `BLOSSOM_CALENDLY_URL` to the public Calendly event URL and `BLOSSOM_PARTNERSHIP_EMAIL` to the public email address for partnership enquiries. The Partnerships page activates each channel independently after configuration.
-
-India (INR) is the default catalogue. The US (USD), UK (GBP), Canada (CAD), Sri Lanka (LKR) and Singapore (SGD) can each activate by supplying a complete price book in `BLOSSOM_MARKET_PRICE_BOOKS`. The value is JSON keyed by country code, then product slug. Every catalogue product needs a positive `price` in the currency shown, with an optional higher `mrp`. For example, `{"US":{"product-01":{"price":49.95,"mrp":59.95}}}` illustrates one entry. The US book would require entries for every other active product before it can be shown.
-
-The storefront uses Vercel or Cloudflare's country header when available and falls back to the browser's regional language preference. Unknown countries or incomplete price books use the India catalogue. Regional English labels and currency formatting are available. Additional site languages require translated content. The market setting is for catalogue display and does not set a shipping destination or enable checkout.
+Run `npm run lint`, `npm run build`, `npm run test:commerce` and, with Node 24, `node --experimental-transform-types --test tests/identity.test.mjs`. The commerce tests use an isolated PostgreSQL-compatible test instance. Neither suite sends email or charges a card.

@@ -1,6 +1,18 @@
-import { getProduct, SIZES, type Product } from "@/lib/data/products";
+import { getCatalogProduct } from "@/lib/commerce/catalog";
+import { isAvailable, SIZES, type Product } from "@/lib/data/products";
 
 const UPDATES = "updates";
+
+function limiterConfigured() {
+  return !!(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
+}
+
+export function enquiryMailbox() {
+  const key = process.env.BREVO_API_KEY?.trim();
+  const sender = process.env.BREVO_SENDER_EMAIL?.trim();
+  const to = process.env.BLOSSOM_CARE_EMAIL?.trim() || process.env.BLOSSOM_PARTNERSHIP_EMAIL?.trim();
+  return key && sender && to && limiterConfigured() ? { key, sender, to } : null;
+}
 
 function positiveId(value: unknown) {
   const id = typeof value === "number" || typeof value === "string" ? Number(value) : NaN;
@@ -38,16 +50,21 @@ function provider() {
   } catch {
     return null;
   }
-  if (!key || !template || origin.protocol !== "https:") return null;
+  if (!key || !template || origin.protocol !== "https:" || !limiterConfigured()) return null;
   return { key, template, origin: origin.origin, lists: configuredLists() };
 }
 
 export function signupOptions(product?: Product) {
   const settings = provider();
   if (!product) return settings?.lists.has(UPDATES) ? [{ topic: UPDATES, label: "Blossom updates" }] : [];
-  return SIZES.filter((size) => !product.sizes.includes(size))
+  return unavailableSizes(product)
     .map((size) => ({ topic: `${product.slug}:${size}`, label: size }))
     .filter(({ topic }) => settings?.lists.has(topic));
+}
+
+export function unavailableSizes(product: Product) {
+  const sizes = product.preview ? SIZES : product.sizes;
+  return sizes.filter((size) => product.colours.every((colour) => !isAvailable(product, colour, size)));
 }
 
 export async function requestConfirmation(email: string, topic: string) {
@@ -58,9 +75,9 @@ export async function requestConfirmation(email: string, topic: string) {
   let path = "/shop";
   if (topic !== UPDATES) {
     const [slug, size] = topic.split(":");
-    const product = getProduct(slug);
+    const product = await getCatalogProduct(slug);
     const variant = SIZES.find((candidate) => candidate === size);
-    if (!product || !variant || topic !== `${slug}:${variant}` || product.sizes.includes(variant)) return false;
+    if (!product || !variant || topic !== `${slug}:${variant}` || !unavailableSizes(product).includes(variant)) return false;
     path = `/shop/product/${product.slug}`;
   }
 

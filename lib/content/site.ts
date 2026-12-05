@@ -40,23 +40,23 @@ export interface Founder {
 export const HOME = {
   hero: {
     headline: "Made to be worn.",
-    lede: "We make KEECAT shirts, uniforms and teamwear in Tamil Nadu. The way a garment moves with the person wearing it teaches us what to improve in the next piece.",
+    lede: "A shirt buttoned to the collar on Monday, sleeves turned back by Friday. Clothes take their character from the people who wear them.",
   },
-  featured: { headline: "New in the store", cta: "View all" },
+  featured: { headline: "The wardrobe", cta: "View the collection" },
   partners: {
-    headline: "The fit we find together.",
-    text: "We make uniforms, workwear and kits for schools, hospitals, businesses and teams. We start with a sample, so the people who will wear it can tell us what needs to move or sit better before we cut the full order.",
-    cta: "Explore partnerships",
+    headline: "A shared silhouette.",
+    text: "A team takes the field. A shift changes hands. We make uniforms around the movements that bring people together.",
+    cta: "Plan a partnership",
   },
   story: {
-    headline: "It began with a uniform.",
-    text: "A workshop in Dindigul began with uniforms. When schools asked for sportswear, we took up knitting. That habit of listening carried into KEECAT, and it’s how we want to grow as we bring clothes made in Tamil Nadu to more of the world.",
-    cta: "Read Our Story",
+    headline: "The hand behind the seam.",
+    text: "A sleeve begins as a line on cloth. Its curve owes something to every fitting that came before. Meet the people who give Blossom its shape.",
+    cta: "Our Story",
   },
   journal: {
-    headline: "After the first wearing.",
-    text: "The Journal follows a garment beyond the workroom, from the first fitting to the details you notice after living in it.",
-    cta: "Read the Journal",
+    headline: "In the wearing.",
+    text: "Notes on the fit of a favourite shirt, the fall of a sleeve and the things worth noticing before the first wash.",
+    cta: "Visit the Journal",
     reading: [
       { label: "Start with the shirt you reach for", href: "/journal#material-care" },
       { label: "Judge a sample in motion", href: "/journal#uniform-sample" },
@@ -69,7 +69,7 @@ export const HOME = {
 export const PARTNERS = {
   hero: {
     headline: "Made for the people who wear your name.",
-    lede: "We make uniforms, team kits and workwear in Tamil Nadu. At every fitting, we look for the small things we can do better, from the ease of a sleeve to the way a collar sits. We want that care to travel beyond India with the clothes we make.",
+    lede: "A uniform belongs to everyone who wears it. We begin with their working day, then cut, fit and refine a piece around it.",
   },
   offeringsTitle: "Cloth for the days we share.",
   uniformCaption: "Uniform cloth and stitched garments.",
@@ -156,7 +156,6 @@ export const ABOUT = {
 /* ---------- Contact ---------- */
 
 export const CONTACT = {
-  headline: "Let’s talk.",
-  lede: "Questions about an order, a partnership, or our store? Book a time, call, or drop by.",
-  hours: "[Mon–Sat, 10am–8pm]",
+  headline: "Write to Blossom.",
+  lede: "Tell us about a piece you have in mind, a wardrobe for your team, or an order already on its way.",
 };

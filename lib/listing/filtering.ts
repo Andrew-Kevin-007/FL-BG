@@ -1,74 +1,39 @@
-import { discountPercent, type Product } from "@/lib/data/products";
+import { discountPercent, isAvailable, type Product } from "@/lib/data/products";
 
 export type SortKey = "featured" | "newest" | "price-asc" | "price-desc";
-
 export const SORT_OPTIONS: { key: SortKey; label: string }[] = [
-  { key: "featured", label: "Featured" },
-  { key: "newest", label: "Newest" },
-  { key: "price-desc", label: "Price: High-Low" },
-  { key: "price-asc", label: "Price: Low-High" },
+  { key: "featured", label: "Featured" }, { key: "newest", label: "New arrivals" },
+  { key: "price-asc", label: "Price, low to high" }, { key: "price-desc", label: "Price, high to low" },
 ];
 
-export interface FilterState {
-  category: string[];
-  colour: string[];
-  newOnly: boolean;
-  /** Minimum discount percent, or null for any. */
-  discount: number | null;
-  sizes: string[];
-  price: [number, number];
+export function priceBounds(products: Product[]): [number, number] {
+  if (!products.length) return [0, 0];
+  return products.reduce(([low, high], { price }) => [Math.min(low, price), Math.max(high, price)],
+    [products[0].price, products[0].price] as [number, number]);
 }
 
-export function priceBounds(products: Product[]): FilterState["price"] {
-  const prices = products.map(({ price }) => price);
-  return [Math.min(...prices), Math.max(...prices)];
-}
-
-export const emptyFilters = (bounds: FilterState["price"]): FilterState => ({
-  category: [],
-  colour: [],
-  newOnly: false,
-  discount: null,
-  sizes: [],
-  price: [...bounds],
-});
-
-export const hasActiveFilters = (f: FilterState, bounds: FilterState["price"]) =>
-  f.category.length > 0 ||
-  f.colour.length > 0 ||
-  f.newOnly ||
-  f.discount !== null ||
-  f.sizes.length > 0 ||
-  f.price[0] > bounds[0] ||
-  f.price[1] < bounds[1];
-
-const anyOf = (selected: string[], have: string[]) => selected.length === 0 || selected.some((s) => have.includes(s));
-
-export function matches(p: Product, f: FilterState): boolean {
-  return (
-    anyOf(f.category, [p.category]) &&
-    anyOf(f.colour, p.colours) &&
-    anyOf(f.sizes, p.sizes) &&
-    (!f.newOnly || p.isNew) &&
-    (f.discount === null || discountPercent(p) >= f.discount) &&
-    p.price >= f.price[0] &&
-    p.price <= f.price[1]
-  );
-}
-
-export function sortProducts(list: Product[], key: SortKey): Product[] {
-  const copy = [...list];
-  if (key === "price-asc") copy.sort((a, b) => a.price - b.price);
-  if (key === "price-desc") copy.sort((a, b) => b.price - a.price);
-  if (key === "newest") copy.sort((a, b) => Number(b.isNew) - Number(a.isNew));
-  return copy;
-}
-
-/** Selected filters as removable chips for the sidebar summary. */
-export function activeChips(f: FilterState, bounds: FilterState["price"], money: (amount: number) => string): string[] {
-  const chips = [...f.category, ...f.colour, ...f.sizes];
-  if (f.newOnly) chips.push("New");
-  if (f.discount !== null) chips.push(`${f.discount}% and above`);
-  if (f.price[0] > bounds[0] || f.price[1] < bounds[1]) chips.push(`${money(f.price[0])} – ${money(f.price[1])}`);
-  return chips;
+export function matchingProducts(products: Product[], params: URLSearchParams) {
+  const terms = (params.get("q") || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const sizes = params.getAll("size");
+  const colours = params.getAll("colour");
+  const categories = params.getAll("category");
+  const discount = Number(params.get("discount")) || 0;
+  const min = Number(params.get("min")) || 0;
+  const max = params.get("max");
+  const filtered = products.filter((product) => {
+    const searchable = [product.name, product.subtitle, product.category, ...product.colours].join(" ").toLowerCase();
+    if (!terms.every((term) => searchable.includes(term))) return false;
+    if (categories.length && !categories.includes(product.category)) return false;
+    if (params.get("new") === "1" && !product.isNew) return false;
+    if (product.price < min || (max && product.price > Number(max)) || discountPercent(product) < discount) return false;
+    if (colours.length && !product.colours.some((colour) => colours.includes(colour))) return false;
+    if (!sizes.length && params.get("stock") !== "1") return true;
+    return product.colours.some((colour) => (!colours.length || colours.includes(colour))
+      && product.sizes.some((size) => (!sizes.length || sizes.includes(size)) && isAvailable(product, colour, size)));
+  });
+  const sort = params.get("sort");
+  if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+  if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+  if (sort === "newest") filtered.sort((a, b) => Number(b.isNew) - Number(a.isNew));
+  return filtered;
 }

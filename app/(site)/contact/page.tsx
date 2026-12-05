@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import BookMeeting from "@/components/site/sections/BookMeeting";
-import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Book a meeting with ${BRAND.name}, call or WhatsApp us, or visit us in ${BRAND.city}.`,
+  description: "Contact Blossom about a garment, a retail order or a uniform partnership. Find meeting and customer care details.",
   alternates: { canonical: "/contact" },
 };
 

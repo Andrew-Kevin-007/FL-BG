@@ -1,0 +1,152 @@
+.page {
+  max-width: 74rem;
+  margin: auto;
+  padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+  color: #24211e;
+  min-height: 55vh;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.page h1,
+.page h2 {
+  font-family: Marcellus, Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.page h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  margin: 0 0 3rem;
+}
+.page h2 {
+  font-size: 1.7rem;
+  margin: 0 0 1.5rem;
+}
+.page a,
+.remove {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.page a:hover,
+.remove:hover {
+  color: #655849;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 8vw, 8rem);
+  align-items: start;
+}
+.items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+.items li,
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.items li {
+  border-top: 1px solid #d9d5cf;
+  padding: 1rem 0;
+}
+.items strong {
+  font-weight: 500;
+}
+.items small {
+  display: block;
+  color: #615b54;
+  margin: 0.25rem 0;
+}
+.remove {
+  font: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 0.5rem 0;
+  font-size: 0.8rem;
+}
+.total {
+  margin: 1rem 0;
+}
+.form {
+  display: grid;
+  gap: 1rem;
+}
+.form label:not(.terms) {
+  display: grid;
+  gap: 0.3rem;
+}
+.form label input:not([type="checkbox"]) {
+  border: 1px solid #a59d95;
+  border-radius: 0;
+  background: white;
+  color: #222;
+  padding: 0.7rem;
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.terms {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0.5rem 0;
+}
+.terms input {
+  flex: 0 0 auto;
+  accent-color: #302d28;
+}
+.pay {
+  border: 1px solid #262521;
+  background: #262521;
+  color: white;
+  font: inherit;
+  padding: 0.95rem;
+  cursor: pointer;
+}
+.pay:disabled {
+  opacity: 0.6;
+}
+.notice p,
+.empty p {
+  max-width: 32ch;
+  margin: 0 0 1.5rem;
+}
+.empty {
+  padding-bottom: 3rem;
+}
+.page :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.pay:focus-visible {
+  outline-color: #52493f;
+}
+.form p {
+  margin: 0;
+}
+.status {
+  max-width: 36rem;
+}
+.status p {
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page {
+    padding: 3rem 1.25rem;
+  }
+  .page h1 {
+    margin-bottom: 2rem;
+  }
+  .items li {
+    gap: 0.75rem;
+  }
+}

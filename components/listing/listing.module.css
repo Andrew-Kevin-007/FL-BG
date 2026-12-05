@@ -1,0 +1,88 @@
+.page {
+  width: min(100%, 100rem);
+  margin-inline: auto;
+  padding: 0 clamp(1.1rem, 4vw, 4.5rem) clamp(4rem, 8vw, 8rem);
+  color: #25231f;
+  font: 400 .875rem/1.55 "Blossom Nav", Arial, sans-serif;
+}
+.page, .page *, .card, .card * { box-sizing: border-box; }
+.heading { padding: clamp(2.8rem, 6vw, 6.25rem) 0 clamp(2rem, 3.5vw, 4rem); text-align: center; }
+.heading h1, .empty h2, .dialogHeader h2 {
+  margin: 0; font: 400 clamp(2.6rem, 5vw, 5rem)/1.05 var(--font-display); letter-spacing: -.035em;
+}
+.heading p { max-width: 47ch; margin: .95rem auto 0; color: #555149; text-wrap: balance; }
+.heading small { display: block; margin-top: .75rem; color: #69645c; font-size: .75rem; }
+.toolbar, .chips, .formFoot, .dialogHeader, .cardFoot, .caption { display: flex; align-items: center; gap: .5rem 1.35rem; }
+.toolbar { border-block: 1px solid #d8d5ce; flex-wrap: wrap; padding-block: .2rem; }
+.toolbar button, .card button, .dialogHeader button, .formFoot button, .chips button, .empty button {
+  border: 0; padding: 0; background: transparent; font: inherit; color: inherit; cursor: pointer;
+}
+.toolbar button, .toolbar label, .formFoot button, .dialogHeader button, .empty button { min-height: 44px; }
+.toolbar button:hover, .cardFoot button:hover, .dialogHeader button:hover, .formFoot button:hover, .empty button:hover { text-decoration: underline; text-underline-offset: .3em; }
+.sort { display: inline-flex; align-items: center; gap: .45rem; }
+.sort select { max-width: 10rem; min-height: 44px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.count { margin-left: auto; color: #666057; }
+.toolbar button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .3em; }
+.chips { flex-wrap: wrap; margin-top: .8rem; }
+.chips button { min-height: 36px; border-bottom: 1px solid #bdb7ae; }
+.grid, .roomy { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.45rem, 3vw, 3rem) clamp(.65rem, 1.5vw, 1.5rem); padding-top: 1.25rem; }
+.roomy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { position: relative; min-width: 0; color: #25231f; font: 400 .8125rem/1.5 "Blossom Nav", Arial, sans-serif; }
+.productLink { display: block; color: inherit; text-decoration: none; }
+.photo { aspect-ratio: 4 / 5; background: #eeede9; }
+.card:nth-child(3n + 2) .photo { background: #efebe5; }
+.card:nth-child(3n + 3) .photo { background: #e9e8e4; }
+.caption { align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .15rem .45rem; margin-top: .6rem; }
+.caption h3 { margin: 0; font: 400 clamp(.98rem, 1.37vw, 1.24rem)/1.3 var(--font-display); overflow-wrap: anywhere; }
+.caption p, .quickPrice { margin: 0; }
+.caption del, .quickPrice del { margin-left: .35rem; color: #6d6860; }
+.productLink:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+.card button.save { position: absolute; top: .3rem; right: .3rem; width: 44px; height: 44px; display: grid; place-items: center; }
+.save:hover svg { transform: scale(1.08); }
+.cardFoot { justify-content: space-between; gap: .25rem .5rem; flex-wrap: wrap; color: #676158; }
+.cardFoot button { min-height: 40px; color: #292621; text-decoration: underline; text-underline-offset: .22em; }
+.empty { text-align: center; padding: 4rem 1rem; }
+.empty h2 { margin-bottom: 1rem; font-size: 2rem; }
+.empty :is(a, button), .fullDetails { color: inherit; text-decoration: underline; text-underline-offset: .3em; }
+.dialog {
+  position: fixed; inset: 0 0 0 auto; width: min(100%, 29rem); max-width: none;
+  height: 100%; height: 100dvh; max-height: none; margin: 0; border: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem); background: #fff; color: #25231f;
+  font: 400 .9rem/1.5 "Blossom Nav", Arial, sans-serif; overscroll-behavior: contain;
+}
+.dialog::backdrop { background: rgb(30 27 21 / 32%); }
+.dialogHeader { align-items: baseline; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #dad6cf; }
+.dialogHeader h2 { font-size: clamp(1.9rem, 3vw, 2.7rem); }
+.filterForm { padding-block: .35rem 1rem; }
+.checks { min-width: 0; margin: 1.25rem 0; padding: 0; border: 0; }
+.checks legend { margin-bottom: .25rem; padding: 0; font-weight: 550; }
+.checks > div { display: flex; flex-wrap: wrap; gap: 0 .95rem; }
+.checks label { display: inline-flex; align-items: center; min-height: 40px; gap: .4rem; }
+.checks input[type=checkbox] { accent-color: #292621; width: 1rem; height: 1rem; }
+.checks .range { flex-wrap: nowrap; }
+.range label { display: grid; width: 50%; }
+.range input { width: 100%; min-height: 42px; border: 1px solid #aaa498; background: #fff; padding: 0 .55rem; color: inherit; font: inherit; }
+.formFoot { flex-wrap: wrap; border-top: 1px solid #d8d5ce; padding-top: 1rem; }
+.formFoot .primary { padding: 0 1rem; background: #282520; color: white; }
+.quickPrice { margin: 1rem 0 1.4rem; }
+.fullDetails { display: inline-flex; align-items: center; min-height: 44px; margin-top: .85rem; }
+.page :focus-visible, .card :focus-visible { outline: 2px solid #494439; outline-offset: 2px; }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .roomy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roomy { grid-template-columns: 1fr; }
+  .toolbar { column-gap: .8rem; }
+  .toolbar .view { margin-left: auto; }
+  .count { order: 1; width: 100%; margin-left: 0; padding-bottom: .3rem; font-size: .79rem; }
+  .caption { align-items: start; flex-direction: column; }
+  .cardFoot { display: grid; justify-content: start; gap: 0; margin-top: .2rem; }
+  .cardFoot button { text-align: left; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .save svg { transition: transform .16s ease; }
+  .dialog[open] { animation: panel-in .18s ease-out; }
+  @keyframes panel-in { from { opacity: .6; transform: translateX(.5rem); } }
+}

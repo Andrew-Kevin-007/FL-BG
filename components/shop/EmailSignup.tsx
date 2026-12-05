@@ -1,10 +1,10 @@
-import { signupOptions } from "@/lib/email/subscriptions";
-import { SIZES, type Product } from "@/lib/data/products";
+import { signupOptions, unavailableSizes } from "@/lib/email/subscriptions";
+import type { Product } from "@/lib/data/products";
 import EmailSignupForm from "./EmailSignupForm";
 import s from "./emailSignup.module.css";
 
 export default function EmailSignup({ product }: { product?: Product }) {
-  if (product && SIZES.every((size) => product.sizes.includes(size))) return null;
+  if (product && unavailableSizes(product).length === 0) return null;
   const options = signupOptions(product);
   if (!product) {
     return (

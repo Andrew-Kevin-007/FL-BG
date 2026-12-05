@@ -56,6 +56,8 @@
 .bar :is(a, button):hover { color: #636363; }
 .bar :is(a, button, input):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .mobileMenu { display: none; }
+.skip { position: absolute; left: 1rem; top: 0; transform: translateY(-150%); background: white; padding: .5rem; color: #111; z-index: 2; }
+.skip:focus { transform: translateY(0); }
 
 .panel {
   position: absolute;

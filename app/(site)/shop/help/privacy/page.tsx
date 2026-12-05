@@ -6,7 +6,10 @@ export const metadata = { title: "Privacy policy", alternates: { canonical: "/sh
 export default function Privacy() {
   return (
     <CareArticle title="Privacy policy">
-      <p>This notice covers Blossom’s catalogue, enquiries and optional email alerts. You can browse without creating a customer profile. Online checkout is closed, and this website does not collect card details.</p>
+      <p>This notice covers the catalogue, accounts, purchases, enquiries and optional emails. You can browse without an account.</p>
+      <h2>Accounts and orders</h2>
+      <p>If you open an account, our sign-in provider processes your email and a verification code. We use a session cookie to recognise your signed-in browser and retain the profile details you choose to enter. To protect accounts and forms, we also limit repeated requests.</p>
+      <p>Where checkout is available, we use your contact details, delivery address and chosen items to fulfil the order. The payment provider collects payment credentials on its own page. Blossom receives payment references and status updates and keeps the order records needed for fulfilment, support and accounting.</p>
       <h2>Your cart and wishlist</h2>
       <p>Your browser stores saved product identifiers and cart selections, including size, colour and quantity, on this device. You can remove items individually or clear this site’s browser data to erase both lists. On a shared device, another person using the same browser may see them.</p>
       <h2>Product emails and stock alerts</h2>

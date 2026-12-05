@@ -1,65 +1,66 @@
 "use client";
 
-import { CheckGroup } from "./FilterGroup";
-import PriceGroup from "./PriceGroup";
-import SizeGroup from "./SizeGroup";
 import { useMarket } from "@/components/shop/MarketProvider";
-import { CATEGORIES, COLOURS } from "@/lib/data/products";
-import { activeChips, hasActiveFilters, type FilterState } from "@/lib/listing/filtering";
+import { COLOURS, SIZES, type Product } from "@/lib/data/products";
+import { priceBounds } from "@/lib/listing/filtering";
+import s from "./listing.module.css";
 
-const DISCOUNT_STEPS = [10, 20, 30];
-const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+export const FACETS = ["category", "colour", "size", "min", "max", "new", "stock", "discount"] as const;
 
-interface FilterSidebarProps {
-  filters: FilterState;
-  bounds: FilterState["price"];
-  onChange: (next: FilterState) => void;
-  onReset: () => void;
+function Checks({ name, title, values, selected }: { name: string; title: string; values: string[]; selected: string[] }) {
+  return (
+    <fieldset className={s.checks}>
+      <legend>{title}</legend>
+      <div>{values.map((value) => (
+        <label key={value}><input type="checkbox" name={name} value={value} defaultChecked={selected.includes(value)} />{value}</label>
+      ))}</div>
+    </fieldset>
+  );
 }
 
-export default function FilterSidebar({ filters, bounds, onChange, onReset }: FilterSidebarProps) {
-  const { money, colourLabel } = useMarket();
-  const chips = activeChips(filters, bounds, money);
-  const set = (patch: Partial<FilterState>) => onChange({ ...filters, ...patch });
-  const discountLabel = (n: number) => `${n}% and above`;
-  const selectedDiscount = filters.discount === null ? [] : [discountLabel(filters.discount)];
-
+export default function FilterSidebar({ products, current, onApply }: {
+  products: Product[]; current: URLSearchParams; onApply: (data: FormData) => void;
+}) {
+  const { money, market, colourLabel } = useMarket();
+  const [min, max] = priceBounds(products);
+  const categories = [...new Set(products.map((product) => product.category))];
   return (
-    <div className="css-wsb7bf">
-      <div className="css-18w1vjc">
-        <div>
-          {chips.length > 0 && (
-            <div className="css-2i2frb">
-              {chips.map((c) => (
-                <div className="css-18t0l4v" key={c}>
-                  {c}
-                </div>
-              ))}
-            </div>
-          )}
-          <div className="css-1gm5z2r">
-            <button className="css-1rbp3h5" disabled={!hasActiveFilters(filters, bounds)} onClick={onReset}>
-              Reset
-            </button>
-          </div>
-          <div className="css-26gf0b">
-            <SizeGroup selected={filters.sizes} onToggle={(s) => set({ sizes: toggle(filters.sizes, s) })} />
-            <PriceGroup applied={filters.price} bounds={bounds} onApply={(price) => set({ price })} />
-            <CheckGroup
-              title="Discount"
-              options={DISCOUNT_STEPS.map(discountLabel)}
-              selected={selectedDiscount}
-              onToggle={(label) => {
-                const n = Number.parseInt(label, 10);
-                set({ discount: filters.discount === n ? null : n });
-              }}
-            />
-            <CheckGroup title="Product Label" options={["New"]} selected={filters.newOnly ? ["New"] : []} onToggle={() => set({ newOnly: !filters.newOnly })} />
-            <CheckGroup title={colourLabel} options={COLOURS} selected={filters.colour} onToggle={(c) => set({ colour: toggle(filters.colour, c) })} />
-            <CheckGroup title="Category" options={CATEGORIES} selected={filters.category} onToggle={(c) => set({ category: toggle(filters.category, c) })} />
-          </div>
+    <form className={s.filterForm} onSubmit={(event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const minInput = form.elements.namedItem("min") as HTMLInputElement;
+      const high = data.get("max");
+      if (high && Number(data.get("min")) > Number(high)) {
+        minInput.setCustomValidity("Enter a minimum below the maximum.");
+        minInput.reportValidity();
+        return;
+      }
+      onApply(data);
+    }} onInput={(event) => {
+      const minInput = event.currentTarget.elements.namedItem("min") as HTMLInputElement;
+      minInput?.setCustomValidity("");
+    }}>
+      <Checks name="category" title="Category" values={categories} selected={current.getAll("category")} />
+      <Checks name="colour" title={colourLabel} values={COLOURS.filter((colour) => products.some((product) => product.colours.includes(colour)))} selected={current.getAll("colour")} />
+      <Checks name="size" title="Size" values={SIZES} selected={current.getAll("size")} />
+      <fieldset className={s.checks}>
+        <legend>Price in {market.currency}</legend>
+        <div className={s.range}>
+          <label>From<input type="number" name="min" min="0" step="0.01" defaultValue={current.get("min") ?? ""} placeholder={money(min)} /></label>
+          <label>To<input type="number" name="max" min="0" step="0.01" defaultValue={current.get("max") ?? ""} placeholder={money(max)} /></label>
         </div>
-      </div>
-    </div>
+      </fieldset>
+      <fieldset className={s.checks}>
+        <legend>Selection</legend>
+        <div>
+          <label><input type="checkbox" name="new" value="1" defaultChecked={current.get("new") === "1"} />New arrivals</label>
+          <label><input type="checkbox" name="stock" value="1" defaultChecked={current.get("stock") === "1"} />Available now</label>
+          <label><input type="checkbox" name="discount" value="1" defaultChecked={Boolean(current.get("discount"))} />Reduced price</label>
+        </div>
+      </fieldset>
+      <div className={s.formFoot}><button className={s.primary} type="submit">Show selection</button>
+        <button type="button" onClick={() => onApply(new FormData())}>Clear filters</button></div>
+    </form>
   );
 }

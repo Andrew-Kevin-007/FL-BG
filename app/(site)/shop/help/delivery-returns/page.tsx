@@ -7,7 +7,7 @@ export default function DeliveryReturns() {
   return (
     <CareArticle title="Delivery and returns">
       <h2 id="shipping">Before you buy</h2>
-      <p>Online checkout is currently closed. For a direct order, ask for the delivery destination, expected date, item price including applicable taxes, shipping charge and total in writing before paying. For school deliveries, check whether the agreed handover is at the school or your home.</p>
+      <p>Check the delivery destination, expected date, item price including applicable taxes, shipping charge and total before paying. For a direct order, ask for these details in writing. For school deliveries, check whether the agreed handover is at the school or your home.</p>
       <h2 id="returns">If the wrong garment arrives</h2>
       <p>If your garment is defective, counterfeit, or differs from the size, fabric, finish or other features agreed at purchase, you can request a return and refund. The same protection applies to personalised garments. If you prefer a replacement, say so when you contact the seller.</p>
       <h2>If delivery is late</h2>

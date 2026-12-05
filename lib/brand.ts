@@ -3,8 +3,6 @@ export interface Brand {
   name: string;
   tagline: string;
   description: string;
-  /** Public site address, used for canonical links, the sitemap and search markup. */
-  siteUrl: string;
   founded: string;
   city: string;
   region: string;
@@ -24,15 +22,14 @@ export const BRAND: Brand = {
   name: "Blossom",
   tagline: "Clothing made to be lived in.",
   description:
-    "Blossom is a clothing brand from Tamil Nadu. Shop our collection online, or partner with us to dress your school, college, team or organisation.",
-  siteUrl: "https://www.example.com",
-  founded: "[Year]",
+    "Discover shirts, sportswear and workwear by Blossom. Browse the collection, find your fit or work with us on uniforms for your team.",
+  founded: "2012",
   city: "Dindigul",
   region: "Tamil Nadu",
-  phone: "+91 00000 00000",
-  whatsapp: "910000000000",
-  email: process.env.BLOSSOM_PARTNERSHIP_EMAIL?.trim() ?? "hello@example.com",
-  address: "Street, area, Dindigul, Tamil Nadu 000000",
+  phone: process.env.BLOSSOM_CARE_PHONE?.trim() ?? "",
+  whatsapp: process.env.BLOSSOM_WHATSAPP?.trim() ?? "",
+  email: process.env.BLOSSOM_PARTNERSHIP_EMAIL?.trim() ?? "",
+  address: process.env.BLOSSOM_PRINCIPAL_ADDRESS?.trim() ?? "",
   calendlyUrl: process.env.BLOSSOM_CALENDLY_URL?.trim() ?? "",
   profilePdf: "",
   socials: [],

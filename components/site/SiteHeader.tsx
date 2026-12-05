@@ -11,7 +11,9 @@ import styles from "./site.module.css";
 const utilities = ["Search", "Wishlist", "Cart"] as const;
 type Panel = "Menu" | "Explore" | (typeof utilities)[number];
 const exploreLinks = [
+  { label: "Home", href: "/" },
   ...SITE_NAV.filter((link) => link.href !== "/shop"),
+  { label: "My account", href: "/account" },
   { label: "Book a meeting", href: "/contact#book" },
 ];
 
@@ -21,6 +23,15 @@ export default function SiteHeader() {
   const header = useRef<HTMLElement>(null);
   const drawer = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const openCart = () => {
+      opener.current = header.current?.querySelector<HTMLButtonElement>('button[aria-label="Cart"]') ?? null;
+      setPanel("Cart");
+    };
+    window.addEventListener("blossom:open-cart", openCart);
+    return () => window.removeEventListener("blossom:open-cart", openCart);
+  }, []);
 
   useEffect(() => {
     if (!panel) return;
@@ -82,6 +93,7 @@ export default function SiteHeader() {
 
   return (
     <header ref={header} className={styles.header}>
+      <a className={styles.skip} href="#mainContent">Skip to content</a>
       <nav aria-label="Main navigation" className={styles.bar}>
         <div className={styles.primary}>
           {link("Shop", "/shop")}
@@ -111,6 +123,7 @@ export default function SiteHeader() {
                 {link("Shop", "/shop")}
                 {trigger("Explore")}
                 {link("Journal", "/journal")}
+                {link("My account", "/account")}
                 {trigger("Search")}
                 {trigger("Wishlist")}
               </>
