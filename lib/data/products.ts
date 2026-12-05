@@ -48,4 +48,6 @@ export const PRODUCTS: Product[] = Array.from({ length: 24 }, (_, i) => build(i)
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 
+export const getNewProducts = (limit: number) => PRODUCTS.filter(({ isNew }) => isNew).slice(0, limit);
+
 export const discountPercent = (p: Product) => (p.mrp ? Math.round((1 - p.price / p.mrp) * 100) : 0);

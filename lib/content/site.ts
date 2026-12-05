@@ -6,13 +6,6 @@ export interface Stat {
   label: string;
 }
 
-export interface Tile {
-  title: string;
-  text: string;
-  href: string;
-  cta: string;
-}
-
 export interface Offering {
   slug: string;
   title: string;
@@ -50,27 +43,21 @@ export const HOME = {
     headline: "Made to be worn.",
     lede: "Everyday clothing with honest fabric and clean cuts, and the kit trusted by the schools, teams and organisations that wear our name.",
   },
-  explore: [
-    { title: "The collection", text: "Everyday wear for the whole family.", href: "/shop", cta: "Shop now" },
-    { title: "Partnerships", text: "Kit and uniforms for institutions and teams.", href: "/partnerships", cta: "Partner with us" },
-    { title: "Our story", text: "The people and the craft behind the name.", href: "/our-story", cta: "Read our story" },
-  ] satisfies Tile[],
   featured: { headline: "New in the store", cta: "View all" },
   partners: {
-    eyebrow: "Blossom for institutions",
-    headline: "Worn by the teams and institutions we partner with.",
-    text: "From the first measurement to delivery day, we make uniforms and kits in each partner's colours and carry them in our store, so every family can reorder in a few taps.",
+    headline: "The fit we find together.",
+    text: "We make uniforms, workwear and kits for schools, hospitals, businesses and teams. We start with a sample, so the people who will wear it can tell us what needs to move or sit better before we cut the full order.",
     cta: "Explore partnerships",
   },
   story: {
-    eyebrow: "Our story",
-    headline: "[A family business, built one stitch at a time.]",
-    text: "[Two lines on where Blossom began and what it stands for today.]",
-    cta: "Meet the people behind Blossom",
+    headline: "It began with a uniform.",
+    text: "Our first work came from schools near Dindigul. What people asked of those uniforms took us into knitting, workwear and the shirts we now make under KEECAT. We want to take clothes made in Tamil Nadu further, with each piece teaching us something about the next.",
+    cta: "Read Our Story",
   },
-  visit: {
-    headline: "Come and see us.",
-    text: "Visit the store, call us, or book a time to talk about an order for your institution.",
+  journal: {
+    headline: "After the first wearing.",
+    text: "Notes on fit and care, and on the details worth carrying into the next piece.",
+    cta: "Read the Journal",
   },
 };
 
