@@ -47,6 +47,6 @@ export interface NavLink {
 export const SITE_NAV: NavLink[] = [
   { label: "Shop", href: "/shop" },
   { label: "Partnerships", href: "/partnerships" },
-  { label: "About", href: "/about" },
+  { label: "Our Story", href: "/our-story" },
   { label: "Contact", href: "/contact" },
 ];

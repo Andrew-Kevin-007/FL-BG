@@ -6,8 +6,8 @@ import { BRAND } from "@/lib/brand";
 import styles from "./footer.module.css";
 
 const brandLinks = [
-  { label: "Our Story", href: "/about" },
-  { label: "Our Production", href: "/about#craft" },
+  { label: "Our Story", href: "/our-story" },
+  { label: "Our Production", href: "/our-story#craft" },
   { label: "Material & Care", href: "/journal#material-care" },
   { label: "Partnerships", href: "/partnerships" },
   { label: "Journal", href: "/journal" },
@@ -28,7 +28,7 @@ export default function SiteFooter() {
     <footer className={styles.footer}>
       <EmailSignup />
       <MarketDetails className={styles.locale} />
-      <nav aria-label="About Blossom" className={styles.links}>
+      <nav aria-label="Blossom" className={styles.links}>
         {brandLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
         {BRAND.socials.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
       </nav>

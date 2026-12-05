@@ -89,7 +89,7 @@ export default function SiteHeader() {
           {link("Journal", "/journal")}
         </div>
         {trigger("Menu", styles.mobileMenu)}
-        <Link href="/about" className={styles.wordmark} aria-label="About Blossom" onClick={() => setPanel(null)}>
+        <Link href="/our-story" className={styles.wordmark} aria-label="Our Story" onClick={() => setPanel(null)}>
           <BrandLogo />
         </Link>
         <div className={styles.utilities}>

@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/shop", priority: 0.9 },
     { path: "/partnerships", priority: 0.8 },
-    { path: "/about", priority: 0.8 },
+    { path: "/our-story", priority: 0.8 },
     { path: "/journal", priority: 0.7 },
     { path: "/contact", priority: 0.7 },
     { path: "/shop/all", priority: 0.8 },

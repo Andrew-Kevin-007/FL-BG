@@ -13,10 +13,10 @@ npm run build
 | Path | What |
 | --- | --- |
 | `app/layout.tsx` | Shared shell: header, announcement bar, footer, behaviours |
-| `app/page.tsx` | Home (hero carousel, shelves, banners) |
+| `app/(site)/page.tsx` | Blossom landing page |
 | `app/shop` | Collection page: filters, sort, 3-column grid |
 | `app/product/[slug]` | Product detail |
-| `app/about`, `app/help` | About, Customer care (FAQ, contact form, policies) |
+| `app/(site)/our-story`, `app/(site)/shop/help` | Our Story and customer care (FAQ and policies) |
 | `components/shell`, `home`, `listing`, `product`, `help`, `ui` | Components by area |
 | `lib/data` | **Placeholder products and FAQs. Replace these first.** |
 | `lib/listing` | Filtering and sorting logic |
