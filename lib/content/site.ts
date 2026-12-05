@@ -45,10 +45,6 @@ export interface Founder {
 /* ---------- Home: a short hook that sends people to every other page ---------- */
 
 export const HOME = {
-  hero: {
-    headline: "Made for the way life moves.",
-    lede: "From Tamil Nadu, we make uniforms, team kits, workwear and shirts. Each fitting teaches us something we can bring to the next piece.",
-  },
   explore: [
     { title: "The shirts you reach for.", text: "Formal and casual shirts from KEECAT, a label by Blossom.", href: "/shop", cta: "Explore KEECAT" },
     { title: "Made for a shared day.", text: "Uniforms and kits for people who work, learn and play together. We refine the fit with you before we make the full order.", href: "/partnerships", cta: "Explore partnerships" },
