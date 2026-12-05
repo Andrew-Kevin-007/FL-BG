@@ -39,9 +39,8 @@ export interface Founder {
 
 export const HOME = {
   hero: {
-    eyebrow: "Blossom",
     headline: "Made to be worn.",
-    lede: "Everyday clothing with honest fabric and clean cuts, and the kit trusted by the schools, teams and organisations that wear our name.",
+    lede: "We make KEECAT shirts, uniforms and teamwear in Tamil Nadu. The way a garment moves with the person wearing it teaches us what to improve in the next piece.",
   },
   featured: { headline: "New in the store", cta: "View all" },
   partners: {
@@ -51,13 +50,17 @@ export const HOME = {
   },
   story: {
     headline: "It began with a uniform.",
-    text: "Our first work came from schools near Dindigul. What people asked of those uniforms took us into knitting, workwear and the shirts we now make under KEECAT. We want to take clothes made in Tamil Nadu further, with each piece teaching us something about the next.",
+    text: "A workshop in Dindigul began with uniforms. When schools asked for sportswear, we took up knitting. That habit of listening carried into KEECAT, and it’s how we want to grow as we bring clothes made in Tamil Nadu to more of the world.",
     cta: "Read Our Story",
   },
   journal: {
     headline: "After the first wearing.",
-    text: "Notes on fit and care, and on the details worth carrying into the next piece.",
+    text: "The Journal follows a garment beyond the workroom, from the first fitting to the details you notice after living in it.",
     cta: "Read the Journal",
+    reading: [
+      { label: "Start with the shirt you reach for", href: "/journal#material-care" },
+      { label: "Judge a sample in motion", href: "/journal#uniform-sample" },
+    ],
   },
 };
 
