@@ -45,15 +45,32 @@ export interface Founder {
 /* ---------- Home: a short hook that sends people to every other page ---------- */
 
 export const HOME = {
+  hero: {
+    eyebrow: "Blossom",
+    headline: "Made to be worn.",
+    lede: "Everyday clothing with honest fabric and clean cuts, and the kit trusted by the schools, teams and organisations that wear our name.",
+  },
   explore: [
-    { title: "The shirts you reach for.", text: "Formal and casual shirts from KEECAT, a label by Blossom.", href: "/shop", cta: "Explore KEECAT" },
-    { title: "Made for a shared day.", text: "Uniforms and kits for people who work, learn and play together. We refine the fit with you before we make the full order.", href: "/partnerships", cta: "Explore partnerships" },
+    { title: "The collection", text: "Everyday wear for the whole family.", href: "/shop", cta: "Shop now" },
+    { title: "Partnerships", text: "Kit and uniforms for institutions and teams.", href: "/partnerships", cta: "Partner with us" },
+    { title: "Our story", text: "The people and the craft behind the name.", href: "/our-story", cta: "Read our story" },
   ] satisfies Tile[],
   featured: { headline: "New in the store", cta: "View all" },
+  partners: {
+    eyebrow: "Blossom for institutions",
+    headline: "Worn by the teams and institutions we partner with.",
+    text: "From the first measurement to delivery day, we make uniforms and kits in each partner's colours and carry them in our store, so every family can reorder in a few taps.",
+    cta: "Explore partnerships",
+  },
   story: {
-    headline: "We began with a uniform.",
-    text: "A small workshop in Dindigul grew as we got to know the people wearing what we made. Today we’re building on that work with KEECAT and an ambition to take clothing made in Tamil Nadu further afield.",
-    cta: "Read Our Story",
+    eyebrow: "Our story",
+    headline: "[A family business, built one stitch at a time.]",
+    text: "[Two lines on where Blossom began and what it stands for today.]",
+    cta: "Meet the people behind Blossom",
+  },
+  visit: {
+    headline: "Come and see us.",
+    text: "Visit the store, call us, or book a time to talk about an order for your institution.",
   },
 };
 
