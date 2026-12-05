@@ -1,39 +1,115 @@
 .journal {
-  max-width: 65rem;
+  --inset: clamp(24px, 5.5vw, 88px);
+  --rule: #dedbd5;
+  box-sizing: border-box;
+  max-width: 1540px;
   margin-inline: auto;
-  padding: clamp(4rem, 9vw, 8rem) clamp(1.5rem, 5vw, 4rem);
-  background: white;
-  color: #201e1a;
+  padding-inline: var(--inset);
+  padding-bottom: clamp(3.5rem, 8vw, 8rem);
+  color: #23211e;
+  background: #fff;
+  font: 400 1rem/1.7 "Blossom Nav", Arial, sans-serif;
 }
 
-.journal h1,
-.entry h2 {
+.journal :where(h1, h2, h3, p, figure, blockquote) {
   margin: 0;
-  font-family: var(--brand-font);
+}
+
+.opening {
+  padding-block: clamp(4rem, 9vw, 8rem) clamp(3.5rem, 7vw, 6rem);
+  text-align: center;
+}
+
+.opening h1,
+.entry h2,
+.copy h3 {
+  font-family: var(--font-display);
   font-weight: 400;
   text-wrap: balance;
 }
 
-.journal h1 {
-  margin-bottom: clamp(3rem, 7vw, 6rem);
-  font-size: clamp(2.8rem, 6vw, 4.75rem);
-  line-height: 1;
+.opening h1 {
+  font-size: clamp(3rem, 6.5vw, 5.5rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+
+.opening p {
+  max-width: 43ch;
+  margin: 1.25rem auto 0;
+  text-wrap: pretty;
 }
 
 .entry {
   display: grid;
-  grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.7fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  padding-block: clamp(2rem, 4vw, 3.5rem);
-  border-top: 1px solid #dedbd5;
-  scroll-margin-top: 5rem;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(1.75rem, 7vw, 6rem);
+  max-width: 67rem;
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--rule);
 }
 
-.entry h2 { max-width: 16ch; font-size: clamp(1.65rem, 3vw, 2.2rem); line-height: 1.2; }
-.entry p, .entry a { font: 400 0.96rem/1.8 "Blossom Nav", Arial, sans-serif; }
-.entry p { margin: 0 0 1rem; }
-.entry a { display: inline-block; margin-top: .5rem; text-underline-offset: .3em; }
+.entry h2 {
+  max-width: 15ch;
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
 
-@media (max-width: 640px) {
-  .entry { grid-template-columns: 1fr; gap: 1.25rem; }
+.copy,
+.empty,
+.reviews {
+  max-width: 48ch;
+}
+
+.copy p + p {
+  margin-top: 1rem;
+}
+
+.source,
+.reviews figcaption {
+  color: #625c54;
+  font-size: .8125rem;
+}
+
+.recommendations,
+.reviews {
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.copy h3 {
+  margin-bottom: .65rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  line-height: 1.25;
+}
+
+.copy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .25rem;
+  color: inherit;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-decoration-color: #948b82;
+  text-underline-offset: .35em;
+}
+
+.copy a:hover { text-decoration-color: currentColor; }
+.copy a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.reviews figcaption { margin-top: .5rem; }
+
+.entry,
+.copy {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (max-width: 720px) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
 }
