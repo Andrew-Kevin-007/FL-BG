@@ -27,7 +27,7 @@ export default function PartnershipsPage() {
 
       <section id="partners" className={styles.section} aria-labelledby="partners-title">
         <h2 id="partners-title" className={styles.title}>{PARTNERS.offeringsTitle}</h2>
-        <div className={styles.collection}>
+        <div className={styles.split}>
           <figure className={styles.figure}>
             {/* Replace the reserved surfaces with client photographs when supplied. */}
             <div className={`${styles.frame} ${styles.uniform}`} aria-hidden="true" />
@@ -57,23 +57,28 @@ export default function PartnershipsPage() {
       </section>
 
       <section id="process" className={styles.section} aria-labelledby="process-title">
-        <h2 id="process-title" className={styles.title}>{PARTNERS.processTitle}</h2>
-        <div className={styles.gallery}>
-          {PARTNERS.processCaptions.map((caption) => (
-            <figure key={caption} className={styles.figure}>
-              <div className={styles.frame} aria-hidden="true" />
-              <figcaption>{caption}</figcaption>
-            </figure>
-          ))}
+        <div className={styles.process}>
+          <div className={styles.processStory}>
+            <h2 id="process-title" className={styles.title}>{PARTNERS.processTitle}</h2>
+            <p className={styles.processLead}>{PARTNERS.processLead}</p>
+            <ol className={styles.steps} role="list">
+              {steps.map(({ title, text }) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.processPhotos}>
+            {PARTNERS.processCaptions.map((caption) => (
+              <figure key={caption} className={styles.figure}>
+                <div className={styles.frame} aria-hidden="true" />
+                <figcaption>{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
-        <ol className={styles.steps} role="list">
-          {steps.map(({ title, text }) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section id="enquire" className={styles.enquiry} aria-labelledby="enquiry-title">

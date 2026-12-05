@@ -79,7 +79,7 @@ export const HOME = {
 export const PARTNERS = {
   hero: {
     headline: "Made for the people who wear your name.",
-    lede: "From our workrooms in Tamil Nadu, we cut cloth for lives lived together. A uniform worn with pride. A kit that moves with a team. Our ambition is to carry that same care into wardrobes around the world.",
+    lede: "We make uniforms, team kits and workwear in Tamil Nadu. At every fitting, we look for the small things we can do better, from the ease of a sleeve to the way a collar sits. We want that care to travel beyond India with the clothes we make.",
   },
   offeringsTitle: "Cloth for the days we share.",
   uniformCaption: "Uniform cloth and stitched garments.",
@@ -89,20 +89,21 @@ export const PARTNERS = {
     { slug: "workwear", title: "Hospitals and workplaces", text: "Staff uniforms and overcoats made for a full shift." },
     { slug: "retail", title: "Retail partners", text: "Formal and casual shirts from KEECAT, a label by Blossom." },
   ] satisfies Offering[],
-  institutionsTitle: "The people who have worn our work.",
+  institutionsTitle: "What our partners teach us.",
   institutionalHistory: [
-    "Over the years, our garments have gone from Tamil Nadu workrooms to classrooms, playing fields, hospital wards and factory floors. Each place asks something different of the cloth, the fit and the finish.",
+    "Years of making for schools, hospitals and businesses have sharpened our sense of what a garment owes its wearer. It should allow someone to move freely and hold its shape through repeated wear. What we learn from each partner goes into the next piece we make.",
     "Our school-uniform work has included Jesuit and Capuchin schools and colleges, Salesian schools, and schools run by diocesan and Servite communities.",
   ],
   processTitle: "The first piece sets the measure.",
+  processLead: "A sample gives everyone something real to judge. This is where we can question a proportion, refine a seam and agree on the piece the full order will follow.",
   processCaptions: ["Cutting cloth for the first fitting.", "The finished seam, checked by hand."],
   steps: [
-    { title: "Begin with the wearer", text: "Tell us who will wear it, how they’ll move in it and when they need it." },
-    { title: "Let the sample speak", text: "Try the cloth, colour and fit in a finished sample before we cut the full order." },
-    { title: "Carry the fit through", text: "We cut, stitch and check the order in our workrooms, then deliver on the date we agreed." },
+    { title: "Read the brief", text: "We ask how the garment needs to move, what it will be worn for and when it must be ready." },
+    { title: "Refine the fit", text: "Try the sample in motion. We agree on any changes to the cloth, colour or fit before cutting the full order." },
+    { title: "Hold to what we agreed", text: "We check the finished garments against the approved sample and work to the delivery date we set together." },
   ] satisfies Step[],
   enquiryTitle: "There’s more we could make together.",
-  enquiryText: "Tell us who you’re dressing, what the day asks of them and when they’ll need it.",
+  enquiryText: "Tell us who you’re dressing and what you’d like to improve about the clothes they wear today.",
   family: {
     headline: "Families order online. No queues.",
     text: "Every partner gets its own page in the Blossom store. Families pick the partner, pick the size, and we deliver to their door.",
