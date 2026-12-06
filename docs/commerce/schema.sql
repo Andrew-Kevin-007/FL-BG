@@ -25,9 +25,12 @@ CREATE TABLE blossom_store.orders (
  delivery text NOT NULL, items jsonb NOT NULL, total integer NOT NULL CHECK(total > 0), shipping integer NOT NULL CHECK(shipping >= 0),
  state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','paid','expired','review')),
  link_id text UNIQUE, link_url text, expires_at timestamptz NOT NULL, created_at timestamptz DEFAULT now() NOT NULL,
- last_check timestamptz
+ last_check timestamptz, contact_email text NOT NULL, contact_phone text NOT NULL
 );
 CREATE INDEX pending_expiry ON blossom_store.orders(expires_at) WHERE state='pending';
+CREATE INDEX pending_email ON blossom_store.orders(contact_email) WHERE state='pending';
+CREATE INDEX pending_phone ON blossom_store.orders(contact_phone) WHERE state='pending';
+CREATE INDEX pending_customer ON blossom_store.orders(customer_id) WHERE state='pending';
 CREATE TABLE blossom_store.audit (
  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, actor text NOT NULL, action text NOT NULL,
  subject text NOT NULL, recorded_at timestamptz NOT NULL DEFAULT now()

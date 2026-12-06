@@ -83,11 +83,35 @@ export async function redis(command: (string | number)[]) {
 // Single Redis operation keeps the counter and expiry together across all app instances.
 const windowCounter = "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end; return n";
 
-export async function limitRequest(request: Pick<Request, "headers">, scope: string, max: number, windowSeconds: number, subject?: string) {
+// IPv6 clients usually control a whole /64, so a per-address bucket would be trivially rotated.
+export function networkKey(address: string) {
+  const plain = address.split("%")[0];
+  const version = isIP(plain);
+  if (version === 4) return plain;
+  if (version !== 6) return null;
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(plain);
+  if (mapped) return mapped[1];
+  // An embedded IPv4 tail only affects the low 64 bits, so it can be dropped before expansion.
+  const [head, tail = ""] = plain.replace(/:\d+\.\d+\.\d+\.\d+$/, ":0:0").split("::");
+  const left = head ? head.split(":") : [], right = tail ? tail.split(":") : [];
+  const groups = plain.includes("::") ? [...left, ...Array(8 - left.length - right.length).fill("0"), ...right] : left;
+  return groups.slice(0, 4).map((group) => parseInt(group, 16).toString(16)).join(":") + "::/64";
+}
+
+export function clientNetwork(request: Pick<Request, "headers">) {
   const header = process.env.BLOSSOM_TRUSTED_IP_HEADER?.trim();
-  // The deployment proxy must overwrite the chosen header. Otherwise use one shared bucket.
-  const address = header ? request.headers.get(header)?.trim() : "";
-  const identity = subject ?? (address && isIP(address) ? address : "shared");
+  // The deployment proxy must overwrite the chosen header. Production refuses to pool every visitor into one bucket.
+  let value = header ? request.headers.get(header)?.trim() ?? "" : "";
+  // Only x-forwarded-for is a list; the first entry is the client when the proxy sets the header. Others must hold one IP.
+  if (header?.toLowerCase() === "x-forwarded-for") value = value.split(",")[0].trim();
+  const key = networkKey(value);
+  if (key) return key;
+  if (process.env.NODE_ENV === "production") throw unavailable();
+  return "shared";
+}
+
+export async function limitRequest(request: Pick<Request, "headers">, scope: string, max: number, windowSeconds: number, subject?: string) {
+  const identity = subject ?? clientNetwork(request);
   const digest = createHmac("sha256", redisConfig().token).update(scope).update("\0").update(identity).digest("hex");
   const count = await redis(["EVAL", windowCounter, 1, `blossom:limit:${digest}`, windowSeconds]);
   if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 1) throw unavailable();

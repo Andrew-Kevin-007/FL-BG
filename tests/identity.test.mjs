@@ -115,6 +115,45 @@ test("customer, owner, expiry, revocation and request limits", async t => {
   const request = new Request("https://shop.test/");
   await security.limitRequest(request, "test", 1, 60);
   await assert.rejects(security.limitRequest(request, "test", 1, 60), err => err.status === 429 && err.retryAfter === 60);
+
+  // IPv6 clients are bucketed by /64; IPv4 and mapped IPv4 by address.
+  assert.equal(security.networkKey("2001:db8:1:2:aaaa::1"), "2001:db8:1:2::/64");
+  assert.equal(security.networkKey("2001:0db8:0001:0002:ffff:ffff:ffff:ffff"), "2001:db8:1:2::/64");
+  assert.equal(security.networkKey("2001:db8::1"), "2001:db8:0:0::/64");
+  assert.equal(security.networkKey("::ffff:203.0.113.7"), "203.0.113.7");
+  assert.equal(security.networkKey("203.0.113.7"), "203.0.113.7");
+  assert.equal(security.networkKey("not-an-ip"), null);
+
+  // Production refuses to pool anonymous visitors into one bucket when no trusted IP is available.
+  const environment = process.env.NODE_ENV;
+  process.env.NODE_ENV = "production";
+  await assert.rejects(security.limitRequest(request, "anonymous", 5, 60), err => err.status === 503);
+  await security.limitRequest(request, "account", 5, 60, "subject");
+  process.env.BLOSSOM_TRUSTED_IP_HEADER = "x-real-ip";
+  const from = address => new Request("https://shop.test/", { headers: { "x-real-ip": address } });
+  await security.limitRequest(from("2001:db8:9:9::1"), "rotating", 1, 60);
+  await assert.rejects(security.limitRequest(from("2001:db8:9:9::2"), "rotating", 1, 60), err => err.status === 429);
+  if (environment === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = environment;
+
+  // Failed owner logins from one network cannot lock the owner out from another network.
+  function ownerLogin(address, password) {
+    return POST(new Request("https://shop.test/api/auth/owner-login", { method: "POST",
+      headers: { origin: "https://shop.test", "Content-Type": "application/json", "x-real-ip": address },
+      body: JSON.stringify({ email: owner.email, password }) }), { params: Promise.resolve({ action: "owner-login" }) });
+  }
+  ownerRole = true;
+  forceExpired = false;
+  for (let attempt = 0; attempt < 5; attempt++) assert.equal((await ownerLogin("198.51.100.1", "wrong")).status, 401);
+  assert.equal((await ownerLogin("198.51.100.1", "wrong")).status, 429);
+  assert.equal((await ownerLogin("198.51.100.2", "test-only")).status, 200);
+  // A correct password without an enrolled authenticator gets the same answer as a wrong one.
+  const factors = owner.factors;
+  owner.factors = [];
+  const unenrolled = await ownerLogin("198.51.100.3", "test-only");
+  assert.equal(unenrolled.status, 401);
+  assert.deepEqual(await unenrolled.json(), await (await ownerLogin("198.51.100.3", "wrong")).json());
+  owner.factors = factors;
+  delete process.env.BLOSSOM_TRUSTED_IP_HEADER;
   delete process.env.UPSTASH_REDIS_REST_TOKEN;
   assert.equal((await post("code", { email: customer.email })).status, 503);
   assert.equal((await post("code", {}, "https://other.test")).status, 403);

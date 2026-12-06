@@ -1,6 +1,6 @@
 import { authCall, identityConfigured, isOwnerUser, type ProviderGrant, type ProviderUser } from "@/lib/auth/provider";
 import { currentSession, endSession, startSession } from "@/lib/auth/session";
-import { checkMutationOrigin, limitRequest, privateHeaders, readJson, SecurityError, securityResponse, unavailable } from "@/lib/auth/security";
+import { checkMutationOrigin, clientNetwork, limitRequest, privateHeaders, readJson, SecurityError, securityResponse, unavailable } from "@/lib/auth/security";
 
 const actions = new Set(["code", "register", "verify", "owner-login", "owner-verify", "profile", "logout"]);
 const ok = (body: object = { ok: true }) => Response.json(body, { headers: privateHeaders });
@@ -33,7 +33,10 @@ export async function POST(request: Request, context: { params: Promise<{ action
     const data = await readJson(request);
     if (action === "code" || action === "register" || action === "verify" || action === "owner-login") {
       const email = emailAddress(data.email);
-      await limitRequest(request, action === "code" || action === "register" ? "auth:send:email" : `auth:${action}:email`, 5, 600, email);
+      const scope = action === "code" || action === "register" ? "auth:send:email" : `auth:${action}:email`;
+      // Keying on email and network stops one attacker from locking the owner out; the ceiling still caps any single mailbox.
+      await limitRequest(request, scope, 5, 600, `${email}\0${clientNetwork(request)}`);
+      await limitRequest(request, `${scope}:ceiling`, 30, 3600, email);
       if (action === "code" || action === "register") {
         // Sign-in and registration use the same response even when a mailbox already exists.
         await authCall("otp", "POST", { email, create_user: action === "register" });
@@ -49,9 +52,10 @@ export async function POST(request: Request, context: { params: Promise<{ action
         throw new SecurityError(400, "Enter your password.");
       }
       const grant = await authCall<ProviderGrant>("token?grant_type=password", "POST", { email, password: data.password });
-      if (!grant.user || !isOwnerUser(grant.user)) throw new SecurityError(403, "Owner verification is required.");
-      if (!grant.user.factors?.some(factor => factor.factor_type === "totp" && factor.status === "verified")) {
-        throw new SecurityError(403, "Enrol your owner authenticator with the identity administrator before signing in.");
+      // Same failure as a wrong password, so this step never confirms that a password was correct.
+      if (!grant.user || !isOwnerUser(grant.user) ||
+        !grant.user.factors?.some(factor => factor.factor_type === "totp" && factor.status === "verified")) {
+        throw new SecurityError(401, "We could not verify those details. Please try again.");
       }
       await startSession(grant, "owner-password");
       return ok({ next: "authenticator" });

@@ -7,7 +7,7 @@ import { SignOut } from "@/components/account/AccountForm";
 import styles from "./inventory.module.css";
 
 type InventoryData = { products: AdminProduct[]; alerts: { slug: string; name: string; size: string; colour: string; remaining: number }[] };
-type OrderSummary = { id: string; status: string; total: number; createdAt: string; items: OrderLine[]; delivery: Delivery | null };
+type OrderSummary = { id: string; status: string; total: number; createdAt: string; items: OrderLine[]; delivery: Delivery | null; deliveryUnreadable: boolean };
 const api = "/api/commerce/admin";
 const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
 const freshVariant = (): AdminVariant => ({ size: "M", colour: "White", onHand: 0, reserved: 0 });
@@ -123,6 +123,7 @@ function Orders() {
       <p>{new Date(order.createdAt).toLocaleString()}</p>
       <ul>{order.items.map(item => <li key={[item.slug,item.colour,item.size].join("/")}>{item.name} · {item.colour} · {item.size} × {item.qty}</li>)}</ul>
       {order.delivery && <address>{order.delivery.name}<br />{order.delivery.address}, {order.delivery.city}, {order.delivery.state} {order.delivery.pincode}<br />{order.delivery.email} · {order.delivery.phone}</address>}
+      {order.deliveryUnreadable && <p role="alert">The delivery details for this order could not be read. Check the server log before fulfilling it.</p>}
     </details>)}</section>;
 }
 

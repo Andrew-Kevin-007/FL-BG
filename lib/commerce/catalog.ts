@@ -40,8 +40,27 @@ async function readProducts(condition = "", values: string[] = []) {
   return Array.from(products.values());
 }
 
+// Public reads share one result per instance for a short window, so a flood cannot starve checkout of the 5 pool connections.
+// Checkout re-checks stock and price under row locks, so a briefly stale listing cannot oversell.
+const CATALOGUE_TTL_MS = 30_000;
+let shared: { at: number; products: Promise<Product[]> } | undefined;
+
+// Owner edits call this so the instance that served the write shows it at once; other instances catch up within the TTL.
+export function invalidateCatalogue() {
+  shared = undefined;
+}
+
 export async function getCatalogProducts() {
-  return catalogConfigured() ? readProducts() : PRODUCTS;
+  if (!catalogConfigured()) return PRODUCTS;
+  await connection();
+  if (!shared || Date.now() - shared.at > CATALOGUE_TTL_MS) {
+    const products = readProducts();
+    shared = { at: Date.now(), products };
+    products.catch(() => {
+      if (shared?.products === products) shared = undefined;
+    });
+  }
+  return shared.products;
 }
 
 export async function getCatalogProduct(slug: string) {

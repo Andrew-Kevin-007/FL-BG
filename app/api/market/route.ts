@@ -41,8 +41,11 @@ async function loadPriceBook(country: string, currency: string) {
 }
 
 export async function GET(request: Request) {
-  // The hosting edge supplies country. Browser preferences cover hosts without geolocation.
-  const edgeCountry = request.headers.get("x-vercel-ip-country") ?? request.headers.get("cf-ipcountry") ?? "";
+  // Only the platform's own edge overwrites its country header; anywhere else a client could set it.
+  // The result chooses display prices only; checkout always charges INR server-side.
+  const countryHeader = process.env.VERCEL ? "x-vercel-ip-country"
+    : process.env.BLOSSOM_TRUSTED_IP_HEADER?.trim().toLowerCase() === "cf-connecting-ip" ? "cf-ipcountry" : null;
+  const edgeCountry = (countryHeader && request.headers.get(countryHeader)) || "";
   const country = /^[A-Z]{2}$/.test(edgeCountry) && !["XX", "T1"].includes(edgeCountry)
     ? edgeCountry
     : browserCountry(request.headers.get("accept-language") ?? "");

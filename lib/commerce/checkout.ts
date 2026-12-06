@@ -14,6 +14,13 @@ import {
 } from "./payments";
 import type { Delivery, Order, OrderLine } from "./types";
 import { COLOURS, SIZES } from "@/lib/data/products";
+import { MAX_ORDER_UNITS, MAX_QTY as MAX_LINE_QTY } from "@/lib/cart/cart";
+
+// Unpaid checkouts hold stock, so anonymous orders stay small and short-lived (caps live in lib/cart/cart.ts).
+export { MAX_LINE_QTY, MAX_ORDER_UNITS };
+// Razorpay refuses an expire_by less than 15 minutes ahead, so 20 minutes is the shortest workable window.
+const ORDER_WINDOW_MINUTES = 20;
+const LINK_MIN_LEAD_MS = 16 * 60_000;
 
 const bad = (message: string): never => {
   throw new SecurityError(400, message);
@@ -58,7 +65,7 @@ export function validateCheckout(body: Record<string, unknown>) {
     return bad("Checkout is available for delivery in India, in INR.");
   if (body.terms !== true || !Number.isSafeInteger(body.expectedTotal) || Number(body.expectedTotal) < 1)
     return bad("Review the order total and terms to continue.");
-  if (!Array.isArray(body.lines) || !body.lines.length || body.lines.length > 20)
+  if (!Array.isArray(body.lines) || !body.lines.length || body.lines.length > MAX_ORDER_UNITS)
     return bad("Review your bag before checking out.");
   const seen = new Set<string>();
   const lines = body.lines
@@ -70,7 +77,7 @@ export function validateCheckout(body: Record<string, unknown>) {
         !COLOURS.includes(l.colour) ||
         !Number.isInteger(l.qty) ||
         l.qty < 1 ||
-        l.qty > 10
+        l.qty > MAX_LINE_QTY
       )
         return bad("Check your selected pieces.");
       const key = [l.slug, l.size, l.colour].join("/");
@@ -86,6 +93,8 @@ export function validateCheckout(body: Record<string, unknown>) {
     .sort((a, b) =>
       [a.slug, a.size, a.colour].join("/").localeCompare([b.slug, b.size, b.colour].join("/"), "en"),
     );
+  if (lines.reduce((units, l) => units + l.qty, 0) > MAX_ORDER_UNITS)
+    return bad(`Online orders are limited to ${MAX_ORDER_UNITS} pieces. Contact Blossom for larger orders.`);
   return {
     lines,
     delivery: fields(body.delivery),
@@ -105,12 +114,16 @@ export async function reserve(input: ReturnType<typeof validateCheckout>, custom
   )
     throw new SecurityError(422, "Delivery is unavailable for this PIN code.");
   const digest = hashAttempt(input.attempt);
-  const fingerprint = createHmac("sha256", cfg.key)
+  const fingerprint = createHmac("sha256", cfg.fingerprintKey)
     .update(JSON.stringify([input, customerId]))
     .digest("hex");
+  const contact = (value: string) => createHmac("sha256", cfg.contactKey).update(value).digest("hex");
+  const email = contact("email:" + input.delivery.email),
+    phone = contact("phone:" + input.delivery.phone);
   return transaction(async (tx) => {
-    // Serialise retries of the same bearer attempt, including the first insert.
-    await tx.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", [digest]);
+    // Serialise retries of the same bearer attempt, including the first insert, then each contact in a fixed order.
+    for (const key of [digest, ...[email, phone].sort()])
+      await tx.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", [key]);
     const existing = await tx.query<Order>("SELECT * FROM blossom_store.orders WHERE attempt_hash=$1", [
       digest,
     ]);
@@ -119,6 +132,17 @@ export async function reserve(input: ReturnType<typeof validateCheckout>, custom
         throw new SecurityError(409, "This checkout changed. Review your bag and begin again.");
       return existing.rows[0];
     }
+    // One open payment window per contact, so rotating attempts cannot stack reservations.
+    const open = await tx.query(
+      `SELECT 1 FROM blossom_store.orders WHERE state='pending' AND expires_at > now()
+      AND (contact_email=$1 OR contact_phone=$2 OR customer_id=$3) LIMIT 1`,
+      [email, phone, customerId],
+    );
+    if (open.rowCount)
+      throw new SecurityError(
+        409,
+        "An earlier checkout for these details is still awaiting payment. Complete it or wait for it to expire.",
+      );
     const items: OrderLine[] = [];
     let total = cfg.shipping;
     for (const l of input.lines) {
@@ -147,18 +171,23 @@ export async function reserve(input: ReturnType<typeof validateCheckout>, custom
         "The price has changed. Refresh your bag to review the current total.",
       );
     if (total > 2_000_000_000) return bad("Please contact Blossom about an order of this size.");
+    const id = randomUUID();
     const inserted = await tx.query<Order>(
-      `INSERT INTO blossom_store.orders(id,attempt_hash,fingerprint,customer_id,delivery,items,total,shipping,expires_at)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,now()+interval '40 minutes') RETURNING *`,
+      `INSERT INTO blossom_store.orders(id,attempt_hash,fingerprint,customer_id,delivery,items,total,shipping,
+        contact_email,contact_phone,expires_at)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,now()+make_interval(mins => $11)) RETURNING *`,
       [
-        randomUUID(),
+        id,
         digest,
         fingerprint,
         customerId,
-        encryptDelivery(input.delivery),
+        encryptDelivery(input.delivery, id),
         JSON.stringify(items),
         total,
         cfg.shipping,
+        email,
+        phone,
+        ORDER_WINDOW_MINUTES,
       ],
     );
     return inserted.rows[0];
@@ -175,11 +204,19 @@ export async function paymentUrl(order: Order) {
   // Razorpay enforces uniqueness on reference_id. A timeout after creation is recoverable by this lookup.
   let link = await lookupLink(order);
   if (!link) {
+    if (order.expires_at.getTime() < Date.now() + LINK_MIN_LEAD_MS) {
+      await abandonUnlinked(order.id);
+      throw new SecurityError(409, "This payment window has closed. Review your order before trying again.");
+    }
     try {
       link = await createLink(order);
     } catch {
       link = await lookupLink(order);
-      if (!link) throw unavailable();
+      if (!link) {
+        // The provider holds no link, so release the stock now and let the customer retry at once.
+        await abandonUnlinked(order.id);
+        throw unavailable();
+      }
     }
   }
   verifyLink(order, link);
@@ -194,6 +231,19 @@ export async function paymentUrl(order: Order) {
   return url;
 }
 
+// Expires a pending order that never got a provider link and frees its stock. The attempt hash is voided so the same
+// bearer attempt can start a fresh order; a late payment on a stray link still reconciles through the order id.
+async function abandonUnlinked(orderId: string) {
+  await transaction(async (tx) => {
+    const { rows } = await tx.query<Order>("SELECT * FROM blossom_store.orders WHERE id=$1 FOR UPDATE", [orderId]);
+    const order = rows[0];
+    if (!order || order.state !== "pending" || order.link_id) return;
+    await settleStock(tx, order, false);
+    await tx.query("UPDATE blossom_store.orders SET state='expired',attempt_hash='void:'||id::text WHERE id=$1", [
+      order.id,
+    ]);
+  });
+}
 async function settleStock(tx: PoolClient, order: Order, paid: boolean) {
   for (const l of order.items) {
     await tx.query("UPDATE blossom_store.products SET version=version+1 WHERE slug=$1", [l.slug]);
@@ -211,7 +261,8 @@ export async function applyProviderState(orderId: string, link: ProviderLink | n
       orderId,
     ]);
     const order = rows[0];
-    if (!order) return;
+    // Settled orders are terminal, so replayed events for them record nothing.
+    if (!order || order.state === "paid" || order.state === "review") return;
     if (eventId) {
       const recorded = await tx.query(
         "INSERT INTO blossom_store.payment_events(id,order_id) VALUES($1,$2) ON CONFLICT DO NOTHING",
@@ -219,7 +270,6 @@ export async function applyProviderState(orderId: string, link: ProviderLink | n
       );
       if (!recorded.rowCount) return;
     }
-    if (order.state === "paid" || order.state === "review") return;
     let state: Order["state"] = "pending";
     if (link) {
       try {

@@ -43,8 +43,10 @@ export async function POST(request: Request) {
       ].includes(event?.event)
     ) {
       const link = event.payload?.payment_link?.entity;
-      const eventId = request.headers.get("x-razorpay-event-id");
-      if (!eventId || eventId.length > 128 || !link) throw new SecurityError(400, "Incomplete event.");
+      if (!link || !/^plink_[A-Za-z0-9]+$/.test(link.id) || !Number.isSafeInteger(link.amount_paid))
+        throw new SecurityError(400, "Incomplete event.");
+      // The event-id header is unsigned, so dedupe on signed fields: a replayed body maps to the same key.
+      const eventId = [event.event, link.id, link.status, link.amount_paid].join(":");
       if (validAttempt(link.reference_id)) await applyProviderState(link.reference_id, link, eventId);
     }
     return Response.json({ received: true }, { headers: privateHeaders });

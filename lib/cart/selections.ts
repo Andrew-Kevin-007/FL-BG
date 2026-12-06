@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { addLine, isProductSlug, MAX_QTY, parseCart, sameVariant, type CartLine } from "./cart";
+import { addLine, isProductSlug, MAX_ORDER_UNITS, MAX_QTY, parseCart, sameVariant, totalUnits, type CartLine } from "./cart";
 
 // The store worktree uses the same cart key and variant format.
 const CART = "blossom-cart-v1";
@@ -75,5 +75,7 @@ export function removeFromCart(line: CartLine) {
 
 export function setCartQuantity(line: CartLine, qty: number) {
   if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return;
-  write(CART, parseCart(read(CART)).map((item) => sameVariant(item, line) ? { ...item, qty } : item));
+  const cart = parseCart(read(CART));
+  if (totalUnits(cart.filter((item) => !sameVariant(item, line))) + qty > MAX_ORDER_UNITS) return;
+  write(CART, cart.map((item) => sameVariant(item, line) ? { ...item, qty } : item));
 }

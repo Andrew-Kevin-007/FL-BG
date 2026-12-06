@@ -10,6 +10,8 @@ async function mailLimit(scope: string, email: string) {
   const req = { headers: await headers() };
   await limitRequest(req, `mail:${scope}:network`, 12, 600);
   await limitRequest(req, `mail:${scope}:address`, 1, 60, email);
+  // Rotating networks would otherwise allow one message a minute to the same inbox all day.
+  await limitRequest(req, `mail:${scope}:address-day`, 3, 86400, email);
 }
 
 function status(error: unknown) {

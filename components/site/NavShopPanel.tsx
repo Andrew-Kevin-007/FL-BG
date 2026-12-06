@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useMarket } from "@/components/shop/MarketProvider";
-import { MAX_QTY } from "@/lib/cart/cart";
+import { MAX_ORDER_UNITS, MAX_QTY, totalUnits } from "@/lib/cart/cart";
 import { removeFromCart, setCartQuantity, toggleFavourite, useCart, useWishlist } from "@/lib/cart/selections";
 import { isAvailable, type Product } from "@/lib/data/products";
 import { matchingProducts } from "@/lib/listing/filtering";
@@ -86,6 +86,7 @@ export default function NavShopPanel({ section, onClose }: Props) {
     })}
     {section === "Cart" && cart.length > 0 && catalogue && <>
       <div className={styles.row}><strong>Subtotal</strong><strong>{money(subtotal)}</strong></div>
+      {totalUnits(cart) >= MAX_ORDER_UNITS && <p>Online orders are limited to {MAX_ORDER_UNITS} pieces. Contact Blossom for larger orders.</p>}
       {available ? <Link className={styles.checkout} href="/shop/checkout" onClick={onClose}>Review checkout</Link> : <p>Remove unavailable selections to continue.</p>}
     </>}
   </div>;

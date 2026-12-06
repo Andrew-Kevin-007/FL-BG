@@ -6,6 +6,7 @@ import {
   readJson,
   securityResponse,
 } from "@/lib/auth/security";
+import { invalidateCatalogue } from "@/lib/commerce/catalog";
 import { inventory, writeProduct, archiveProduct, validateProduct } from "@/lib/commerce/admin";
 
 export async function GET(request: Request) {
@@ -25,6 +26,7 @@ async function mutate(request: Request) {
     const body = await readJson(request, 32768);
     if (request.method === "DELETE") await archiveProduct(owner.id, body.slug, body.version);
     else await writeProduct(owner.id, validateProduct(body.product));
+    invalidateCatalogue();
     return Response.json({ ok: true }, { headers: privateHeaders });
   } catch (error) {
     return securityResponse(error);

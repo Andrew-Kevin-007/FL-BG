@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
 import { SecurityError, unavailable } from "@/lib/auth/security";
 import type { Delivery, Order } from "./types";
 
@@ -20,31 +20,56 @@ export function paymentConfig() {
     new URL(origin).protocol !== "https:"
   )
     throw unavailable();
+  const master = Buffer.from(key, "hex");
+  // Separate subkeys per purpose, so fingerprints and contact hashes never reuse the encryption key.
+  const subkey = (purpose: string) =>
+    Buffer.from(hkdfSync("sha256", master, Buffer.alloc(0), `blossom/${purpose}/${DELIVERY_KEY_VERSION}`, 32));
   return {
     id,
     secret,
-    key: Buffer.from(key, "hex"),
+    legacyKey: master,
+    deliveryKey: subkey("delivery"),
+    fingerprintKey: subkey("fingerprint"),
+    contactKey: subkey("contact"),
     shipping: Number(fee),
     pincodes,
     origin: new URL(origin).origin,
   };
 }
-export function encryptDelivery(details: Delivery) {
+// Stored as "<key version>.<base64 iv|tag|ciphertext>". A rotation adds a version and keeps the old key for reads.
+const DELIVERY_KEY_VERSION = "v1";
+const deliveryAad = (orderId: string) => Buffer.from(`blossom-delivery:${DELIVERY_KEY_VERSION}:${orderId}`, "utf8");
+export function encryptDelivery(details: Delivery, orderId: string) {
   const iv = randomBytes(12),
-    cipher = createCipheriv("aes-256-gcm", paymentConfig().key, iv);
+    cipher = createCipheriv("aes-256-gcm", paymentConfig().deliveryKey, iv);
+  cipher.setAAD(deliveryAad(orderId));
   const content = Buffer.concat([cipher.update(JSON.stringify(details), "utf8"), cipher.final()]);
-  return Buffer.concat([iv, cipher.getAuthTag(), content]).toString("base64");
+  return DELIVERY_KEY_VERSION + "." + Buffer.concat([iv, cipher.getAuthTag(), content]).toString("base64");
 }
-export function decryptDelivery(value: string): Delivery {
-  const buffer = Buffer.from(value, "base64"),
-    decipher = createDecipheriv("aes-256-gcm", paymentConfig().key, buffer.subarray(0, 12));
+export function decryptDelivery(value: string, orderId: string): Delivery {
+  // Orders stored before 2026-12-05 have no version prefix: the raw key was used and no AAD was bound.
+  const legacy = !value.includes(".");
+  const [version, payload] = legacy ? [null, value] : value.split(".");
+  if (!legacy && (version !== DELIVERY_KEY_VERSION || !payload)) throw unavailable();
+  const config = paymentConfig(),
+    buffer = Buffer.from(payload, "base64"),
+    decipher = createDecipheriv(
+      "aes-256-gcm",
+      legacy ? config.legacyKey : config.deliveryKey,
+      buffer.subarray(0, 12),
+    );
+  if (!legacy) decipher.setAAD(deliveryAad(orderId));
   decipher.setAuthTag(buffer.subarray(12, 28));
   return JSON.parse(
     Buffer.concat([decipher.update(buffer.subarray(28)), decipher.final()]).toString("utf8"),
   );
 }
+function webhookSecret() {
+  const secret = process.env.RAZORPAY_WEBHOOK_SECRET ?? "";
+  return secret.length >= 32 ? secret : null;
+}
 export function validWebhook(raw: Buffer, signature: string | null) {
-  const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
+  const secret = webhookSecret();
   if (!secret) throw unavailable();
   if (!signature || !/^[0-9a-f]{64}$/i.test(signature)) return false;
   return timingSafeEqual(
@@ -85,7 +110,7 @@ export async function lookupLink(order: Order): Promise<ProviderLink | undefined
 }
 export async function createLink(order: Order): Promise<ProviderLink> {
   const config = paymentConfig();
-  const details = decryptDelivery(order.delivery);
+  const details = decryptDelivery(order.delivery, order.id);
   return gateway("", {
     amount: order.total,
     currency: "INR",

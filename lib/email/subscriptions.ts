@@ -85,6 +85,7 @@ export async function requestConfirmation(email: string, topic: string) {
     method: "POST",
     headers: { "Content-Type": "application/json", "api-key": settings.key },
     cache: "no-store",
+    redirect: "error",
     signal: AbortSignal.timeout(8000),
     body: JSON.stringify({
       email,
