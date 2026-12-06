@@ -40,7 +40,7 @@
 .card button.save { position: absolute; top: .3rem; right: .3rem; width: 44px; height: 44px; display: grid; place-items: center; }
 .save:hover svg { transform: scale(1.08); }
 .cardFoot { justify-content: space-between; gap: .25rem .5rem; flex-wrap: wrap; color: #676158; }
-.cardFoot button { min-height: 40px; color: #292621; text-decoration: underline; text-underline-offset: .22em; }
+.cardFoot button { min-height: 44px; color: #292621; text-decoration: underline; text-underline-offset: .22em; }
 .empty { text-align: center; padding: 4rem 1rem; }
 .empty h2 { margin-bottom: 1rem; font-size: 2rem; }
 .empty :is(a, button), .fullDetails { color: inherit; text-decoration: underline; text-underline-offset: .3em; }
@@ -57,7 +57,7 @@
 .checks { min-width: 0; margin: 1.25rem 0; padding: 0; border: 0; }
 .checks legend { margin-bottom: .25rem; padding: 0; font-weight: 550; }
 .checks > div { display: flex; flex-wrap: wrap; gap: 0 .95rem; }
-.checks label { display: inline-flex; align-items: center; min-height: 40px; gap: .4rem; }
+.checks label { display: inline-flex; align-items: center; min-height: 44px; gap: .4rem; }
 .checks input[type=checkbox] { accent-color: #292621; width: 1rem; height: 1rem; }
 .checks .range { flex-wrap: nowrap; }
 .range label { display: grid; width: 50%; }
@@ -66,6 +66,14 @@
 .formFoot .primary { padding: 0 1rem; background: #282520; color: white; }
 .quickPrice { margin: 1rem 0 1.4rem; }
 .fullDetails { display: inline-flex; align-items: center; min-height: 44px; margin-top: .85rem; }
+.editorial { display: flex; flex-direction: column; padding: clamp(1rem, 2.4vw, 2.4rem); background: #f3f1eb; }
+.editorial .productLink { flex: 1; }
+.category { display: block; padding-right: 38px; font-size: .69rem; letter-spacing: .11em; text-transform: uppercase; }
+.editorial .caption { display: grid; margin-top: clamp(1.6rem, 3.5vw, 3rem); gap: .35rem; }
+.editorial .caption h3 { font-size: clamp(1.45rem, 2.2vw, 2.5rem); line-height: 1.1; letter-spacing: -.035em; }
+.editorial .description { margin: .9rem 0 1.4rem; color: #59534b; max-width: 30ch; }
+.editorial .cardFoot { display: flex; justify-content: space-between; border-top: 1px solid #d5d0c6; }
+.editorial .cardFoot button { min-height: 44px; }
 .page :focus-visible, .card :focus-visible { outline: 2px solid #494439; outline-offset: 2px; }
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

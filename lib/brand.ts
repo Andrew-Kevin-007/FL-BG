@@ -22,7 +22,7 @@ export const BRAND: Brand = {
   name: "Blossom",
   tagline: "Clothing made to be lived in.",
   description:
-    "Discover shirts, sportswear and workwear by Blossom. Browse the collection, find your fit or work with us on uniforms for your team.",
+    "Shirts, sportswear and workwear by Blossom, made to be worn. Browse the collection, find your fit and shop with confidence.",
   founded: "2012",
   city: "Dindigul",
   region: "Tamil Nadu",

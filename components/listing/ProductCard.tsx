@@ -11,7 +11,7 @@ import s from "./listing.module.css";
 
 const HEART = "M16.794 3.75c1.324 0 2.568.516 3.504 1.451a4.96 4.96 0 010 7.008L12 20.508l-8.299-8.299a4.96 4.96 0 010-7.007A4.923 4.923 0 017.205 3.75c1.324 0 2.568.516 3.504 1.451l.76.76.531.531.53-.531.76-.76a4.926 4.926 0 013.504-1.451";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product, editorial = false }: { product: Product; editorial?: boolean }) {
   const { market, money } = useMarket();
   const { price, mrp } = localizedProduct(product, market);
   const saved = useWishlist().includes(product.slug);
@@ -21,12 +21,13 @@ export default function ProductCard({ product }: { product: Product }) {
   useEffect(() => { if (quick) dialog.current?.showModal(); }, [quick]);
   const path = `/shop/product/${product.slug}`;
   return (
-    <article className={s.card}>
+    <article className={editorial ? `${s.card} ${s.editorial}` : s.card}>
       <Link href={path} className={s.productLink}>
-        <div aria-hidden="true" className={s.photo} />
+        {editorial ? <span className={s.category}>{product.category}</span> : <div aria-hidden="true" className={s.photo} />}
         <div className={s.caption}><h3>{product.name}</h3><p>{money(price)}{mrp && <del>{money(mrp)}</del>}</p></div>
+        {editorial && <p className={s.description}>{product.subtitle}</p>}
       </Link>
-      <button type="button" className={s.save} aria-label={`Save ${product.name} to wishlist`} aria-pressed={saved}
+      <button type="button" className={s.save} aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`} aria-pressed={saved}
         onClick={() => toggleFavourite(product.slug)}>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"}>
           <path d={HEART} stroke="currentColor" strokeWidth="1.3" />

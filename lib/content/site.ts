@@ -35,33 +35,55 @@ export interface Founder {
   bio: string;
 }
 
-/* ---------- Home: a short hook that sends people to every other page ---------- */
+/* ---------- Home ---------- */
 
+/** A photograph slot. Leave `src` empty (or omit it) and the page shows a tonal cloth panel instead.
+ *  To add a photo: put it in /public/home/ and set src to "/home/<file>". */
+export interface MediaSlot {
+  src?: string;
+  alt: string;
+}
+
+export interface HomeLink {
+  caption: string;
+  cta: string;
+  href: string;
+  media: MediaSlot;
+}
+
+/** Homepage: Almada-style rhythm of full-bleed 50/50 splits and quiet product rows, one white ground.
+ *  Brand and shopping only; the story lives on /our-story. */
 export const HOME = {
-  hero: {
-    headline: "Made to be worn.",
-    lede: "A shirt buttoned to the collar on Monday, sleeves turned back by Friday. Clothes take their character from the people who wear them.",
-  },
-  featured: { headline: "The wardrobe", cta: "View the collection" },
-  partners: {
-    headline: "A shared silhouette.",
-    text: "A team takes the field. A shift changes hands. We make uniforms around the movements that bring people together.",
-    cta: "Plan a partnership",
-  },
-  story: {
-    headline: "The hand behind the seam.",
-    text: "A sleeve begins as a line on cloth. Its curve owes something to every fitting that came before. Meet the people who give Blossom its shape.",
-    cta: "Our Story",
-  },
-  journal: {
-    headline: "In the wearing.",
-    text: "Notes on the fit of a favourite shirt, the fall of a sleeve and the things worth noticing before the first wash.",
-    cta: "Visit the Journal",
-    reading: [
-      { label: "Start with the shirt you reach for", href: "/journal#material-care" },
-      { label: "Judge a sample in motion", href: "/journal#uniform-sample" },
+  // Rule for this block: every caption and every call to action is used once, nowhere else on the page.
+  title: "Blossom: shirts, sportswear and workwear",
+  notice: "Delivering within India. Sizes XS to XXL.",
+  /** The opening film. The clip itself is set by NEXT_PUBLIC_BLOSSOM_HOME_FILM (see README). */
+  film: { caption: "Made to be worn.", cta: "Explore the collection", href: "/shop/all" },
+  splits: [
+    [
+      { caption: "Shirts", cta: "Find your fit", href: "/shop/all?category=Shirts",
+        media: { alt: "A Blossom shirt, buttoned to the collar." } },
+      { caption: "Workwear", cta: "See the layers", href: "/shop/all?category=Workwear",
+        media: { alt: "A Blossom coat on the hanger." } },
     ],
+  ] satisfies HomeLink[][],
+  /** A section of its own: one full-width photograph, a door to sportswear. */
+  motion: { caption: "Moves with you", cta: "Shop sportswear", href: "/shop/all?category=Sportswear",
+    media: { alt: "A Blossom track jacket, mid-stride." } } satisfies HomeLink,
+  /** A section of its own: a contained photograph beside a short door to Our Story. */
+  story: {
+    caption: "Our story",
+    line: "The hands behind every seam.",
+    cta: "Meet the makers",
+    href: "/our-story",
+    media: { alt: "Hands guiding cloth through a sewing machine." } as MediaSlot,
   },
+  /** Product rows: a title, one plain line, and a link. */
+  rows: [
+    { title: "Just arrived", text: "The newest pieces from the collection.", cta: "View all", href: "/shop/all" },
+    { title: "Sportswear", text: "Knits and layers for training days and the walk home.", cta: "The full range",
+      href: "/shop/all?category=Sportswear", category: "Sportswear" },
+  ] as { title: string; text: string; cta: string; href: string; category?: string }[],
 };
 
 /* ---------- Partnerships ---------- */
@@ -77,7 +99,7 @@ export const PARTNERS = {
     { slug: "education", title: "Schools and colleges", text: "Uniform cloth and stitched sets for everyday wear, Scout and NCC uniforms, and gowns for graduation day." },
     { slug: "sport", title: "Sport and house programmes", text: "House T-shirts, track pants and jackets with room to move." },
     { slug: "workwear", title: "Hospitals and workplaces", text: "Staff uniforms and overcoats made for a full shift." },
-    { slug: "retail", title: "Retail partners", text: "Formal and casual shirts from KEECAT, a label by Blossom." },
+    { slug: "retail", title: "Retail partners", text: "Formal and casual shirts from the Blossom collection." },
   ] satisfies Offering[],
   institutionsTitle: "What our partners teach us.",
   institutionalHistory: [
@@ -124,7 +146,7 @@ export const TESTIMONIALS: Testimonial[] = [
 /* ---------- About ---------- */
 
 export const ABOUT = {
-  intro: "Blossom began in a small Dindigul workshop, where V. X. Samuel Selva Rajan started making uniforms in 2012. Today the cloth leaving our workrooms takes many shapes. It becomes workwear for a long shift, a kit for the playing field or a shirt that carries our own label, KEECAT.",
+  intro: "Blossom began in a small Dindigul workshop, where V. X. Samuel Selva Rajan started making uniforms in 2012. Today the cloth leaving our workrooms takes many shapes. It becomes workwear for a long shift, a kit for the playing field or a shirt for everyday wear.",
   founders: [
     { name: "V. X. Samuel Selva Rajan", role: "Founder and proprietor", bio: "In 2012, V. X. Samuel Selva Rajan founded Blossom in Dindigul with five industrial sewing machines. Our early work was in uniforms. Orders from schools and colleges helped us grow, and making house T-shirts and track pants took us into knitting." },
   ] satisfies Founder[],
@@ -136,7 +158,7 @@ export const ABOUT = {
     text: "The women in our workrooms turn a fitted sample into clothes people wear day after day. At Blossom’s free tailoring school, women learn to sew a garment and look closely at the piece they’ve made.",
   },
   label: {
-    text: "We want a shirt made in Tamil Nadu to feel at home anywhere. As we work to bring KEECAT beyond India, we want that growth to give more people here a chance to learn the trade.",
+    text: "We want a shirt made in Tamil Nadu to feel at home anywhere. As we work to bring Blossom beyond India, we want that growth to give more people here a chance to learn the trade.",
   },
   stats: [
     { value: "2012", label: "Founded in Dindigul" },
@@ -148,7 +170,7 @@ export const ABOUT = {
     { title: "Institutional clothing", text: "Uniform fabrics and finished garments for schools, colleges, hospitals and workplaces." },
     { title: "Sportswear", text: "Knitted T-shirts, track pants and jackets for sports and house programmes." },
     { title: "Occasion and programme wear", text: "Convocation gowns, Scout and NCC uniforms, and the accessories that complete a uniform." },
-    { title: "Retail shirts", text: "Formal and casual shirts made by Blossom under the KEECAT label." },
+    { title: "Retail shirts", text: "Formal and casual shirts made by Blossom." },
   ] satisfies Step[],
   invitation: "If you’re planning apparel for an institution, a programme or a retail business, we’d like to hear what you have in mind.",
 };

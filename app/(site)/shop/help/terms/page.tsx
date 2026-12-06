@@ -8,7 +8,7 @@ export default function Terms() {
   return (
     <CareArticle title="Terms of use">
       <h2>Using Blossom’s catalogue</h2>
-      <p>These terms apply to the Blossom website and KEECAT catalogue. You can browse clothing, save favourites, select garments for your cart and enquire about institutional supply. Pieces marked as previews are samples. Saving an item, requesting an alert or sending an enquiry creates no order, stock reservation or payment obligation.</p>
+      <p>These terms apply to the Blossom website and catalogue. You can browse clothing, save favourites, select garments for your cart and enquire about institutional supply. Pieces marked as previews are samples. Saving an item, requesting an alert or sending an enquiry creates no order, stock reservation or payment obligation.</p>
       <h2>Retail purchases and institutional proposals</h2>
       <p>Before placing a direct order, check the identity of the seller, garment specifications, quantities, total payable, delivery schedule and return terms. An order is formed when the parties agree to the offer. A school or institutional enquiry is a request for a proposal. The accepted quotation or supply agreement governs the resulting contract.</p>
       <p>A person placing an order must be legally competent to contract. A parent or guardian can place an order for a child. Offers and acceptance can be communicated electronically. <a href="https://www.indiacode.nic.in/handle/123456789/12845">Indian Contract Act, sections 10 and 11</a> · <a href="https://www.indiacode.nic.in/indiacode/handle/123456789/1999?locale=en">Information Technology Act, section 10A</a></p>

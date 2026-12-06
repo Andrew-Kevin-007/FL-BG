@@ -1,0 +1,59 @@
+.film,
+.poster {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.poster {
+  background-size: cover;
+  background-position: center;
+}
+
+.film {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.film[data-visible="true"] {
+  opacity: 1;
+}
+
+.toggle {
+  position: absolute;
+  right: var(--film-control-inset, clamp(1.25rem, 4vw, 4rem));
+  bottom: var(--film-control-bottom, clamp(1.25rem, 3vw, 3rem));
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 50%;
+  color: white;
+  background: rgb(22 20 18 / 62%);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    background: white;
+    color: #24211e;
+  }
+}
+
+.toggle:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #24211e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film, .toggle { transition: none; }
+}

@@ -6,7 +6,7 @@ import styles from "./partnerships.module.css";
 
 export const metadata: Metadata = {
   title: "Partnerships",
-  description: "Work with Blossom on uniforms, workwear, sports kits and KEECAT retail partnerships. Explore the process from first fitting to delivery.",
+  description: "Work with Blossom on uniforms, workwear, sports kits and retail partnerships. Explore the process from first fitting to delivery.",
   alternates: { canonical: "/partnerships" },
 };
 

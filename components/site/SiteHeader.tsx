@@ -101,7 +101,7 @@ export default function SiteHeader() {
           {link("Journal", "/journal")}
         </div>
         {trigger("Menu", styles.mobileMenu)}
-        <Link href="/our-story" className={styles.wordmark} aria-label="Our Story" onClick={() => setPanel(null)}>
+        <Link href="/" className={styles.wordmark} aria-label="Blossom home" onClick={() => setPanel(null)}>
           <BrandLogo />
         </Link>
         <div className={styles.utilities}>
@@ -120,6 +120,7 @@ export default function SiteHeader() {
               exploreLinks.map((item) => link(item.label, item.href))
             ) : panel === "Menu" ? (
               <>
+                {link("Home", "/")}
                 {link("Shop", "/shop")}
                 {trigger("Explore")}
                 {link("Journal", "/journal")}

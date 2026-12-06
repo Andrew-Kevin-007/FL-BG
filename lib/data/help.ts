@@ -14,7 +14,7 @@ export const FAQS: Faq[] = [
     answer: "Yes. Blossom supplies uniforms and sports kits for institutions. Open Partnerships to see the range and how fittings and samples work. When you enquire, include the garments you need, approximate quantities and your delivery date.",
   },
   {
-    id: "keecat", topic: "Shopping", question: "Where can I find Blossom’s KEECAT shirts?",
+    id: "shirts", topic: "Shopping", question: "Where can I find Blossom’s shirts?",
     answer: "Choose Shop in the navigation to open Blossom’s retail catalogue. You can browse styles and sizes there, or use the heart on a product to keep it in your wishlist.",
   },
   {

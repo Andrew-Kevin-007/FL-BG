@@ -5,7 +5,7 @@ import styles from "./story.module.css";
 
 export const metadata: Metadata = {
   title: "Our Story",
-  description: "From Dindigul workrooms to an international ambition. Discover Blossom’s workwear, sportswear and KEECAT shirts, and the people who make them.",
+  description: "From Dindigul workrooms to an international ambition. Discover Blossom’s shirts, sportswear and workwear, and the people who make them.",
   alternates: { canonical: "/our-story" },
 };
 
@@ -37,7 +37,7 @@ export default function OurStoryPage() {
       <section className={styles.close} aria-label="Shop or get in touch">
         <p>{ABOUT.label.text}</p>
         <nav aria-label="Continue exploring Blossom" className={styles.links}>
-          <Link href="/shop" className={styles.link}>Explore KEECAT</Link>
+          <Link href="/shop" className={styles.link}>Shop the collection</Link>
           <Link href="/contact#book" className={styles.link}>Book a meeting</Link>
         </nav>
       </section>

@@ -30,6 +30,7 @@
 }
 
 .credits small { font-size: .75rem; }
+.credit { color: inherit; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 
 @media (max-width: 950px) {
   .footer { grid-template-columns: minmax(0, 1.65fr) repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; }

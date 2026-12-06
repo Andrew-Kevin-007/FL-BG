@@ -6,6 +6,7 @@ import ProductCard from "@/components/listing/ProductCard";
 import ProductDetail from "@/components/product/ProductDetail";
 import EmailSignup from "@/components/shop/EmailSignup";
 import s from "@/components/product/product.module.css";
+import { BRAND } from "@/lib/brand";
 import { catalogConfigured, getCatalogProduct, getRelatedProducts } from "@/lib/commerce/catalog";
 import { PRODUCTS } from "@/lib/data/products";
 import { unavailableSizes } from "@/lib/email/subscriptions";
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: product.name, description: product.subtitle,
     robots: { index: Boolean(publicOrigin && !product.preview), follow: true },
     alternates: publicOrigin ? { canonical } : undefined,
-    openGraph: { title: product.name, description: product.subtitle, url: publicOrigin ? canonical : undefined },
+    // openGraph replaces the root object wholesale, so repeat the site-wide fields.
+    openGraph: { type: "website", siteName: BRAND.name, locale: "en_IN", title: product.name, description: product.subtitle, url: publicOrigin ? canonical : undefined },
   };
 }
 
@@ -42,7 +44,11 @@ export default async function ProductPage({ params }: { params: Params }) {
     "@graph": [
       { "@type": "Product", "@id": publicOrigin + path + "#product", url: publicOrigin + path, name: product.name,
         description: product.subtitle, category: product.category, brand: { "@type": "Brand", name: "Blossom" },
-        color: product.colours, size: product.sizes },
+        color: product.colours, size: product.sizes,
+        // Checkout prices in INR only (see README), so the offer is always INR.
+        offers: { "@type": "Offer", url: publicOrigin + path, priceCurrency: "INR", price: product.price,
+          availability: !product.availableVariants || product.availableVariants.length
+            ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Collection", item: publicOrigin + "/shop/all" },
         { "@type": "ListItem", position: 2, name: product.name, item: publicOrigin + path },
@@ -53,7 +59,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     <main tabIndex={-1} id="mainContent" className={s.page}>
       {structured && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />}
       <nav className={s.crumbs} aria-label="Breadcrumb">
-        <Link href="/shop/all">Collection</Link><span aria-hidden="true">/</span><Link href={categoryPath}>{product.category}</Link>
+        <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/shop/all">Collection</Link><span aria-hidden="true">/</span><Link href={categoryPath}>{product.category}</Link>
       </nav>
       <div className={s.layout}>
         <div className={s.shot} aria-hidden="true" />

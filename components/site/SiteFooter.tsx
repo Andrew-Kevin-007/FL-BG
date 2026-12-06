@@ -11,7 +11,7 @@ const brandLinks = [
   { label: "Material & Care", href: "/journal#material-care" },
   { label: "Partnerships", href: "/partnerships" },
   { label: "Journal", href: "/journal" },
-  { label: "Shop KEECAT", href: "/shop" },
+  { label: "Shop all", href: "/shop" },
 ];
 
 const careLinks = [
@@ -38,7 +38,7 @@ export default function SiteFooter() {
       </nav>
       <div className={styles.credits}>
         <small>© <CurrentYear /> {BRAND.name}. All rights reserved.</small>
-        <small>Made by Red Studio</small>
+        <small>Made by <a href="https://edith-plum.vercel.app" target="_blank" rel="noopener" className={styles.credit}>Edith Studio</a></small>
       </div>
     </footer>
   );
