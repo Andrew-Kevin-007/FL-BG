@@ -13,7 +13,8 @@ import { validateCheckout, reserve, paymentUrl, applyProviderState } from "../li
 import { advanceOrder, customerOrders, listOrders, readDelivery } from "../lib/commerce/orders";
 import { database } from "../lib/commerce/db";
 import { decryptDelivery, paymentConfig, validWebhook, type ProviderLink } from "../lib/commerce/payments";
-import { addLine, parseCart, MAX_ORDER_UNITS } from "../lib/cart/cart";
+import { addLine, parseCart, MAX_ORDER_UNITS, maxLineQuantity } from "../lib/cart/cart";
+import { matchingProducts, preferredColour } from "../lib/listing/filtering";
 import { clientNetwork } from "../lib/auth/security";
 import { POST as webhook } from "../app/api/checkout/webhook/route";
 
@@ -27,7 +28,7 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
     BLOSSOM_APP_ORIGIN: "https://store.example.test",
     BLOSSOM_DELIVERY_FEE_PAISE: "5000",
     BLOSSOM_DELIVERY_PINCODES: "624001",
-    RAZORPAY_KEY_ID: "fixture",
+    RAZORPAY_KEY_ID: "rzp_test_fixture",
     RAZORPAY_KEY_SECRET: "fixture",
     RAZORPAY_WEBHOOK_SECRET: "fixture-webhook-secret-of-32-chars",
   });
@@ -96,6 +97,10 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
     },
   };
   const input = validateCheckout(orderBody);
+  assert.throws(
+    () => validateCheckout({ ...orderBody, delivery: { ...orderBody.delivery, name: "Invalid\nName" } }),
+    /Check your name/,
+  );
   const draft = validateProduct({
     ...admin, slug: "summer", draft: true, subtitle: "", price: 0, salePrice: null, variants: [],
   });
@@ -189,6 +194,7 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
     return Response.json({ payment_links: link ? [link] : [] });
   };
   assert.equal(await paymentUrl(order), "https://rzp.io/i/example");
+  await assert.rejects(paymentUrl({ ...order, link_url: "https://shop.example.test/pay" }), /temporarily unavailable/);
   const paid = { ...link!, status: "paid", amount_paid: order.total };
   const raw = JSON.stringify({
     event: "payment_link.paid",
@@ -253,10 +259,25 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
   assert.notEqual(second.id, stranded.id);
   await assert.rejects(paymentUrl(second), /temporarily unavailable/);
   assert.equal((await inventory()).products[0].variants[0].reserved, 0);
-  // A short webhook secret fails the webhook closed without taking checkout down.
+  // A partial merchant setup can run the sandbox but must never issue a live link.
+  process.env.RAZORPAY_KEY_ID = "rzp_live_fixture";
+  const owner = process.env.BLOSSOM_OWNER_USER_ID;
+  process.env.BLOSSOM_OWNER_USER_ID = "";
+  assert.throws(() => paymentConfig(), /temporarily unavailable/);
+  if (owner === undefined) delete process.env.BLOSSOM_OWNER_USER_ID;
+  else process.env.BLOSSOM_OWNER_USER_ID = owner;
+  process.env.RAZORPAY_KEY_ID = "rzp_test_fixture";
+  assert.equal(paymentConfig().shipping, 5000);
+
+  // Configuration faults close new checkouts without locking the owner out of paid orders.
   process.env.RAZORPAY_WEBHOOK_SECRET = "too-short";
-  assert.doesNotThrow(() => paymentConfig());
+  assert.throws(() => paymentConfig(), /temporarily unavailable/);
+  await assert.rejects(reserve(retry, null), /temporarily unavailable/);
+  assert.equal(decryptDelivery(order.delivery, order.id).name, input.delivery.name);
   process.env.RAZORPAY_WEBHOOK_SECRET = shortSecret;
+  process.env.BLOSSOM_DELIVERY_PINCODES = "624001, bad";
+  assert.throws(() => paymentConfig(), /temporarily unavailable/);
+  process.env.BLOSSOM_DELIVERY_PINCODES = "624001";
   const next = await reserve({ ...input, attempt: randomUUID() }, null);
   const nextLink = {
     ...paid,
@@ -314,6 +335,19 @@ test("photo selection uses the chosen colour and shared images", () => {
   assert.deepEqual(photosFor(product, "White").map(p => p.src), ["shared"]);
 });
 
+test("colour and size filters open a matching available variant", () => {
+  const shirt = {
+    ...PRODUCTS[0], fabric: "Linen", fit: "Relaxed", colours: ["White", "Blue"] as typeof PRODUCTS[0]["colours"],
+    availableVariants: [{ colour: "Blue" as const, size: "M" as const }, { colour: "White" as const, size: "S" as const }],
+  };
+  const query = new URLSearchParams("q=relaxed+linen&size=M");
+  assert.deepEqual(matchingProducts([shirt], query), [shirt]);
+  assert.equal(preferredColour(shirt, [], ["M"]), "Blue");
+  assert.equal(preferredColour(shirt, ["White"], []), "White");
+  query.append("colour", "White");
+  assert.deepEqual(matchingProducts([shirt], query), []);
+});
+
 test("cart caps total pieces and clamps oversized saved lines", () => {
   const line = (slug: string, qty: number) => ({ slug, size: "M", colour: "White", qty });
   let cart = addLine([], line("a", 5));
@@ -322,6 +356,9 @@ test("cart caps total pieces and clamps oversized saved lines", () => {
   assert.equal(addLine([line("a", 5), line("b", 3)], line("c", 4)).at(-1)?.qty, MAX_ORDER_UNITS - 8);
   const saved = parseCart(JSON.stringify([{ ...line("shirt", 9) }]));
   assert.deepEqual(saved.map((l) => l.qty), saved.length ? [5] : []);
+  const restored = parseCart(JSON.stringify([line("a", 5), line("b", 4), line("c", 3), line("d", 2)]));
+  assert.deepEqual(restored.map(l => l.qty), [5, 4, 1]);
+  assert.equal(maxLineQuantity(restored, restored[2]), 1);
 });
 
 test("client network accepts the first x-forwarded-for entry only for that header", () => {

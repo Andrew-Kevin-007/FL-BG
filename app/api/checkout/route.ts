@@ -40,9 +40,9 @@ export async function POST(request: Request) {
       maxAge: 86400,
     });
     if (order.state === "expired")
-      return Response.json({ expired: true, error: "The previous payment expired. Review your bag and try again." },
+      return Response.json({ expired: true, error: "The previous payment expired. Review your cart and try again." },
         { status: 409, headers: privateHeaders });
-    if (order.state === "paid")
+    if (order.state === "paid" || order.state === "review")
       return Response.json({ id: order.id, url: "/shop/checkout/return" }, { headers: privateHeaders });
     return Response.json({ id: order.id, url: await paymentUrl(order) }, { headers: privateHeaders });
   } catch (error) {

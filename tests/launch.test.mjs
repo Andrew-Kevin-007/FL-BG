@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { groups, launchIssues } from "../scripts/check-launch.mjs";
+import { groups, launchIssues } from "../lib/commerce/launch.mjs";
 
 test("launch check identifies missing settings without echoing values", () => {
   const issues = launchIssues({ DATABASE_URL: "invalid-private-value", RAZORPAY_KEY_ID: "rzp_test_example" });
@@ -20,6 +20,7 @@ test("launch check accepts populated settings and flags malformed delivery confi
     BLOSSOM_TRUSTED_IP_HEADER: "x-real-ip",
     DATABASE_URL: "postgres://db.example.test/store",
     BLOSSOM_AUTH_URL: "https://auth.example.test",
+    BLOSSOM_OWNER_USER_ID: "e4220b6b-9a91-460c-9de6-0123456789ab",
     UPSTASH_REDIS_REST_URL: "https://redis.example.test",
     BLOSSOM_SESSION_KEY: "aa".repeat(32), BLOSSOM_DELIVERY_KEY: "bb".repeat(32),
     BLOSSOM_CARE_EMAIL: "care@example.test", BLOSSOM_GRIEVANCE_EMAIL: "support@example.test",
@@ -28,6 +29,12 @@ test("launch check accepts populated settings and flags malformed delivery confi
     BLOSSOM_RECONCILE_SECRET: "b".repeat(32),
   });
   assert.deepEqual(launchIssues(env), []);
+  for (const invalid of [
+    { BLOSSOM_OWNER_USER_ID: "owner@example.test" },
+    { BLOSSOM_RECONCILE_SECRET: env.RAZORPAY_WEBHOOK_SECRET },
+    { NEXT_PUBLIC_BLOSSOM_CATALOGUE_ONLY: "1" },
+    { BLOSSOM_OWNER_PRACTICE: "1" },
+  ]) assert.equal(launchIssues({ ...env, ...invalid }).length, 1);
   env.BLOSSOM_DELIVERY_PINCODES = "624001, BAD";
   env.BLOSSOM_DELIVERY_KEY = env.BLOSSOM_SESSION_KEY;
   assert.equal(launchIssues(env).length, 2);

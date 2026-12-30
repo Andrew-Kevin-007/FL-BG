@@ -17,6 +17,8 @@ const MAX_RAW = 10_000;
 export const sameVariant = (a: CartLine, b: CartLine) => a.slug === b.slug && a.size === b.size && a.colour === b.colour;
 const clamp = (n: number) => Math.min(MAX_QTY, Math.max(1, n));
 export const totalUnits = (cart: CartLine[]) => cart.reduce((n, l) => n + l.qty, 0);
+export const maxLineQuantity = (cart: CartLine[], line: CartLine) =>
+  Math.min(MAX_QTY, MAX_ORDER_UNITS - totalUnits(cart) + line.qty);
 
 export const addLine = (cart: CartLine[], add: CartLine): CartLine[] => {
   const room = MAX_ORDER_UNITS - totalUnits(cart);
@@ -51,7 +53,7 @@ export function parseCart(raw: string | null): CartLine[] {
     return [];
   }
   if (!Array.isArray(data)) return [];
-  const out: CartLine[] = [];
+  let out: CartLine[] = [];
   for (const item of data.slice(0, MAX_LINES)) {
     if (typeof item !== "object" || item === null) continue;
     const { slug, size, colour, qty } = item as Record<string, unknown>;
@@ -59,15 +61,12 @@ export function parseCart(raw: string | null): CartLine[] {
     if (!isProductSlug(slug) || typeof size !== "string" || typeof colour !== "string" ||
         !size.trim() || !colour.trim() || size.length > 30 || colour.length > 60) continue;
     if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1) continue;
-    const entry = { slug, size, colour, qty: Math.min(qty, MAX_QTY) };
-    const dup = out.findIndex((l) => sameVariant(l, entry));
-    // Duplicate variants merge so React keys stay unique.
-    if (dup === -1) out.push(entry);
-    else out[dup] = { ...out[dup], qty: clamp(out[dup].qty + entry.qty) };
+    // Reuse the same per-variant and total limits when restoring a saved cart.
+    out = addLine(out, { slug, size, colour, qty });
   }
   return out;
 }
 
 export function isProductSlug(value: unknown): value is string {
-  return typeof value === "string" && value.length <= 120 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+  return typeof value === "string" && value.length <= 100 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 }

@@ -2,7 +2,6 @@ import { createHash, createHmac, randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
 import { SecurityError, unavailable } from "@/lib/auth/security";
 import { database, transaction } from "./db";
-import { validSlug } from "./admin";
 import {
   createLink,
   encryptDelivery,
@@ -14,7 +13,7 @@ import {
 } from "./payments";
 import type { Delivery, Order, OrderLine } from "./types";
 import { COLOURS, SIZES } from "@/lib/data/products";
-import { MAX_ORDER_UNITS, MAX_QTY as MAX_LINE_QTY } from "@/lib/cart/cart";
+import { isProductSlug, MAX_ORDER_UNITS, MAX_QTY as MAX_LINE_QTY } from "@/lib/cart/cart";
 
 // Unpaid checkouts hold stock, so anonymous orders stay small and short-lived (caps live in lib/cart/cart.ts).
 export { MAX_LINE_QTY, MAX_ORDER_UNITS };
@@ -33,7 +32,7 @@ function fields(value: unknown): Delivery {
   const p = value as Record<string, unknown>;
   function field(key: string, max: number) {
     const v = p[key];
-    return typeof v === "string" && v.trim() && v.length <= max
+    return typeof v === "string" && v.trim() && v.length <= max && !/\p{Cc}/u.test(v)
       ? v.trim()
       : bad("Check your " + key + ".");
   }
@@ -66,13 +65,13 @@ export function validateCheckout(body: Record<string, unknown>) {
   if (body.terms !== true || !Number.isSafeInteger(body.expectedTotal) || Number(body.expectedTotal) < 1)
     return bad("Review the order total and terms to continue.");
   if (!Array.isArray(body.lines) || !body.lines.length || body.lines.length > MAX_ORDER_UNITS)
-    return bad("Review your bag before checking out.");
+    return bad("Review your cart before checking out.");
   const seen = new Set<string>();
   const lines = body.lines
     .map((l) => {
       if (
         !l ||
-        !validSlug(l.slug) ||
+        !isProductSlug(l.slug) ||
         !SIZES.includes(l.size) ||
         !COLOURS.includes(l.colour) ||
         !Number.isInteger(l.qty) ||
@@ -81,7 +80,7 @@ export function validateCheckout(body: Record<string, unknown>) {
       )
         return bad("Check your selected pieces.");
       const key = [l.slug, l.size, l.colour].join("/");
-      if (seen.has(key)) return bad("A size appears twice in the bag.");
+      if (seen.has(key)) return bad("A size appears twice in the cart.");
       seen.add(key);
       return {
         slug: l.slug as string,
@@ -122,14 +121,16 @@ export async function reserve(input: ReturnType<typeof validateCheckout>, custom
     phone = contact("phone:" + input.delivery.phone);
   return transaction(async (tx) => {
     // Serialise retries of the same bearer attempt, including the first insert, then each contact in a fixed order.
-    for (const key of [digest, ...[email, phone].sort()])
+    const contacts = [email, phone];
+    if (customerId) contacts.push(contact("account:" + customerId));
+    for (const key of [digest, ...contacts.sort()])
       await tx.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", [key]);
     const existing = await tx.query<Order>("SELECT * FROM blossom_store.orders WHERE attempt_hash=$1", [
       digest,
     ]);
     if (existing.rows[0]) {
       if (existing.rows[0].fingerprint !== fingerprint)
-        throw new SecurityError(409, "This checkout changed. Review your bag and begin again.");
+        throw new SecurityError(409, "This checkout changed. Review your cart and begin again.");
       return existing.rows[0];
     }
     // One open payment window per contact, so rotating attempts cannot stack reservations.
@@ -157,7 +158,7 @@ export async function reserve(input: ReturnType<typeof validateCheckout>, custom
         [l.slug, l.size, l.colour, l.qty],
       );
       if (!product.rowCount || !reserved.rowCount)
-        throw new SecurityError(409, "A selected size is no longer available. Please review your bag.");
+        throw new SecurityError(409, "A selected size is no longer available in this quantity. Review your cart.");
       const { name } = product.rows[0];
       const {
         rows: [{ current_price: unit }],
@@ -168,7 +169,7 @@ export async function reserve(input: ReturnType<typeof validateCheckout>, custom
     if (input.expectedTotal !== total)
       throw new SecurityError(
         409,
-        "The price has changed. Refresh your bag to review the current total.",
+        "The price has changed. Refresh your cart to review the current total.",
       );
     if (total > 2_000_000_000) return bad("Please contact Blossom about an order of this size.");
     const id = randomUUID();
@@ -200,7 +201,7 @@ export async function paymentUrl(order: Order) {
       409,
       "This payment window has closed. Review your order before trying again.",
     );
-  if (order.link_url) return order.link_url;
+  if (order.link_url) return hostedUrl({ short_url: order.link_url });
   // Razorpay enforces uniqueness on reference_id. A timeout after creation is recoverable by this lookup.
   let link = await lookupLink(order);
   if (!link) {

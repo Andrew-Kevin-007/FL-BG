@@ -1,47 +1,52 @@
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
 import { SecurityError, unavailable } from "@/lib/auth/security";
+import { launchIssues } from "./launch.mjs";
 import type { Delivery, Order } from "./types";
 
-export function paymentConfig() {
-  const id = process.env.RAZORPAY_KEY_ID,
-    secret = process.env.RAZORPAY_KEY_SECRET;
+function gatewayCredentials() {
+  const id = process.env.RAZORPAY_KEY_ID?.trim();
+  const secret = process.env.RAZORPAY_KEY_SECRET?.trim();
+  if (!id || !secret) throw unavailable();
+  return { id, secret };
+}
+
+// Fulfilment must still be able to read paid orders while new payments are disabled.
+function deliveryKeys() {
   const key = process.env.BLOSSOM_DELIVERY_KEY ?? "";
-  const fee = process.env.BLOSSOM_DELIVERY_FEE_PAISE ?? "";
-  const origin = process.env.BLOSSOM_APP_ORIGIN ?? "";
-  const pincodes = process.env.BLOSSOM_DELIVERY_PINCODES?.trim();
-  if (
-    !id ||
-    !secret ||
-    !process.env.RAZORPAY_WEBHOOK_SECRET ||
-    !/^[a-f0-9]{64}$/i.test(key) ||
-    !/^\d{1,7}$/.test(fee) ||
-    !pincodes ||
-    !origin ||
-    new URL(origin).protocol !== "https:"
-  )
-    throw unavailable();
+  if (!/^[a-f0-9]{64}$/i.test(key)) throw unavailable();
   const master = Buffer.from(key, "hex");
   // Separate subkeys per purpose, so fingerprints and contact hashes never reuse the encryption key.
   const subkey = (purpose: string) =>
     Buffer.from(hkdfSync("sha256", master, Buffer.alloc(0), `blossom/${purpose}/${DELIVERY_KEY_VERSION}`, 32));
   return {
-    id,
-    secret,
     legacyKey: master,
     deliveryKey: subkey("delivery"),
     fingerprintKey: subkey("fingerprint"),
     contactKey: subkey("contact"),
-    shipping: Number(fee),
-    pincodes,
-    origin: new URL(origin).origin,
   };
+}
+
+export function paymentConfig() {
+  const credentials = gatewayCredentials();
+  // Only test credentials may exercise checkout before the production launch checks pass.
+  if (!/^rzp_test_[A-Za-z0-9]+$/.test(credentials.id) && launchIssues(process.env).length) throw unavailable();
+  const fee = process.env.BLOSSOM_DELIVERY_FEE_PAISE ?? "";
+  const origin = URL.parse(process.env.BLOSSOM_APP_ORIGIN ?? "");
+  const pincodes = process.env.BLOSSOM_DELIVERY_PINCODES?.trim();
+  if (
+    !webhookSecret() || !/^\d{1,7}$/.test(fee) || !pincodes ||
+    (pincodes !== "*" && !pincodes.split(",").every(pin => /^[1-9]\d{5}$/.test(pin.trim()))) ||
+    !origin || origin.protocol !== "https:" || origin.username || origin.password ||
+    origin.pathname !== "/" || origin.search || origin.hash
+  ) throw unavailable();
+  return { ...credentials, ...deliveryKeys(), shipping: Number(fee), pincodes, origin: origin.origin };
 }
 // Stored as "<key version>.<base64 iv|tag|ciphertext>". A rotation adds a version and keeps the old key for reads.
 const DELIVERY_KEY_VERSION = "v1";
 const deliveryAad = (orderId: string) => Buffer.from(`blossom-delivery:${DELIVERY_KEY_VERSION}:${orderId}`, "utf8");
 export function encryptDelivery(details: Delivery, orderId: string) {
   const iv = randomBytes(12),
-    cipher = createCipheriv("aes-256-gcm", paymentConfig().deliveryKey, iv);
+    cipher = createCipheriv("aes-256-gcm", deliveryKeys().deliveryKey, iv);
   cipher.setAAD(deliveryAad(orderId));
   const content = Buffer.concat([cipher.update(JSON.stringify(details), "utf8"), cipher.final()]);
   return DELIVERY_KEY_VERSION + "." + Buffer.concat([iv, cipher.getAuthTag(), content]).toString("base64");
@@ -51,7 +56,7 @@ export function decryptDelivery(value: string, orderId: string): Delivery {
   const legacy = !value.includes(".");
   const [version, payload] = legacy ? [null, value] : value.split(".");
   if (!legacy && (version !== DELIVERY_KEY_VERSION || !payload)) throw unavailable();
-  const config = paymentConfig(),
+  const config = deliveryKeys(),
     buffer = Buffer.from(payload, "base64"),
     decipher = createDecipheriv(
       "aes-256-gcm",
@@ -66,7 +71,7 @@ export function decryptDelivery(value: string, orderId: string): Delivery {
 }
 function webhookSecret() {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET ?? "";
-  return secret.length >= 32 ? secret : null;
+  return secret.trim().length >= 32 ? secret : null;
 }
 export function validWebhook(raw: Buffer, signature: string | null) {
   const secret = webhookSecret();
@@ -87,7 +92,7 @@ export interface ProviderLink {
   status: string;
 }
 async function gateway(path: string, body?: object) {
-  const config = paymentConfig();
+  const config = gatewayCredentials();
   const response = await fetch("https://api.razorpay.com/v1/payment_links" + path, {
     method: body ? "POST" : "GET",
     headers: {
@@ -135,9 +140,9 @@ export function verifyLink(order: Order, link: ProviderLink) {
   )
     throw new SecurityError(409, "The payment needs review.");
 }
-export function hostedUrl(link: ProviderLink) {
-  const url = new URL(link.short_url);
-  if (url.protocol !== "https:" || url.hostname !== "rzp.io" || url.username || url.password || url.port)
+export function hostedUrl(link: Pick<ProviderLink, "short_url">) {
+  const url = URL.parse(link.short_url);
+  if (!url || url.protocol !== "https:" || url.hostname !== "rzp.io" || url.username || url.password || url.port || url.pathname === "/")
     throw unavailable();
   return url.href;
 }
