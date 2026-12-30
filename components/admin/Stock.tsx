@@ -3,10 +3,11 @@ import { COLOURS, SIZES, type Colour, type Size } from "@/lib/data/products";
 import type { AdminVariant } from "@/lib/commerce/types";
 import s from "./inventory.module.css";
 
-export default function Stock({ variants, onChange }: {
+export default function Stock({ variants, onChange, initialColour }: {
+  initialColour?: Colour;
   variants: AdminVariant[]; onChange: (rows: AdminVariant[]) => void;
 }) {
-  const [colour, setColour] = useState<Colour>(variants[0]?.colour ?? "White");
+  const [colour, setColour] = useState<Colour>(initialColour ?? variants[0]?.colour ?? "White");
   const colours = [...new Set([...variants.map(v => v.colour), colour])];
   const rows = variants.filter(v => v.colour === colour);
   const unused = COLOURS.filter(c => !colours.includes(c));

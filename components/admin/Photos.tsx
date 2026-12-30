@@ -28,6 +28,9 @@ export default function Photos({ photos, colours, onChange, onProcessing }: {
       onProcessing(false);
     }
   }
+  function preview(src: string) {
+    return src.startsWith("/api/") ? src + "?owner=1" : src;
+  }
   return <fieldset>
     <legend>Photos</legend>
     <label>Photo treatment
@@ -40,7 +43,7 @@ export default function Photos({ photos, colours, onChange, onProcessing }: {
       : "Include the entire garment. Photos are centred in a 4:5 frame."}</p>
     {photos.length > 0 && <p>The first photo appears in the collection. Tap a photo to download a copy.</p>}
     <div className={s.photos}>{photos.map((photo, i) => <div key={photo.src.slice(-80) + i}>
-      <a href={photo.src} download={"blossom-" + (i + 1) + (photo.src.startsWith("data:") ? ".jpg" : ".webp")} aria-label="Download photo to check details"><Image alt={"Photo " + (i + 1)} width={160} height={200} unoptimized src={photo.src} /></a>
+      <a href={preview(photo.src)} download={"blossom-" + (i + 1) + (photo.src.startsWith("data:") ? ".jpg" : ".webp")} aria-label="Download photo to check details"><Image alt={"Photo " + (i + 1)} width={160} height={200} unoptimized src={preview(photo.src)} /></a>
       <label>Show for<select value={photo.colour ?? ""} onChange={e => {
         const colour = e.target.value as Colour | "";
         onChange(photos.map(p => p === photo ? { ...p, colour: colour || undefined } : p));

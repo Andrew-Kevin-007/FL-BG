@@ -23,6 +23,12 @@ CREATE TABLE IF NOT EXISTS blossom_store.product_images (
  thumbnail bytea NOT NULL
 );
 CREATE INDEX IF NOT EXISTS images_by_product ON blossom_store.product_images(slug);
+ALTER TABLE blossom_store.products
+  ADD COLUMN IF NOT EXISTS draft boolean NOT NULL DEFAULT false,
+  ALTER COLUMN price DROP NOT NULL,
+  DROP CONSTRAINT IF EXISTS published_piece;
+ALTER TABLE blossom_store.products ADD CONSTRAINT published_piece
+  CHECK (NOT active OR (NOT draft AND price IS NOT NULL));
 CREATE VIEW blossom_store.prices AS SELECT slug,
  CASE WHEN sale_price IS NOT NULL AND (sale_start IS NULL OR now() >= sale_start)
  AND (sale_end IS NULL OR now() < sale_end) THEN sale_price ELSE price END AS current_price

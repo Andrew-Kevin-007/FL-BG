@@ -26,7 +26,7 @@ The distributed limiter applies independent network and email/account quotas, re
 
 ## Use the collection desk
 
-Add a piece, set its URL slug and select sizes and colours. On-hand quantities include reserved units; availability deducts current reservations. Each piece has an adjustable low-stock threshold. The desk refreshes the warning list every minute while visible. Set a lower sale price and optional start/end times for a limited offer. The editor interprets these times in the owner’s local time zone and submits UTC timestamps. Removing a piece archives it from the public shop. A stale edit receives a conflict and must be reopened using current inventory.
+Create a named draft or publish a complete piece. The desk generates the product link. Select sizes and colours in the stock editor. On-hand quantities include reserved units; availability deducts current reservations. Each piece has an adjustable low-stock threshold. The desk refreshes the warning list every minute while visible. Set a lower sale price and optional start/end times for a limited offer. The editor interprets these times in the owner’s local time zone and submits UTC timestamps. Removing a piece archives it from the public shop. A stale edit receives a conflict and must be reopened using current inventory.
 
 Open **Recent orders** to review placed orders and their delivery information. This view reads live records from the protected commerce service. Connect the catalogue and payment services as described in their integration guide.
 

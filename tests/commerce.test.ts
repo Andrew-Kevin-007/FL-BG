@@ -95,6 +95,29 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
     },
   };
   const input = validateCheckout(orderBody);
+  const draft = validateProduct({
+    ...admin, slug: "summer", draft: true, subtitle: "", price: 0, salePrice: null, variants: [],
+  });
+  await writeProduct("owner", draft);
+  const savedDraft = (await inventory()).products.find(p => p.slug === draft.slug)!;
+  assert.equal(savedDraft.draft, true);
+  assert.equal(savedDraft.price, 0);
+  assert.deepEqual(savedDraft.variants, []);
+  assert.throws(() => validateProduct({ ...savedDraft, draft: false }), /price/);
+  const complete = validateProduct({ ...admin, slug: draft.slug, version: savedDraft.version, draft: true, photos: [{ src }] });
+  await writeProduct("owner", complete);
+  const ready = (await inventory()).products.find(p => p.slug === draft.slug)!;
+  const path = ready.photos![0].src;
+  const preview = () => readPhoto(new Request("https://store.example.test" + path), {
+    params: Promise.resolve({ id: path.split("/").at(-1)! }),
+  });
+  assert.equal((await preview()).status, 404);
+  await assert.rejects(reserve({ ...input, attempt: randomUUID(), lines: [{ ...input.lines[0], slug: draft.slug }] }, null), /available/);
+  await writeProduct("owner", validateProduct({ ...ready, draft: false }));
+  assert.equal((await preview()).status, 200);
+  await assert.rejects(writeProduct("owner", ready), /changed/);
+  await archiveProduct("owner", draft.slug, ready.version + 1);
+  assert.equal((await preview()).status, 404);
   assert.throws(
     () => validateCheckout({ ...orderBody, lines: [...orderBody.lines, ...orderBody.lines] }),
     /twice/,
@@ -312,6 +335,9 @@ test("migration upgrades the previous schema and is idempotent", async () => {
   const galleryMigration = await readFile("docs/commerce/migration-2026-12-30.sql", "utf8");
   await db.exec(galleryMigration);
   await db.exec(galleryMigration);
+  const ownerMigration = await readFile("docs/commerce/migration-owner.sql", "utf8");
+  await db.exec(ownerMigration);
+  await db.exec(ownerMigration);
   const indexes = await db.query("SELECT indexname FROM pg_indexes WHERE indexname LIKE 'pending_%' ORDER BY 1");
   assert.deepEqual((indexes.rows as { indexname: string }[]).map((r) => r.indexname), [
     "pending_customer", "pending_email", "pending_expiry", "pending_phone",

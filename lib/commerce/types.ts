@@ -7,6 +7,7 @@ export interface AdminVariant {
   reserved: number;
 }
 export interface AdminProduct {
+  draft?: boolean;
   slug: string;
   name: string;
   subtitle: string;

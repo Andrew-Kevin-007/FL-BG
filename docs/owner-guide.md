@@ -6,9 +6,15 @@ Sign in at `/admin`. Search by name, choose **Update stock** and select a colour
 
 If someone else changed the same product, reopen it and verify the latest stock before trying again. In practice mode, all changes disappear when the page reloads.
 
+Open **Stock to review** and tap any alert to go directly to its colour.
+
 ## Add a product
 
-1. Choose **Add product**. Enter the name, category, selling price in rupees and a short description. Add fabric and fit information from the garment specification. Blossom creates the product link.
+Choose **Add product** and type a name. **Save draft** keeps incomplete work private. Use **Edit** to continue later. In practice mode even saved drafts disappear on reload.
+
+For a similar piece, use **Duplicate**. The new copy starts with zero stock and no photos, reservations or sale. Check the name and all quantities.
+
+1. Complete the listing. Enter the name, category, selling price in rupees and a short description. Add fabric and fit information from the garment specification. Blossom creates the product link.
 2. Enter sizes and stock for each colour. Choose a new colour in the same menu to add it.
 3. Add up to six JPEG, PNG or WebP photographs, each under 20 MB. Choose a cover and assign colours where needed. Keep a shared photo or supply every colour.
 4. Check each preview. Sale dates and low-stock alerts are optional. **Publish product** makes the listing visible. Use **Remove from shop** to archive a listing.
@@ -22,4 +28,4 @@ Use indirect daylight and a plain backdrop. Include the full garment. Keep origi
 
 ## Deployment
 
-Fresh installs use [schema.sql](commerce/schema.sql). Existing databases need [the media migration](commerce/migration-2026-12-30.sql) before deploying this version. Grant the runtime role SELECT, INSERT and DELETE on blossom_store.product_images. Back up this table with the products table. Test uploads and removal in staging. Removed images may remain cached for up to a day.
+Fresh installs use [schema.sql](commerce/schema.sql). Existing databases need [the media migration](commerce/migration-2026-12-30.sql) and then [the owner migration](commerce/migration-owner.sql) before deploying this version. Grant the runtime role SELECT, INSERT and DELETE on blossom_store.product_images. Back up this table with the products table. Test uploads and removal in staging. Removed images may remain cached for up to a day.

@@ -35,13 +35,15 @@ export function validateProduct(value: unknown): AdminProduct {
     typeof p.isNew !== "boolean"
   )
     return bad("Check the product identifier and stock threshold.");
-  if (!price(p.price) || (p.salePrice !== null && (!price(p.salePrice) || p.salePrice >= p.price)))
+  const draft = p.draft === true;
+  if (p.draft !== undefined && typeof p.draft !== "boolean") return bad("Choose a valid product status.");
+  if (!(price(p.price) || (draft && p.price === 0)) || (p.salePrice !== null && (!price(p.salePrice) || p.salePrice >= p.price)))
     return bad("Set a valid regular and sale price.");
   const saleStart = date(p.saleStart),
     saleEnd = date(p.saleEnd);
   if ((saleStart && saleEnd && saleEnd <= saleStart) || (p.salePrice === null && (saleStart || saleEnd)))
     return bad("Check the sale dates and price.");
-  if (!Array.isArray(p.variants) || !p.variants.length || p.variants.length > 100)
+  if (!Array.isArray(p.variants) || (!draft && !p.variants.length) || p.variants.length > SIZES.length * COLOURS.length)
     return bad("Add at least one size and colour.");
   const seen = new Set<string>();
   const variants: AdminVariant[] = p.variants.map((v) => {
@@ -52,13 +54,17 @@ export function validateProduct(value: unknown): AdminProduct {
     seen.add(key);
     return { size: v.size, colour: v.colour, onHand: v.onHand, reserved: 0 };
   });
+  const photos = validatePhotos(p.photos, variants);
+  if (!draft && photos?.length && variants.some(v => !photos.some(photo => !photo.colour || photo.colour === v.colour)))
+    return bad("Supply a photo for each colour or use a shared photo.");
   return {
+    draft,
     slug: p.slug,
     name: string(p.name, 160),
-    subtitle: string(p.subtitle, 1000),
+    subtitle: draft && p.subtitle === "" ? "" : string(p.subtitle, 1000),
     category: string(p.category, 80),
     isNew: p.isNew,
-    photos: validatePhotos(p.photos, variants),
+    photos,
     fabric: p.fabric ? string(p.fabric, 160) : "",
     fit: p.fit ? string(p.fit, 500) : "",
     price: p.price,
@@ -74,7 +80,7 @@ export function validateProduct(value: unknown): AdminProduct {
 export async function inventory() {
   const result = await database()
     .query(`SELECT p.*,v.size,v.colour,v.on_hand,v.reserved FROM blossom_store.products p
-    JOIN blossom_store.variants v USING(slug) WHERE p.active ORDER BY p.slug,v.colour,v.size`);
+    LEFT JOIN blossom_store.variants v USING(slug) WHERE p.active OR p.draft ORDER BY p.draft DESC,p.slug,v.colour,v.size`);
   const products = new Map<string, AdminProduct>();
   const alerts: { slug: string; name: string; size: string; colour: string; remaining: number }[] = [];
   for (const row of result.rows) {
@@ -82,11 +88,12 @@ export async function inventory() {
     if (!p) {
       p = {
         slug: row.slug,
+        draft: row.draft,
         name: row.name,
         subtitle: row.subtitle,
         category: row.category,
         isNew: row.is_new,
-        price: row.price / 100,
+        price: row.price === null ? 0 : row.price / 100,
         salePrice: row.sale_price === null ? null : row.sale_price / 100,
         saleStart: row.sale_start?.toISOString() ?? null,
         saleEnd: row.sale_end?.toISOString() ?? null,
@@ -97,9 +104,10 @@ export async function inventory() {
       };
       products.set(row.slug, p);
     }
+    if (!row.size) continue;
     p.variants.push({ size: row.size, colour: row.colour, onHand: row.on_hand, reserved: row.reserved });
     const remaining = row.on_hand - row.reserved;
-    if (remaining <= p.lowStockThreshold)
+    if (!p.draft && remaining <= p.lowStockThreshold)
       alerts.push({ slug: p.slug, name: p.name, size: row.size, colour: row.colour, remaining });
   }
   return {
@@ -117,23 +125,25 @@ export async function writeProduct(actor: string, p: AdminProduct) {
       p.subtitle,
       p.category,
       p.isNew,
-      Math.round(p.price * 100),
+      p.price ? Math.round(p.price * 100) : null,
       p.salePrice === null ? null : Math.round(p.salePrice * 100),
       p.saleStart,
       p.saleEnd,
       p.lowStockThreshold,
+      p.draft ?? false,
     ];
     const saved =
       p.version === 0
         ? await tx.query(
             `INSERT INTO blossom_store.products
-      (slug,name,subtitle,category,is_new,price,sale_price,sale_start,sale_end,threshold) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+      (slug,name,subtitle,category,is_new,price,sale_price,sale_start,sale_end,threshold,draft,active) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,NOT $11)
       ON CONFLICT DO NOTHING`,
             args,
           )
         : await tx.query(
             `UPDATE blossom_store.products SET name=$2,subtitle=$3,category=$4,is_new=$5,
-      price=$6,sale_price=$7,sale_start=$8,sale_end=$9,threshold=$10,version=version+1 WHERE slug=$1 AND version=$11 AND active`,
+      price=$6,sale_price=$7,sale_start=$8,sale_end=$9,threshold=$10,draft=$11,active=NOT $11,
+      version=version+1 WHERE slug=$1 AND version=$12 AND (active OR draft) AND (NOT $11 OR draft)`,
             [...args, p.version],
           );
     if (!saved.rowCount) throw conflict();
@@ -161,7 +171,7 @@ export async function writeProduct(actor: string, p: AdminProduct) {
       );
     await tx.query("INSERT INTO blossom_store.audit(actor,action,subject) VALUES($1,$2,$3)", [
       actor,
-      p.version ? "update" : "create",
+      p.draft ? "save-draft" : p.version ? "update" : "create",
       p.slug,
     ]);
   });
@@ -172,7 +182,7 @@ export async function archiveProduct(actor: string, slug: unknown, version: unkn
     return bad("Supply a product and its version.");
   await transaction(async (tx) => {
     const result = await tx.query(
-      "UPDATE blossom_store.products SET active=false,version=version+1 WHERE slug=$1 AND version=$2 AND active",
+      "UPDATE blossom_store.products SET active=false,draft=false,version=version+1 WHERE slug=$1 AND version=$2 AND (active OR draft)",
       [slug, version],
     );
     if (!result.rowCount) throw conflict();

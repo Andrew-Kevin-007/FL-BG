@@ -31,8 +31,8 @@ function localDate(value: string | null) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
 
-function Editor({ product, onSaved, onClose, demo, stockOnly }: {
-  product: AdminProduct; onSaved: (item?: AdminProduct) => void; onClose: () => void; demo: boolean; stockOnly: boolean;
+function Editor({ product, onSaved, onClose, demo, stockOnly, initialColour }: {
+  product: AdminProduct; onSaved: (item?: AdminProduct) => void; onClose: () => void; demo: boolean; stockOnly: boolean; initialColour?: AdminProduct["variants"][number]["colour"];
 }) {
   const [photos, setPhotos] = useState(product.photos ?? []);
   const [processing, setProcessing] = useState(false);
@@ -56,19 +56,23 @@ function Editor({ product, onSaved, onClose, demo, stockOnly }: {
       const form = new FormData(event.currentTarget);
       const field = (key: string) => String(form.get(key) ?? "").trim();
       const date = (key: string) => field(key) ? new Date(field(key)).toISOString() : null;
-      if (!variants.length) throw new Error("Enter at least one size and its quantity.");
+      const draft = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "draft";
+      if (!field("name")) throw new Error("Give this product a name.");
+      if (!draft && (!product.version || product.draft) && !photos.length)
+        throw new Error("Add a cover photo before publishing or save a draft.");
+      if (!draft && !variants.length) throw new Error("Enter at least one size and its quantity.");
       if (variants.some(v => !Number.isInteger(v.onHand) || v.onHand < v.reserved || v.onHand > 100000))
         throw new Error("Check stock across all colours. Quantities must cover reserved pieces.");
       if (photos.some(p => p.colour && !colours.includes(p.colour)))
         throw new Error("Choose a stocked colour for each photo or select All colours.");
       const slug = field("name").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").slice(0, 80).replace(/^-|-$/g, "");
       const item: AdminProduct = {
-        photos, fabric: field("fabric"), fit: field("fit"),
+        draft, photos, fabric: field("fabric"), fit: field("fit"),
         slug: product.slug || (slug || "piece") + "-" + crypto.randomUUID().slice(0, 8), name: field("name"), subtitle: field("subtitle"), category: field("category"),
         price: Number(field("price")), isNew: form.has("isNew"), salePrice: field("salePrice") ? Number(field("salePrice")) : null,
         saleStart: date("saleStart"), saleEnd: date("saleEnd"), lowStockThreshold: Number(field("lowStockThreshold")), variants, version: product.version,
       };
-      if (photos.length && colours.some(colour => !photos.some(p => !p.colour || p.colour === colour)))
+      if (!draft && photos.length && colours.some(colour => !photos.some(p => !p.colour || p.colour === colour)))
         throw new Error("Use one photo for all colours or add a photo for every colour.");
       if (item.salePrice !== null && item.salePrice >= item.price) throw new Error("The sale price must be lower than the regular price.");
       if ((item.saleStart || item.saleEnd) && item.salePrice === null) throw new Error("Enter a sale price for these dates.");
@@ -92,6 +96,7 @@ function Editor({ product, onSaved, onClose, demo, stockOnly }: {
       <h2>{product.version ? product.name : "New product"}</h2>
       <button type="button" onClick={close} disabled={busy || processing}>Close</button>
     </div>
+    {(!product.version || product.draft) && <p>Save a draft with just a name. Only published pieces appear in the shop.</p>}
     <form onSubmit={save} onChange={() => setDirty(true)}>
       <fieldset className={styles.group} disabled={busy || processing}>
       <div hidden={!showDetails}>
@@ -108,7 +113,7 @@ function Editor({ product, onSaved, onClose, demo, stockOnly }: {
       </div>
       <Photos photos={photos} colours={colours} onProcessing={setProcessing} onChange={value => { setPhotos(value); setDirty(true); }} />
       </div>
-      <Stock variants={variants} onChange={setVariants} />
+      <Stock initialColour={initialColour} variants={variants} onChange={setVariants} />
       {!showDetails && <button type="button" onClick={() => setShowDetails(true)}>Edit product details and photos</button>}
       <details hidden={!showDetails} className={styles.options}>
         <summary>Sale and stock alerts</summary>
@@ -123,8 +128,9 @@ function Editor({ product, onSaved, onClose, demo, stockOnly }: {
       </details>
       </fieldset>
       <p role="status">{error}</p>
-      <div className={styles.line}><button className={styles.primary} type="submit" disabled={busy || processing}>{busy ? "Saving…" : demo ? "Save in preview" : !showDetails ? "Save stock" : product.version ? "Save product" : "Publish product"}</button>
-        {showDetails && product.version > 0 && <button disabled={busy || processing} type="button" onClick={archive}>{confirmArchive ? "Confirm removal from shop" : "Remove from shop"}</button>}
+      <div className={styles.line}><button className={styles.primary} type="submit" disabled={busy || processing}>{busy ? "Saving…" : !showDetails ? "Save stock" : product.version && !product.draft ? "Save product" : demo ? "Publish in preview" : "Publish product"}</button>
+        {(!product.version || product.draft) && <button type="submit" value="draft" formNoValidate disabled={busy || processing}>Save draft</button>}
+        {showDetails && product.version > 0 && <button disabled={busy || processing} type="button" onClick={archive}>{confirmArchive ? "Confirm removal" : product.draft ? "Discard draft" : "Remove from shop"}</button>}
       </div>
     </form>
   </section>;
@@ -161,6 +167,8 @@ function sampleInventory(): InventoryData {
 
 export default function Inventory({ demo = false }: { demo?: boolean }) {
   const [stockOnly, setStockOnly] = useState(false);
+  const [initialColour, setInitialColour] = useState<AdminProduct["variants"][number]["colour"]>();
+  const [confirmation, setConfirmation] = useState("");
   const [data, setData] = useState<InventoryData | null>(() => demo ? sampleInventory() : null);
   const [search, setSearch] = useState("");
   const [notice, setNotice] = useState("");
@@ -179,7 +187,9 @@ export default function Inventory({ demo = false }: { demo?: boolean }) {
     return () => { active = false; window.clearInterval(poll); };
   }, [reload, demo, draft]);
 
-  function start(product: AdminProduct, stock: boolean) {
+  function start(product: AdminProduct, stock: boolean, colour?: string) {
+    setInitialColour(product.variants.find(v => v.colour === colour)?.colour);
+    setConfirmation("");
     setDraft(product);
     setStockOnly(stock);
     window.scrollTo(0, 0);
@@ -189,31 +199,50 @@ export default function Inventory({ demo = false }: { demo?: boolean }) {
     if (demo && draft && data) {
       const products = data.products.filter(p => p.slug !== draft.slug);
       if (item) products.unshift({ ...item, version: item.version + 1 });
-      const alerts = products.flatMap(p => p.variants.flatMap(v => v.onHand - v.reserved > p.lowStockThreshold ? [] :
+      const alerts = products.filter(p => !p.draft).flatMap(p => p.variants.flatMap(v => v.onHand - v.reserved > p.lowStockThreshold ? [] :
         [{ slug: p.slug, name: p.name, size: v.size, colour: v.colour, remaining: v.onHand - v.reserved }]));
       setData({ products, alerts });
     }
+    setConfirmation(!item ? "Removed." : item.draft ? "Draft saved." : stockOnly ? "Stock saved." : "Product saved.");
+    if (!draft?.version) setSearch("");
     setDraft(null);
     refresh();
     window.scrollTo(0, 0);
   }
 
+  const query = search.trim().toLowerCase();
+  const matches = data?.products.filter(p => p.name.toLowerCase().includes(query) || p.slug.includes(query)) ?? [];
+
   return <main id="mainContent" tabIndex={-1} className={styles.page}>
     <header className={styles.line}><h1>Collection desk</h1>{!demo && <SignOut />}</header>
-    <p role="status">{notice || (!data ? "Loading inventory…" : "")}</p>
+    <p role="status">{notice || confirmation || (!data ? "Loading inventory…" : "")}</p>
     {demo && <p>Practice mode · Changes stay on this page and disappear when you reload.</p>}
-    {draft ? <Editor key={draft.slug || "new-product"} product={draft} onSaved={finish} onClose={() => setDraft(null)} demo={demo} stockOnly={stockOnly} /> : data ? <>
-      {data.alerts.length > 0 && <section><h2>Stock to review</h2>
-        <ul className={styles.list}>{data.alerts.map(a => <li key={[a.slug,a.size,a.colour].join("/")}><span>{a.name} · {a.colour} · {a.size}</span><strong>{a.remaining} available</strong></li>)}</ul></section>}
+    {draft ? <Editor key={draft.slug || "new-product"} product={draft} onSaved={finish} onClose={() => setDraft(null)} demo={demo} stockOnly={stockOnly} initialColour={initialColour} /> : data ? <>
+      {data.alerts.length > 0 && <details className={styles.options}>
+        <summary>Stock to review ({data.alerts.length})</summary>
+        <ul className={styles.list}>{data.alerts.map(a => <li key={[a.slug,a.size,a.colour].join("/")}>
+          <button onClick={() => {
+            const product = data.products.find(p => p.slug === a.slug);
+            if (product) start(product, true, a.colour);
+          }}>{a.name} · {a.colour} · {a.size}</button>
+          <strong>{a.remaining} available</strong>
+        </li>)}</ul>
+      </details>}
       <section>
         <div className={styles.line}><h2>Products</h2><button className={styles.primary} onClick={() => start(blank(), false)}>Add product</button></div>
         <label>Find a product<input type="search" value={search} onChange={e => setSearch(e.target.value)} /></label>
-        <ul className={styles.list}>{data.products.filter(p => p.name.toLowerCase().includes(search.toLowerCase()) || p.slug.includes(search.toLowerCase())).map(p =>
-          <li key={p.slug}><span>{p.name}<small>{currency.format(p.price)} · {p.variants.reduce((total, v) => total + v.onHand - v.reserved, 0)} available</small></span>
+        <ul className={styles.list}>{matches.map(p =>
+          <li key={p.slug}><span>{p.name}<small>{p.draft ? "Draft · Hidden from the shop" : <>{currency.format(p.price)} · {p.variants.reduce((total, v) => total + v.onHand - v.reserved, 0)} available</>}</small></span>
             <div className={styles.line}>
+              <button aria-label={`Duplicate ${p.name}`} onClick={() => start({
+                ...blank(), name: p.name + " copy", subtitle: p.subtitle, category: p.category, price: p.price,
+                fabric: p.fabric, fit: p.fit, lowStockThreshold: p.lowStockThreshold,
+                variants: p.variants.map(({ colour, size }) => ({ colour, size, onHand: 0, reserved: 0 })),
+              }, false)}>Duplicate</button>
               <button aria-label={`Edit ${p.name}`} onClick={() => start(p, false)}>Edit</button>
-              <button aria-label={`Stock for ${p.name}`} onClick={() => start(p, true)}>Update stock</button>
+              {!p.draft && <button aria-label={`Stock for ${p.name}`} onClick={() => start(p, true)}>Update stock</button>}
             </div></li>)}</ul>
+        {!!data.products.length && !matches.length && <p>No matching product.</p>}
         {!data.products.length && <p>Your collection is ready for its first piece.</p>}
       </section>{!demo && <Orders />}
     </> : <button type="button" onClick={refresh}>Refresh inventory</button>}
