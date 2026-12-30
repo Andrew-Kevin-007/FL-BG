@@ -44,4 +44,6 @@ The check makes no network requests. The same rules block new live Razorpay chec
 
 ## Verify
 
+The [verification workflow](.github/workflows/verify.yml) runs on pull requests and pushes to `staging` and `master`. It checks both the server application and the public export with read-only repository permissions. Cloudflare publication stays manual. No merchant credentials are required for these tests.
+
 Run `npm run lint`, `npm run build`, `npm run test:production`, `npm run test:commerce`, `npm run test:identity` and `npm run test:launch`. The production suite starts the built server on loopback with merchant services disabled. The commerce tests use an isolated PostgreSQL-compatible test instance. No suite sends email or charges a card.
