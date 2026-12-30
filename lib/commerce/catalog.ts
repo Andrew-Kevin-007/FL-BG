@@ -6,11 +6,12 @@ export { catalogConfigured } from "./db";
 
 type PublicRow = {
   slug: string; name: string; subtitle: string; category: string; is_new: boolean;
+  photos: Product["photos"]; fabric: string; fit: string;
   price: number; current_price: number; size: Size; colour: Colour; available: boolean;
 };
 
 const projection = `
-  SELECT p.slug, p.name, p.subtitle, p.category, p.is_new, p.price, c.current_price,
+  SELECT p.slug, p.name, p.subtitle, p.category, p.is_new, p.photos, p.fabric, p.fit, p.price, c.current_price,
          v.size, v.colour, (v.on_hand > v.reserved) AS available
     FROM blossom_store.products p
     JOIN blossom_store.prices c USING (slug)
@@ -27,6 +28,7 @@ async function readProducts(condition = "", values: string[] = []) {
     if (!product) {
       product = {
         slug: row.slug, name: row.name, subtitle: row.subtitle, category: row.category,
+        photos: row.photos, fabric: row.fabric, fit: row.fit,
         isNew: row.is_new, price: row.current_price / 100,
         mrp: row.current_price < row.price ? row.price / 100 : undefined,
         colours: [], sizes: [], availableVariants: [],

@@ -50,10 +50,7 @@ export default function BookMeeting() {
           {calendlySrc ? (
             <iframe className={s.calendar} src={calendlySrc.href} title={`Book a meeting with ${BRAND.name}`} loading="lazy" />
           ) : (
-            <div className={s.calendarEmpty} role="note">
-              <strong>Book a meeting</strong>
-              <span>Online booking is currently unavailable.</span>
-            </div>
+            <div className={s.cloth} aria-hidden="true" />
           )}
         </div>
       </div>

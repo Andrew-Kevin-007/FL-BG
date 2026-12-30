@@ -76,8 +76,11 @@
 
 .frame {
   aspect-ratio: 1 / 1;
-  background: #f3f1ed;
+  background: #f3f1ed url("/campaign/uniforms.webp") center/cover;
 }
+
+.processPhotos .figure:first-child .frame { background-image: url("/campaign/cut.webp"); }
+.processPhotos .figure:last-child .frame { background-image: url("/campaign/stitch.webp"); }
 
 .figure figcaption {
   margin-top: .65rem;
@@ -190,7 +193,7 @@
 
 .enquiry {
   padding: clamp(3rem, 7vw, 6rem) var(--inset);
-  background: #f3f1ed;
+  background: #f3f1ed url("/campaign/uniforms.webp") center/cover;
   scroll-margin-top: 4.5rem;
 }
 

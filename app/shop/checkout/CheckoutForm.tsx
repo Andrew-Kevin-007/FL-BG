@@ -1,5 +1,6 @@
 "use client";
 
+import ProductPhoto from "@/components/product/ProductPhoto";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { useCart, removeFromCart } from "@/lib/cart/selections";
@@ -93,6 +94,10 @@ export default function CheckoutForm({
         body: JSON.stringify({ ...order, attempt: attempt.current.key }),
       });
       const data = await response.json();
+      if (response.status === 409 && data.expired === true) {
+        attempt.current = { fingerprint: "", key: "" };
+        try { sessionStorage.removeItem("blossom-payment-attempt"); } catch { /* Storage is optional. */ }
+      }
       if (!response.ok) throw new Error(data.error ?? "Checkout is temporarily unavailable.");
       try {
         sessionStorage.setItem("blossom-paid-bag", JSON.stringify({ id: data.id, lines: cart }));
@@ -113,6 +118,7 @@ export default function CheckoutForm({
         <ul className={styles.items}>
           {pieces.map(({ line, p }) => (
             <li key={[line.slug, line.size, line.colour].join("/")}>
+              {p && <span className="bag-photo"><ProductPhoto product={p} colour={line.colour} sizes="60px" /></span>}
               <div>
                 <strong>
                   {p ? <Link href={"/shop/product/" + p.slug}>{p.name}</Link> : "Unavailable piece"}

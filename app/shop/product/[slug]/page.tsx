@@ -9,7 +9,7 @@ import s from "@/components/product/product.module.css";
 import { BRAND } from "@/lib/brand";
 import { catalogConfigured, getCatalogProduct, getRelatedProducts } from "@/lib/commerce/catalog";
 import { PRODUCTS } from "@/lib/data/products";
-import { unavailableSizes } from "@/lib/email/subscriptions";
+import { signupOptions } from "@/lib/email/subscriptions";
 import { publicOrigin } from "@/lib/seo";
 
 type Params = Promise<{ slug: string }>;
@@ -38,11 +38,12 @@ export default async function ProductPage({ params }: { params: Params }) {
   const related = await getRelatedProducts(product);
   const path = `/shop/product/${product.slug}`;
   const categoryPath = `/shop/all?category=${encodeURIComponent(product.category)}`;
-  const hasMissingSizes = unavailableSizes(product).length > 0;
+  const hasMissingSizes = signupOptions(product).length > 0;
   const structured = publicOrigin && !product.preview ? {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Product", "@id": publicOrigin + path + "#product", url: publicOrigin + path, name: product.name,
+        image: product.photos?.map(photo => publicOrigin + photo.src),
         description: product.subtitle, category: product.category, brand: { "@type": "Brand", name: "Blossom" },
         color: product.colours, size: product.sizes,
         // Checkout prices in INR only (see README), so the offer is always INR.
@@ -62,7 +63,6 @@ export default async function ProductPage({ params }: { params: Params }) {
         <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/shop/all">Collection</Link><span aria-hidden="true">/</span><Link href={categoryPath}>{product.category}</Link>
       </nav>
       <div className={s.layout}>
-        <div className={s.shot} aria-hidden="true" />
         <ProductDetail key={product.slug} product={product}>
           {hasMissingSizes ? <EmailSignup product={product} /> : null}
         </ProductDetail>

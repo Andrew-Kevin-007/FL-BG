@@ -1,4 +1,4 @@
-import type { Colour, Size } from "@/lib/data/products";
+import type { Colour, Size, Photo } from "@/lib/data/products";
 
 export interface AdminVariant {
   size: Size;
@@ -17,6 +17,9 @@ export interface AdminProduct {
   saleStart: string | null;
   saleEnd: string | null;
   lowStockThreshold: number;
+  photos?: Photo[];
+  fabric?: string;
+  fit?: string;
   version: number;
   variants: AdminVariant[];
 }

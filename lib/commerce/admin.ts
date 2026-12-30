@@ -1,5 +1,6 @@
 import { COLOURS, SIZES } from "@/lib/data/products";
 import { SecurityError } from "@/lib/auth/security";
+import { preparePhotos, savePhotos, validatePhotos } from "./photos";
 import { database, transaction } from "./db";
 import type { AdminProduct, AdminVariant } from "./types";
 
@@ -57,6 +58,9 @@ export function validateProduct(value: unknown): AdminProduct {
     subtitle: string(p.subtitle, 1000),
     category: string(p.category, 80),
     isNew: p.isNew,
+    photos: validatePhotos(p.photos, variants),
+    fabric: p.fabric ? string(p.fabric, 160) : "",
+    fit: p.fit ? string(p.fit, 500) : "",
     price: p.price,
     salePrice: p.salePrice,
     saleStart,
@@ -88,6 +92,7 @@ export async function inventory() {
         saleEnd: row.sale_end?.toISOString() ?? null,
         lowStockThreshold: row.threshold,
         version: row.version,
+        photos: row.photos, fabric: row.fabric, fit: row.fit,
         variants: [],
       };
       products.set(row.slug, p);
@@ -104,6 +109,7 @@ export async function inventory() {
 }
 
 export async function writeProduct(actor: string, p: AdminProduct) {
+  const prepared = p.photos ? await preparePhotos(p.photos) : undefined;
   await transaction(async (tx) => {
     const args = [
       p.slug,
@@ -131,6 +137,8 @@ export async function writeProduct(actor: string, p: AdminProduct) {
             [...args, p.version],
           );
     if (!saved.rowCount) throw conflict();
+    if (prepared) await savePhotos(tx, p.slug, prepared);
+    await tx.query("UPDATE blossom_store.products SET fabric=$2,fit=$3 WHERE slug=$1", [p.slug, p.fabric ?? "", p.fit ?? ""]);
     const old = await tx.query("SELECT * FROM blossom_store.variants WHERE slug=$1 FOR UPDATE", [
       p.slug,
     ]);

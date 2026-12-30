@@ -44,10 +44,9 @@ export default function JournalPage() {
         </div>
       </section>
 
-      <section id="reviews" className={styles.entry} aria-labelledby="reviews-title">
+      {reviews.length > 0 && <section id="reviews" className={styles.entry} aria-labelledby="reviews-title">
         <h2 id="reviews-title">In their own words</h2>
-        {reviews.length > 0 ? (
-          <div className={styles.reviews}>
+        <div className={styles.reviews}>
             {reviews.map(({ quote, name, role }) => (
               <figure key={`${name}-${quote}`}>
                 <blockquote><p>{quote}</p></blockquote>
@@ -55,10 +54,7 @@ export default function JournalPage() {
               </figure>
             ))}
           </div>
-        ) : (
-          <p className={styles.empty}>Customer and partner reviews will appear here once they’re ready to share.</p>
-        )}
-      </section>
+        </section>}
     </main>
   );
 }

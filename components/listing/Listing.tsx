@@ -20,6 +20,8 @@ export default function Listing({ products: inventory }: { products: Product[] }
   const modal = useRef<HTMLDialogElement>(null);
   const filters = FACETS.flatMap((name) => current.getAll(name).map((value) => ({ name, value })));
   const question = current.get("q")?.trim();
+  const category = current.getAll("category");
+  const heading = category.length === 1 && products.some(p => p.category === category[0]) ? category[0] : "The collection";
   const preview = inventory.some((product) => product.preview);
   const roomy = current.get("view") === "roomy";
   function update(next: URLSearchParams) {
@@ -41,8 +43,8 @@ export default function Listing({ products: inventory }: { products: Product[] }
   return (
     <main id="mainContent" tabIndex={-1} className={s.page}>
       <div className={s.heading}>
-        <h1>{question ? "Search the collection" : "The collection"}</h1>
-        <p>{question ? `Results for “${question}”` : "Shirts for the long lunch. Layers for the way home. Pieces for the days in between."}</p>
+        <h1>{question ? "Search the collection" : heading}</h1>
+        {(question || heading === "The collection") && <p>{question ? `Results for “${question}”` : "Shirts for the long lunch. Layers for the way home. Pieces for the days in between."}</p>}
         {preview && <small>Collection preview · Sample styles and prices</small>}
       </div>
       <div className={s.toolbar}>

@@ -20,7 +20,7 @@ async function Bag() {
 }
 export default function CheckoutPage() {
   return (
-    <main className={styles.page}>
+    <main id="mainContent" tabIndex={-1} className={styles.page}>
       <h1>Checkout</h1>
       <Suspense fallback={<p>Opening your bag…</p>}>
         <Bag />

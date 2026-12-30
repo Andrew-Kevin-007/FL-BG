@@ -2,8 +2,12 @@ import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
 
 export class SecurityError extends Error {
-  constructor(public readonly status: number, message: string, public readonly retryAfter?: number) {
+  readonly status: number;
+  readonly retryAfter?: number;
+  constructor(status: number, message: string, retryAfter?: number) {
     super(message);
+    this.status = status;
+    this.retryAfter = retryAfter;
   }
 }
 

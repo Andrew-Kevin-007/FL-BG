@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { preload } from "react-dom";
 import ProductCard from "@/components/listing/ProductCard";
 import HomeFilm from "@/components/site/HomeFilm";
-import { getCatalogProducts } from "@/lib/commerce/catalog";
-import { HOME, type HomeLink } from "@/lib/content/site";
+import { catalogConfigured, getCatalogProducts } from "@/lib/commerce/catalog";
+import { HOME } from "@/lib/content/site";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -15,81 +14,72 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** One full-bleed half: a photograph (or a plain stand-in until it exists) with a caption bottom-left. */
-function Panel({ panel, first }: { panel: HomeLink; first: boolean }) {
-  const photo = Boolean(panel.media.src);
-  return (
-    <Link href={panel.href} className={styles.panel} data-photo={photo || undefined}>
-      <span className={styles.media}>
-        {photo && <Image src={panel.media.src!} alt={panel.media.alt} fill priority={first}
-          sizes="(max-width: 760px) 100vw, 50vw" className={styles.image} />}
-      </span>
-      <span className={styles.caption}>
-        <em>{panel.caption}</em>
-        <span className={styles.underline}>{panel.cta}</span>
-      </span>
-    </Link>
-  );
-}
+const collections = [
+  { name: "Shirts", image: "shirts" },
+  { name: "Workwear", image: "workwear" },
+  { name: "Sportswear", image: "sportswear" },
+];
 
-async function Row({ title, text, cta, href, category }: { title: string; text: string; cta: string; href: string; category?: string }) {
-  const catalogue = await getCatalogProducts();
-  const pool = category ? catalogue.filter((p) => p.category === category) : catalogue;
-  const products = [...pool.filter((p) => p.isNew), ...pool.filter((p) => !p.isNew)].slice(0, 4);
+async function Arrivals() {
+  const products = (await getCatalogProducts())
+    .filter(p => !p.availableVariants || p.availableVariants.length)
+    .sort((a, b) => Number(b.isNew) - Number(a.isNew))
+    .slice(0, 4);
   if (!products.length) return null;
   return (
-    <section className={styles.row} aria-label={title}>
-      <header className={styles.rowHead}>
-        <div><h2>{title}</h2><p>{text}</p></div>
-        <Link href={href} className={styles.more}><span className={styles.underline}>{cta}</span><span aria-hidden="true">→</span></Link>
-      </header>
-      <div className={styles.products}>{products.map((p) => <ProductCard key={p.slug} product={p} />)}</div>
+    <section className={styles.arrivals} aria-labelledby="arrivals">
+      <div className={styles.heading}>
+        <h2 id="arrivals">{products.every(p => p.isNew) ? "Just arrived" : "The collection"}</h2>
+        <Link href="/shop/all">Shop all <span aria-hidden="true">↗</span></Link>
+      </div>
+      {!catalogConfigured() && <p className={styles.preview}>Collection preview · Sample pieces and prices</p>}
+      <div className={styles.products}>
+        {products.map(product => <ProductCard key={product.slug} product={product} />)}
+      </div>
     </section>
   );
 }
 
-const hasFilm = Boolean(process.env.NEXT_PUBLIC_BLOSSOM_HOME_FILM?.trim() || process.env.NEXT_PUBLIC_BLOSSOM_HOME_POSTER?.trim());
-
-const filmPoster = process.env.NEXT_PUBLIC_BLOSSOM_HOME_POSTER?.trim();
-
 export default function Home() {
-  // The poster is a CSS background (invisible to the preload scanner) and is the likely LCP element.
-  if (filmPoster) preload(filmPoster, { as: "image", fetchPriority: "high" });
-  const { title, notice, film, splits, rows, motion, story } = HOME;
   return (
     <main id="mainContent" tabIndex={-1} className={styles.page}>
-      <h1 className={styles.hidden}>{title}</h1>
-      <p className={styles.notice}>{notice}</p>
-
-      {/* One full-width film. The whole frame opens the shop; the play/pause control sits above the link. */}
-      <section className={styles.film} data-film={hasFilm || undefined} aria-label={film.caption}>
+      <section className={styles.hero}>
+        <Image className={styles.cover} src="/campaign/opening.webp" alt="" fill sizes="(max-width: 700px) 1250px, 100vw" preload />
         <HomeFilm />
-        <Link href={film.href} className={styles.filmLink}>
-          <em>{film.caption}</em>
-          <span className={styles.underline}>{film.cta}</span>
-        </Link>
-      </section>
-
-      <Suspense fallback={<div className={styles.rowPlaceholder} />}><Row {...rows[0]} /></Suspense>
-      <div className={styles.split}>
-        {splits[0].map((panel) => <Panel key={panel.href} panel={panel} first={false} />)}
-      </div>
-
-      <section className={styles.motion} aria-label={motion.caption}>
-        <Panel panel={motion} first={false} />
-      </section>
-      <Suspense fallback={<div className={styles.rowPlaceholder} />}><Row {...rows[1]} /></Suspense>
-
-      <section className={styles.story} aria-labelledby="story-heading">
-        <div className={styles.storyMedia}>
-          {story.media.src
-            ? <Image src={story.media.src} alt={story.media.alt} fill sizes="(max-width: 760px) 100vw, 45vw" className={styles.image} />
-            : <span className={styles.media} />}
+        <div className={styles.intro}>
+          <h1>{HOME.film.caption}</h1>
+          <Link href={HOME.film.href}>{HOME.film.cta} <span aria-hidden="true">→</span></Link>
         </div>
-        <div className={styles.storyText}>
-          <em>{story.caption}</em>
-          <h2 id="story-heading">{story.line}</h2>
-          <Link href={story.href} className={styles.underline}>{story.cta}</Link>
+      </section>
+
+      <Suspense fallback={<div className={styles.loading} />}><Arrivals /></Suspense>
+
+      <section className={styles.story}>
+        <div className={styles.detail}>
+          <Image src="/campaign/collar.webp" alt="A close look at the collar and stitching of an ivory shirt" fill sizes="(max-width: 700px) 100vw, 54vw" />
+        </div>
+        <div className={styles.words}>
+          <h2>{HOME.story.line}</h2>
+          <p>A sleeve has to follow an arm as it reaches. A collar has to sit comfortably through a long day.</p>
+          <Link href={HOME.story.href}>{HOME.story.cta} <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+
+      <section className={styles.categories} aria-label="Shop by category">
+        {collections.map(({ name, image }) => (
+          <Link href={"/shop/all?category=" + name} key={name}>
+            <div><Image src={"/campaign/" + image + ".webp"} alt="" fill sizes={image === "sportswear" ? "(max-width: 700px) 100vw, 33vw" : "(max-width: 700px) 50vw, 33vw"} /></div>
+            <h2>{name} <span aria-hidden="true">↗</span></h2>
+          </Link>
+        ))}
+      </section>
+
+      <section className={styles.partners}>
+        <Image src="/campaign/uniforms.webp" alt="" fill sizes="(max-width: 700px) 100vw, 44vw" />
+        <div className={styles.words}>
+          <h2>Made for the people who wear your name.</h2>
+          <p>Uniforms, sports kits and workwear for schools, teams and businesses.</p>
+          <Link href="/partnerships">Explore partnerships <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </main>

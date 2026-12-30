@@ -4,21 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import BrandLogo from "@/components/ui/BrandLogo";
-import { SITE_NAV } from "@/lib/brand";
+import { useCart } from "@/lib/cart/selections";
+import { totalUnits } from "@/lib/cart/cart";
 import NavShopPanel from "./NavShopPanel";
 import styles from "./site.module.css";
 
 const utilities = ["Search", "Wishlist", "Cart"] as const;
-type Panel = "Menu" | "Explore" | (typeof utilities)[number];
-const exploreLinks = [
-  { label: "Home", href: "/" },
-  ...SITE_NAV.filter((link) => link.href !== "/shop"),
-  { label: "My account", href: "/account" },
-  { label: "Book a meeting", href: "/contact#book" },
-];
+type Panel = "Menu" | (typeof utilities)[number];
+
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const count = totalUnits(useCart());
   const [panel, setPanel] = useState<Panel | null>(null);
   const header = useRef<HTMLElement>(null);
   const drawer = useRef<HTMLDivElement>(null);
@@ -48,7 +45,7 @@ export default function SiteHeader() {
       setPanel(null);
       opener.current?.focus({ preventScroll: true });
     };
-    const layout = window.matchMedia("(max-width: 760px)");
+    const layout = window.matchMedia("(max-width: 960px)");
     const close = () => setPanel(null);
     document.addEventListener("pointerdown", dismissOutside);
     document.addEventListener("focusin", dismissOutside);
@@ -70,7 +67,7 @@ export default function SiteHeader() {
         key={label}
         type="button"
         className={className}
-        aria-label={label === "Cart" ? "Cart" : undefined}
+        aria-label={label}
         aria-expanded={panel === label}
         aria-controls={panel === label ? "site-nav-panel" : undefined}
         onClick={(event) => {
@@ -79,8 +76,13 @@ export default function SiteHeader() {
         }}
       >
         {label === "Cart" ? (
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none">
             <path stroke="currentColor" strokeWidth="1.5" d="M8.25 8.25V6a2.25 2.25 0 012.25-2.25h3a2.25 2.25 0 110 4.5H3.75v8.25a3.75 3.75 0 003.75 3.75h9a3.75 3.75 0 003.75-3.75V8.25H17.5" />
+          </svg>{count > 0 && <span className={styles.count} aria-live="polite">{count}</span>}</>
+        ) : (label === "Wishlist" && !className) || label === "Search" ? (
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            {label === "Search" ? <><circle cx="10" cy="10" r="7.4"/><path d="m15.3 15.3 6 6"/></>
+              : <path d="M12 21 3.5 12.3C-2 6.4 6.3-.6 12 5.8 17.7-.6 26 6.4 20.5 12.3Z"/>}
           </svg>
         ) : label}
       </button>
@@ -97,7 +99,8 @@ export default function SiteHeader() {
       <nav aria-label="Main navigation" className={styles.bar}>
         <div className={styles.primary}>
           {link("Shop", "/shop")}
-          {trigger("Explore")}
+          {link("Our Story", "/our-story")}
+          {link("Partnerships", "/partnerships")}
           {link("Journal", "/journal")}
         </div>
         {trigger("Menu", styles.mobileMenu)}
@@ -105,6 +108,7 @@ export default function SiteHeader() {
           <BrandLogo />
         </Link>
         <div className={styles.utilities}>
+          <Link className={styles.account} href="/account" onClick={() => setPanel(null)}>Account</Link>
           {utilities.map((label) => trigger(label))}
         </div>
         {panel && (
@@ -114,19 +118,18 @@ export default function SiteHeader() {
             ref={drawer}
             role="region"
             aria-label={panel}
-            className={`${styles.panel} ${panel === "Explore" || panel === "Menu" ? styles.left : styles.right}`}
+            className={`${styles.panel} ${panel === "Menu" ? styles.left : styles.right}`}
           >
-            {panel === "Explore" ? (
-              exploreLinks.map((item) => link(item.label, item.href))
-            ) : panel === "Menu" ? (
+            {panel === "Menu" ? (
               <>
                 {link("Home", "/")}
                 {link("Shop", "/shop")}
-                {trigger("Explore")}
+                {link("Our Story", "/our-story")}
+                {link("Partnerships", "/partnerships")}
                 {link("Journal", "/journal")}
+                {link("Contact", "/contact")}
                 {link("My account", "/account")}
-                {trigger("Search")}
-                {trigger("Wishlist")}
+                {trigger("Wishlist", styles.saved)}
               </>
             ) : (
               <>

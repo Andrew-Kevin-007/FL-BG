@@ -1,4 +1,8 @@
 import test from "node:test";
+import sharp from "sharp";
+import { outline } from "../lib/commerce/hanger";
+import { GET as readPhoto } from "../app/api/commerce/photos/[id]/route";
+import { photosFor, PRODUCTS } from "../lib/data/products";
 import assert from "node:assert/strict";
 import { createCipheriv, createHmac, randomBytes, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -50,6 +54,29 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
   });
   await writeProduct("owner", admin);
   await assert.rejects(writeProduct("owner", admin), /Inventory has changed/);
+  const image = await sharp({ create: { width: 80, height: 90, channels: 3, background: "#556677" } }).jpeg().toBuffer();
+  const src = "data:image/jpeg;base64," + image.toString("base64");
+  const original = (await inventory()).products[0];
+  assert.throws(() => validateProduct({ ...original, photos: [{ src: "https://example.test" }] }), /photos/);
+  assert.throws(() => validateProduct({ ...original, photos: [{ src, colour: "Black" }] }), /photos/);
+  await assert.rejects(writeProduct("owner", validateProduct({ ...original, photos: [{ src: "data:image/jpeg;base64,AA==" }] })), /photos/);
+  await writeProduct("owner", validateProduct({ ...original, fabric: "Linen", photos: [{ src, colour: "White" }] }));
+  const photographed = (await inventory()).products[0];
+  assert.equal(photographed.fabric, "Linen");
+  const stored = photographed.photos![0].src;
+  assert.ok(stored.startsWith("/api/commerce/photos/"));
+  const params = Promise.resolve({ id: stored.split("/").at(-1)! });
+  for (const [suffix, width] of [["", 1200], ["?size=small", 480]] as const) {
+    const response = await readPhoto(new Request("https://store.example.test" + stored + suffix), { params });
+    assert.equal(response.status, 200);
+    const meta = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
+    assert.equal(meta.width, width);
+    assert.equal(meta.height, width * 1.25);
+    assert.equal(meta.format, "webp");
+  }
+  await assert.rejects(writeProduct("owner", validateProduct({ ...photographed, slug: "other", version: 0 })), /photos/);
+  await writeProduct("owner", validateProduct(photographed));
+  assert.equal((await inventory()).products[0].photos![0].src, stored);
   const orderBody = {
     country: "IN",
     currency: "INR",
@@ -221,8 +248,28 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
     /reserved stock/,
   );
   await archiveProduct("owner", current.slug, current.version);
+  assert.equal((await readPhoto(new Request("https://store.example.test" + stored), { params })).status, 404);
   assert.equal((await inventory()).products.length, 0);
   await assert.rejects(reserve({ ...input, attempt: randomUUID() }, null), /no longer available/);
+});
+
+test("hanger treatment removes the outer backdrop and preserves enclosed details", () => {
+  const pixels = new Uint8ClampedArray(100 * 100 * 4).fill(255);
+  assert.throws(() => outline(pixels.slice(), 100, 100), /contrasting background/);
+  for (let y = 10; y < 90; y++) {
+    for (let x = 20; x < 80; x++) {
+      if (x !== 50 || y !== 40) pixels[(y * 100 + x) * 4] = 40;
+    }
+  }
+  assert.deepEqual(outline(pixels, 100, 100), { left: 20, top: 10, width: 60, height: 80 });
+  assert.equal(pixels[3], 0);
+  assert.equal(pixels[(40 * 100 + 50) * 4 + 3], 255);
+});
+
+test("photo selection uses the chosen colour and shared images", () => {
+  const product = { ...PRODUCTS[0], photos: [{ src: "shared" }, { src: "blue", colour: "Blue" as const }] };
+  assert.deepEqual(photosFor(product, "Blue").map(p => p.src), ["blue", "shared"]);
+  assert.deepEqual(photosFor(product, "White").map(p => p.src), ["shared"]);
 });
 
 test("cart caps total pieces and clamps oversized saved lines", () => {
@@ -262,6 +309,9 @@ test("migration upgrades the previous schema and is idempotent", async () => {
   const migration = await readFile("docs/commerce/migration-2026-12-05.sql", "utf8");
   await db.exec(migration);
   await db.exec(migration);
+  const galleryMigration = await readFile("docs/commerce/migration-2026-12-30.sql", "utf8");
+  await db.exec(galleryMigration);
+  await db.exec(galleryMigration);
   const indexes = await db.query("SELECT indexname FROM pg_indexes WHERE indexname LIKE 'pending_%' ORDER BY 1");
   assert.deepEqual((indexes.rows as { indexname: string }[]).map((r) => r.indexname), [
     "pending_customer", "pending_email", "pending_expiry", "pending_phone",

@@ -23,4 +23,6 @@
 .details select { min-height: 36px; font: inherit; color: inherit; border: 1px solid #aaa; background: white; }
 .content .checkout { display: grid; place-items: center; min-height: 45px; background: #292822; color: white; }
 .content .checkout:hover { color: white; background: #494339; }
-.row > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.row:has(:global(.bag-photo)) { align-items: center; }
+.row > a { flex: 1; }
+.row > a, .row > :first-child { min-width: 0; overflow-wrap: anywhere; }

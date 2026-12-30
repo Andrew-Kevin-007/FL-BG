@@ -23,7 +23,7 @@ async function mutate(request: Request) {
     checkMutationOrigin(request);
     const owner = await requireOwner();
     await limitRequest(request, "inventory-write", 30, 60, owner.id);
-    const body = await readJson(request, 32768);
+    const body = await readJson(request, request.method === "DELETE" ? 2048 : 4_000_000);
     if (request.method === "DELETE") await archiveProduct(owner.id, body.slug, body.version);
     else await writeProduct(owner.id, validateProduct(body.product));
     invalidateCatalogue();

@@ -4,12 +4,7 @@ import { BRAND } from "@/lib/brand";
 import { publicOrigin } from "@/lib/seo";
 import MarketProvider from "@/components/shop/MarketProvider";
 import "@/styles/fonts.css";
-import "@/styles/scraped.css";
-import "@/styles/reconstructed.css";
-import "@/styles/interactions.css";
-import "@/styles/listing.css";
 import "@/styles/utilities.css";
-import "@/styles/shop-responsive.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicOrigin ?? "http://localhost:3000"),

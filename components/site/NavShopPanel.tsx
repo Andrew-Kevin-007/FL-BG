@@ -1,5 +1,6 @@
 "use client";
 
+import ProductPhoto from "@/components/product/ProductPhoto";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useMarket } from "@/components/shop/MarketProvider";
@@ -72,6 +73,7 @@ export default function NavShopPanel({ section, onClose }: Props) {
       const name = p?.name ?? "Archived piece";
       return <div className={styles.item} key={line ? JSON.stringify([slug, line.colour, line.size]) : slug}>
         <div className={styles.row}>
+          {p && <span className="bag-photo"><ProductPhoto product={p} colour={line?.colour} sizes="60px" /></span>}
           {p ? <Link href={`/shop/product/${slug}`} onClick={onClose}>{name}</Link> : <span>{name}</span>}
           {p && <span>{money(p.price * (line?.qty ?? 1))}</span>}
         </div>

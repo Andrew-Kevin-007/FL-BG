@@ -14,7 +14,6 @@ export default function OurStoryPage() {
     <main tabIndex={-1} id="mainContent" className={styles.page}>
       <section className={styles.opening} aria-labelledby="story-title">
         <h1 id="story-title" className="visually-hidden">Our Story</h1>
-        {/* Reserve the opening crop until the client supplies photography. */}
         <div className={styles.photo} aria-hidden="true" />
         <p className={styles.intro}>{ABOUT.intro}</p>
       </section>

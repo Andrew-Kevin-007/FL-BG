@@ -29,7 +29,6 @@ export default function PartnershipsPage() {
         <h2 id="partners-title" className={styles.title}>{PARTNERS.offeringsTitle}</h2>
         <div className={styles.split}>
           <figure className={styles.figure}>
-            {/* Replace the reserved surfaces with client photographs when supplied. */}
             <div className={`${styles.frame} ${styles.uniform}`} aria-hidden="true" />
             <figcaption>{PARTNERS.uniformCaption}</figcaption>
           </figure>
@@ -87,10 +86,10 @@ export default function PartnershipsPage() {
         <div className={styles.enquiryLinks}>
           {bookingUrl
             ? <a href={bookingUrl.href} className={styles.link}>Book a meeting</a>
-            : <span className={styles.pending}>Booking link coming soon</span>}
+            : null}
           {partnershipEmail
             ? <a href={`mailto:${partnershipEmail}?subject=Blossom%20partnership`} className={styles.link}>Write to Blossom</a>
-            : <span className={styles.pending}>Email address coming soon</span>}
+            : <Link href="/contact" className={styles.link}>Contact Blossom</Link>}
         </div>
       </section>
     </main>

@@ -9,6 +9,7 @@
   font: 400 .8125rem/1.6 "Blossom Nav", Arial, sans-serif;
 }
 
+.brand { display: block; width: 155px; margin-bottom: 1.25rem; }
 .locale { display: grid; gap: 2.6rem; margin: 0; }
 .locale dt { color: #706e6d; }
 .locale dd { margin: .5rem 0 0; }

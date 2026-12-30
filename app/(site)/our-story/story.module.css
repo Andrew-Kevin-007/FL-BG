@@ -25,7 +25,7 @@
 .photo {
   width: 100%;
   aspect-ratio: 6 / 5;
-  background: #f3f1ed;
+  background: #f3f1ed url("/campaign/cloth.webp") center/cover;
 }
 
 .intro,
@@ -73,6 +73,7 @@
 
 .workroom {
   aspect-ratio: 3 / 2;
+  background-image: url("/campaign/stitch.webp");
 }
 
 .close {

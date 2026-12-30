@@ -6,6 +6,7 @@ import { toggleFavourite, useWishlist } from "@/lib/cart/selections";
 import type { Product } from "@/lib/data/products";
 import { localizedProduct } from "@/lib/market";
 import { useMarket } from "@/components/shop/MarketProvider";
+import ProductPhoto from "@/components/product/ProductPhoto";
 import VariantPicker from "@/components/product/VariantPicker";
 import s from "./listing.module.css";
 
@@ -15,6 +16,7 @@ export default function ProductCard({ product, editorial = false }: { product: P
   const { market, money } = useMarket();
   const { price, mrp } = localizedProduct(product, market);
   const saved = useWishlist().includes(product.slug);
+  const [colour, setColour] = useState(product.photos?.[0]?.colour ?? product.colours[0]);
   const [quick, setQuick] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -23,7 +25,9 @@ export default function ProductCard({ product, editorial = false }: { product: P
   return (
     <article className={editorial ? `${s.card} ${s.editorial}` : s.card}>
       <Link href={path} className={s.productLink}>
-        {editorial ? <span className={s.category}>{product.category}</span> : <div aria-hidden="true" className={s.photo} />}
+        {editorial ? <span className={s.category}>{product.category}</span> : <div aria-hidden="true" className={s.photo}>
+          <ProductPhoto product={product} sizes="(max-width: 900px) 50vw, 25vw" />
+        </div>}
         <div className={s.caption}><h3>{product.name}</h3><p>{money(price)}{mrp && <del>{money(mrp)}</del>}</p></div>
         {editorial && <p className={s.description}>{product.subtitle}</p>}
       </Link>
@@ -39,8 +43,9 @@ export default function ProductCard({ product, editorial = false }: { product: P
       {quick && <dialog ref={dialog} className={s.dialog} aria-labelledby={titleId} onClose={() => setQuick(false)}>
         <div className={s.dialogHeader}><h2 id={titleId}>{product.name}</h2>
           <button type="button" aria-label="Close quick shop" onClick={() => dialog.current?.close()}>Close</button></div>
+        <div className={s.quickPhoto}><ProductPhoto product={product} colour={colour} sizes="160px" /></div>
         <p className={s.quickPrice}>{money(price)}{mrp && <del>{money(mrp)}</del>}</p>
-        <VariantPicker product={product} beforeOpenCart={() => dialog.current?.close()} />
+        <VariantPicker product={product} colour={colour} onColour={setColour} beforeOpenCart={() => dialog.current?.close()} />
         <Link href={path} className={s.fullDetails} onClick={() => dialog.current?.close()}>View full details</Link>
       </dialog>}
     </article>

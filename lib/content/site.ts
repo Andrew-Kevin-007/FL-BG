@@ -37,53 +37,9 @@ export interface Founder {
 
 /* ---------- Home ---------- */
 
-/** A photograph slot. Leave `src` empty (or omit it) and the page shows a tonal cloth panel instead.
- *  To add a photo: put it in /public/home/ and set src to "/home/<file>". */
-export interface MediaSlot {
-  src?: string;
-  alt: string;
-}
-
-export interface HomeLink {
-  caption: string;
-  cta: string;
-  href: string;
-  media: MediaSlot;
-}
-
-/** Homepage: Almada-style rhythm of full-bleed 50/50 splits and quiet product rows, one white ground.
- *  Brand and shopping only; the story lives on /our-story. */
 export const HOME = {
-  // Rule for this block: every caption and every call to action is used once, nowhere else on the page.
-  title: "Blossom: shirts, sportswear and workwear",
-  notice: "Delivering within India. Sizes XS to XXL.",
-  /** The opening film. The clip itself is set by NEXT_PUBLIC_BLOSSOM_HOME_FILM (see README). */
   film: { caption: "Made to be worn.", cta: "Explore the collection", href: "/shop/all" },
-  splits: [
-    [
-      { caption: "Shirts", cta: "Find your fit", href: "/shop/all?category=Shirts",
-        media: { alt: "A Blossom shirt, buttoned to the collar." } },
-      { caption: "Workwear", cta: "See the layers", href: "/shop/all?category=Workwear",
-        media: { alt: "A Blossom coat on the hanger." } },
-    ],
-  ] satisfies HomeLink[][],
-  /** A section of its own: one full-width photograph, a door to sportswear. */
-  motion: { caption: "Moves with you", cta: "Shop sportswear", href: "/shop/all?category=Sportswear",
-    media: { alt: "A Blossom track jacket, mid-stride." } } satisfies HomeLink,
-  /** A section of its own: a contained photograph beside a short door to Our Story. */
-  story: {
-    caption: "Our story",
-    line: "The hands behind every seam.",
-    cta: "Meet the makers",
-    href: "/our-story",
-    media: { alt: "Hands guiding cloth through a sewing machine." } as MediaSlot,
-  },
-  /** Product rows: a title, one plain line, and a link. */
-  rows: [
-    { title: "Just arrived", text: "The newest pieces from the collection.", cta: "View all", href: "/shop/all" },
-    { title: "Sportswear", text: "Knits and layers for training days and the walk home.", cta: "The full range",
-      href: "/shop/all?category=Sportswear", category: "Sportswear" },
-  ] as { title: string; text: string; cta: string; href: string; category?: string }[],
+  story: { line: "The hands behind every seam.", cta: "Meet the makers", href: "/our-story" },
 };
 
 /* ---------- Partnerships ---------- */

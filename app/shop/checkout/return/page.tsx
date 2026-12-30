@@ -4,7 +4,7 @@ import styles from "../checkout.module.css";
 export const metadata: Metadata = { title: "Payment status", robots: { index: false, follow: false } };
 export default function ReturnPage() {
   return (
-    <main className={styles.page}>
+    <main id="mainContent" tabIndex={-1} className={styles.page}>
       <h1>Payment status</h1>
       <Receipt />
     </main>

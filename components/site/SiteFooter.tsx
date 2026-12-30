@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "@/components/ui/BrandLogo";
 import EmailSignup from "@/components/shop/EmailSignup";
 import CurrentYear from "@/components/ui/CurrentYear";
 import MarketDetails from "@/components/shop/MarketDetails";
@@ -27,7 +28,7 @@ const careLinks = [
 export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <EmailSignup />
+      <section><Link aria-label="Blossom home" className={styles.brand} href="/"><BrandLogo /></Link><EmailSignup /></section>
       <MarketDetails className={styles.locale} />
       <nav aria-label="Blossom" className={styles.links}>
         {brandLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
