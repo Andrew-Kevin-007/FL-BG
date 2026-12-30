@@ -10,6 +10,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 import { validateProduct, writeProduct, archiveProduct, inventory } from "../lib/commerce/admin";
 import { validateCheckout, reserve, paymentUrl, applyProviderState } from "../lib/commerce/checkout";
+import { advanceOrder, customerOrders, listOrders, readDelivery } from "../lib/commerce/orders";
 import { database } from "../lib/commerce/db";
 import { decryptDelivery, paymentConfig, validWebhook, type ProviderLink } from "../lib/commerce/payments";
 import { addLine, parseCart, MAX_ORDER_UNITS } from "../lib/cart/cart";
@@ -134,6 +135,8 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
   );
   await assert.rejects(reserve({ ...input, expectedTotal: 1 }, null), /price has changed/);
   const order = await reserve(input, null);
+  await assert.rejects(advanceOrder("owner", { id: order.id, from: "processing" }), /unavailable/);
+  await assert.rejects(readDelivery("owner", order.id), /unavailable/);
   assert.equal(order.total, 20000);
   assert.ok(order.expires_at.getTime() - Date.now() <= 20 * 60_000);
   assert.equal(decryptDelivery(order.delivery, order.id).address, input.delivery.address);
@@ -208,6 +211,22 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
   assert.equal((await notify(sign(raw), "evt-replayed-with-new-id")).status, 200);
   // Replays with a fresh, unsigned event-id header add no rows once the order is settled.
   assert.equal((await database().query("SELECT count(*)::int AS n FROM blossom_store.payment_events")).rows[0].n, 1);
+  await database().query("UPDATE blossom_store.orders SET customer_id='buyer' WHERE id=$1", [order.id]);
+  const queue = await listOrders(null, true);
+  assert.equal(queue.orders[0].id, order.id);
+  assert.ok(!("delivery" in queue.orders[0]));
+  assert.deepEqual(await readDelivery("owner", order.id), input.delivery);
+  assert.equal((await customerOrders("other")).length, 0);
+  assert.equal((await listOrders(order.id, false)).orders.length, 0);
+  await assert.rejects(advanceOrder("owner", { id: order.id, from: "packed", courier: "Post" }), /changed/);
+  await advanceOrder("owner", { id: order.id, from: "processing" });
+  await assert.rejects(advanceOrder("owner", { id: order.id, from: "processing" }), /changed/);
+  await assert.rejects(advanceOrder("owner", { id: order.id, from: "packed" }), /courier/);
+  await advanceOrder("owner", { id: order.id, from: "packed", courier: "Post", tracking: "TEST-001" });
+  assert.equal((await customerOrders("buyer"))[0].tracking, "TEST-001");
+  await advanceOrder("owner", { id: order.id, from: "shipped" });
+  assert.equal((await customerOrders("buyer"))[0].fulfilment, "delivered");
+  assert.equal((await listOrders(null, true)).orders.length, 0);
   const shortSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
   process.env.RAZORPAY_WEBHOOK_SECRET = "too-short";
   assert.throws(() => validWebhook(Buffer.from(raw), sign(raw)), /temporarily unavailable/);
@@ -338,6 +357,9 @@ test("migration upgrades the previous schema and is idempotent", async () => {
   const ownerMigration = await readFile("docs/commerce/migration-owner.sql", "utf8");
   await db.exec(ownerMigration);
   await db.exec(ownerMigration);
+  const fulfilment = await readFile("docs/commerce/migration-fulfilment.sql", "utf8");
+  await db.exec(fulfilment);
+  await db.exec(fulfilment);
   const indexes = await db.query("SELECT indexname FROM pg_indexes WHERE indexname LIKE 'pending_%' ORDER BY 1");
   assert.deepEqual((indexes.rows as { indexname: string }[]).map((r) => r.indexname), [
     "pending_customer", "pending_email", "pending_expiry", "pending_phone",

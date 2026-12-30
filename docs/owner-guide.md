@@ -26,6 +26,14 @@ Use indirect daylight and a plain backdrop. Include the full garment. Keep origi
 - **Original photo** centres the picture and fits it inside a white frame. Use this for real hangers, folded garments and details.
 - **Shirt on a hanger** is for a front-facing shirt laid straight, without a hanger, on a contrasting solid backdrop. It isolates the outline and adds a wood hanger behind the neckline. It cannot unfold a shirt, reconstruct a missing sleeve or accurately separate similar colours. Check for missing edges, haloing and collar alignment. Remove a poor preview and retake the photo or use Original photo.
 
+## Pack and dispatch orders
+
+In **Orders**, select **Needs attention** for outstanding paid orders and payments awaiting review. Open an order and choose **Show delivery details** when packing. Each address lookup is recorded. Check payments marked for review with the provider before taking any action.
+
+For a paid order choose **Mark packed**, enter the delivery method and optional tracking number, then **Mark dispatched**. Confirm delivery after the parcel arrives. Check the reference before confirming each change. These steps update the website only. They do not book a courier or send messages.
+
+Signed-in buyers can check their latest 25 paid or review orders at `/account`. A guest can recheck the latest receipt on the same browser for 24 hours. The local **Orders** tab has a resettable practice order.
+
 ## Deployment
 
-Fresh installs use [schema.sql](commerce/schema.sql). Existing databases need [the media migration](commerce/migration-2026-12-30.sql) and then [the owner migration](commerce/migration-owner.sql) before deploying this version. Grant the runtime role SELECT, INSERT and DELETE on blossom_store.product_images. Back up this table with the products table. Test uploads and removal in staging. Removed images may remain cached for up to a day.
+Fresh installs use [schema.sql](commerce/schema.sql). Existing databases need [the media migration](commerce/migration-2026-12-30.sql), [the owner migration](commerce/migration-owner.sql) and [the fulfilment migration](commerce/migration-fulfilment.sql) before deploying this version. Grant the runtime role SELECT, INSERT and DELETE on blossom_store.product_images. Back up this table with the products table. Test uploads and removal in staging. Removed images may remain cached for up to a day.

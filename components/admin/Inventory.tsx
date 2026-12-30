@@ -1,29 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import type { AdminProduct, Delivery, OrderLine } from "@/lib/commerce/types";
+import type { AdminProduct } from "@/lib/commerce/types";
 import Stock from "./Stock";
+import Orders from "./Orders";
+import { request } from "./request";
 import Photos from "./Photos";
 import { CATEGORIES, PRODUCTS } from "@/lib/data/products";
 import { SignOut } from "@/components/account/AccountForm";
 import styles from "./inventory.module.css";
 
 type InventoryData = { products: AdminProduct[]; alerts: { slug: string; name: string; size: string; colour: string; remaining: number }[] };
-type OrderSummary = { id: string; status: string; total: number; createdAt: string; items: OrderLine[]; delivery: Delivery | null; deliveryUnreadable: boolean };
 const api = "/api/commerce/admin";
 const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
 const blank = (): AdminProduct => ({ slug: "", name: "", subtitle: "", category: CATEGORIES[0], price: 0, salePrice: null, saleStart: null,
   saleEnd: null, isNew: false, lowStockThreshold: 3, version: 0, variants: [] });
-
-async function request<T>(url: string, method = "GET", body?: object): Promise<T> {
-  const response = await fetch(url, { method, cache: "no-store", credentials: "same-origin",
-    ...(body && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }) });
-  if (!response.ok) {
-    const result = await response.json().catch(() => ({}));
-    throw new Error(result.error || "This request could not be completed.");
-  }
-  return response.json();
-}
 
 function localDate(value: string | null) {
   if (!value) return "";
@@ -136,26 +127,6 @@ function Editor({ product, onSaved, onClose, demo, stockOnly, initialColour }: {
   </section>;
 }
 
-function Orders() {
-  const [orders, setOrders] = useState<OrderSummary[] | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  async function load() {
-    setBusy(true);
-    try { setOrders((await request<{ orders: OrderSummary[] }>("/api/commerce/orders")).orders); setError(""); }
-    catch (err) { setOrders(null); setError(err instanceof Error ? err.message : "Orders could not be loaded."); }
-    finally { setBusy(false); }
-  }
-  return <section><div className={styles.line}><h2>Recent orders</h2><button onClick={load} disabled={busy}>{busy ? "Loading…" : orders ? "Refresh orders" : "View orders"}</button></div>
-    <p role="status">{error}</p>{orders?.length === 0 && <p>No orders yet.</p>}
-    {orders?.map(order => <details key={order.id} className={styles.order}><summary>{order.id} · {order.status} · {currency.format(order.total)}</summary>
-      <p>{new Date(order.createdAt).toLocaleString()}</p>
-      <ul>{order.items.map(item => <li key={[item.slug,item.colour,item.size].join("/")}>{item.name} · {item.colour} · {item.size} × {item.qty}</li>)}</ul>
-      {order.delivery && <address>{order.delivery.name}<br />{order.delivery.address}, {order.delivery.city}, {order.delivery.state} {order.delivery.pincode}<br />{order.delivery.email} · {order.delivery.phone}</address>}
-      {order.deliveryUnreadable && <p role="alert">The delivery details for this order could not be read. Check the server log before fulfilling it.</p>}
-    </details>)}</section>;
-}
-
 function sampleInventory(): InventoryData {
   const products = PRODUCTS.slice(0, 4).map(p => ({
     ...blank(), ...p, version: 1, variants: p.sizes.map((size, index) => ({
@@ -166,6 +137,7 @@ function sampleInventory(): InventoryData {
 }
 
 export default function Inventory({ demo = false }: { demo?: boolean }) {
+  const [ordersOpen, setOrdersOpen] = useState(false);
   const [stockOnly, setStockOnly] = useState(false);
   const [initialColour, setInitialColour] = useState<AdminProduct["variants"][number]["colour"]>();
   const [confirmation, setConfirmation] = useState("");
@@ -176,7 +148,7 @@ export default function Inventory({ demo = false }: { demo?: boolean }) {
   const [reload, setReload] = useState(0);
   const refresh = useCallback(() => setReload(n => n + 1), []);
   useEffect(() => {
-    if (demo || draft) return;
+    if (demo || draft || ordersOpen) return;
     let active = true;
     async function load() {
       try { const response = await request<InventoryData>(api); if (active) { setData(response); setNotice(""); } }
@@ -185,7 +157,7 @@ export default function Inventory({ demo = false }: { demo?: boolean }) {
     void load();
     const poll = window.setInterval(() => { if (!document.hidden) void load(); }, 60_000);
     return () => { active = false; window.clearInterval(poll); };
-  }, [reload, demo, draft]);
+  }, [reload, demo, draft, ordersOpen]);
 
   function start(product: AdminProduct, stock: boolean, colour?: string) {
     setInitialColour(product.variants.find(v => v.colour === colour)?.colour);
@@ -215,9 +187,14 @@ export default function Inventory({ demo = false }: { demo?: boolean }) {
 
   return <main id="mainContent" tabIndex={-1} className={styles.page}>
     <header className={styles.line}><h1>Collection desk</h1>{!demo && <SignOut />}</header>
-    <p role="status">{notice || confirmation || (!data ? "Loading inventory…" : "")}</p>
+    {!ordersOpen && <p role="status">{notice || confirmation || (!data ? "Loading inventory…" : "")}</p>}
     {demo && <p>Practice mode · Changes stay on this page and disappear when you reload.</p>}
-    {draft ? <Editor key={draft.slug || "new-product"} product={draft} onSaved={finish} onClose={() => setDraft(null)} demo={demo} stockOnly={stockOnly} initialColour={initialColour} /> : data ? <>
+    {!draft && <nav className={styles.tabs} aria-label="Owner workspace">
+      <button aria-pressed={!ordersOpen} onClick={() => setOrdersOpen(false)}>Products</button>
+      <button aria-pressed={ordersOpen} onClick={() => { setConfirmation(""); setOrdersOpen(true); }}>Orders</button>
+    </nav>}
+    {(demo || ordersOpen) && <div hidden={!ordersOpen}><Orders demo={demo} /></div>}
+    {!ordersOpen && (draft ? <Editor key={draft.slug || "new-product"} product={draft} onSaved={finish} onClose={() => setDraft(null)} demo={demo} stockOnly={stockOnly} initialColour={initialColour} /> : data ? <>
       {data.alerts.length > 0 && <details className={styles.options}>
         <summary>Stock to review ({data.alerts.length})</summary>
         <ul className={styles.list}>{data.alerts.map(a => <li key={[a.slug,a.size,a.colour].join("/")}>
@@ -244,7 +221,7 @@ export default function Inventory({ demo = false }: { demo?: boolean }) {
             </div></li>)}</ul>
         {!!data.products.length && !matches.length && <p>No matching product.</p>}
         {!data.products.length && <p>Your collection is ready for its first piece.</p>}
-      </section>{!demo && <Orders />}
-    </> : <button type="button" onClick={refresh}>Refresh inventory</button>}
+      </section>
+    </> : <button type="button" onClick={refresh}>Refresh inventory</button>)}
   </main>;
 }

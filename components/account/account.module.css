@@ -1,5 +1,9 @@
 .page { max-width: 1040px; margin: 0 auto; padding: clamp(3.5rem,9vw,8rem) clamp(1.25rem,5vw,5rem); min-height: 52vh; color: #292721; font: 400 .94rem/1.65 "Blossom Nav",Arial,sans-serif; }
 .content { width: 100%; max-width: 27rem; margin: auto; }
+.history { margin: 2rem auto 0; max-width: 27rem; overflow-wrap: anywhere; }
+.history h2 { font: 400 2rem/1.25 var(--font-display); }
+.history details { border-top: 1px solid #d9d5cc; padding-block: .85rem; }
+.history summary { cursor: pointer; }
 .content h1 { font: 400 clamp(2.65rem,6vw,4.35rem)/1.08 var(--font-display); letter-spacing: -.035em; margin: 0; }
 .intro { margin: 1rem 0 2rem; overflow-wrap: anywhere; color: #59554d; }
 .form { display: grid; gap: 1rem; }

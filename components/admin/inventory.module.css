@@ -17,7 +17,7 @@
 .page :where(input,textarea,select) { width: 100%; min-width: 0; color: inherit; background: white; padding: .55rem .65rem; min-height: 44px; border-radius: 0; border: 1px solid #a69f95; font: inherit; font-size: 1rem; }
 .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem 1.5rem; }
 .fields label { max-width: none; }
-.fields .check { display: flex; align-items: center; gap: .5rem; }
+.page .check { display: flex; align-items: center; gap: .5rem; }
 .check input { width: 1.2rem; min-height: 1.2rem; height: 1.2rem; }
 .wide { grid-column: 1 / -1; }
 .page fieldset { min-width: 0; border: none; padding: 1.6rem 0 .4rem; }
@@ -26,7 +26,12 @@
 .editor { background: #f7f6f3; padding-inline: clamp(.8rem,3vw,2rem); }
 .editor form { padding-top: .8rem; }
 .order { padding-block: .75rem; border-bottom: 1px solid #dedbd4; }
-.order summary { cursor: pointer; }
+.tabs { display: flex; gap: 1.5rem; margin-top: 1rem; }
+.tabs button { text-decoration: none; border-bottom: 2px solid transparent; }
+.tabs button[aria-pressed=true] { border-color: currentColor; }
+.order summary { cursor: pointer; padding: .5rem 0; }
+.order small { display: block; color: #625d55; }
+.order form, .order address { display: grid; gap: .75rem; margin-block: 1rem; max-width: 27rem; font-style: normal; }
 .order address { margin-top: .6rem; font-style: normal; }
 .page :focus-visible { outline: 2px solid #685d45; outline-offset: 3px; }
 .page .group { margin: 0; padding: 0; width: 100%; }

@@ -1,37 +1,28 @@
 import { requireOwner } from "@/lib/auth/session";
-import { privateHeaders, securityResponse, limitRequest } from "@/lib/auth/security";
-import { database } from "@/lib/commerce/db";
-import { decryptDelivery } from "@/lib/commerce/payments";
-import type { Delivery, Order } from "@/lib/commerce/types";
+import { checkMutationOrigin, privateHeaders, securityResponse, limitRequest, readJson } from "@/lib/auth/security";
+import { advanceOrder, listOrders, readDelivery } from "@/lib/commerce/orders";
 
 export async function GET(request: Request) {
   try {
     const owner = await requireOwner();
     await limitRequest(request, "fulfilment", 30, 60, owner.id);
-    const { rows } = await database().query<Order>(
-      "SELECT * FROM blossom_store.orders ORDER BY created_at DESC LIMIT 100",
-    );
-    const orders = rows.map((o) => {
-      let delivery: Delivery | null = null, deliveryUnreadable = false;
-      if (o.state === "paid") {
-        // One damaged record must not hide every other order from fulfilment.
-        try {
-          delivery = decryptDelivery(o.delivery, o.id);
-        } catch {
-          deliveryUnreadable = true;
-          console.error(`Blossom order ${o.id}: delivery details could not be decrypted`);
-        }
-      }
-      return { id: o.id, status: o.state, total: o.total / 100, createdAt: o.created_at, items: o.items, delivery, deliveryUnreadable };
-    });
-    const revealed = orders.filter((o) => o.delivery).map((o) => o.id);
-    // Record who read customer addresses before releasing them; without the record, nothing is released.
-    if (revealed.length)
-      await database().query("INSERT INTO blossom_store.audit(actor,action,subject) VALUES($1,'read-delivery',$2)", [
-        owner.id,
-        revealed.join(","),
-      ]);
-    return Response.json({ orders }, { headers: privateHeaders });
+    const query = new URL(request.url).searchParams;
+    const id = query.get("delivery");
+    const data = id ? { delivery: await readDelivery(owner.id, id) }
+      : await listOrders(query.get("before"), query.get("open") === "1");
+    return Response.json(data, { headers: privateHeaders });
+  } catch (error) {
+    return securityResponse(error);
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    checkMutationOrigin(request);
+    const owner = await requireOwner();
+    await limitRequest(request, "fulfilment-write", 30, 60, owner.id);
+    const data = await advanceOrder(owner.id, await readJson(request, 1024));
+    return Response.json(data, { headers: privateHeaders });
   } catch (error) {
     return securityResponse(error);
   }

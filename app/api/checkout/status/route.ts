@@ -10,12 +10,13 @@ export async function GET(request: Request) {
       throw new SecurityError(404, "No recent checkout was found in this browser.");
     await limitRequest(request, "receipt", 40, 60, hashAttempt(attempt));
     const result = await database().query(
-      "SELECT id,state FROM blossom_store.orders WHERE attempt_hash=$1",
+      "SELECT id,state,fulfilment,courier,tracking FROM blossom_store.orders WHERE attempt_hash=$1",
       [hashAttempt(attempt)],
     );
     if (!result.rowCount) throw new SecurityError(404, "No recent checkout was found.");
+    const { id, state, fulfilment, courier, tracking } = result.rows[0];
     return Response.json(
-      { id: result.rows[0].id, status: result.rows[0].state },
+      { id, status: state, shipment: state === "paid" ? { fulfilment, courier, tracking } : undefined },
       { headers: privateHeaders },
     );
   } catch (error) {

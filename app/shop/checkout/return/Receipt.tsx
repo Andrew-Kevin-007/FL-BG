@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { deliveryStatus, type Shipment } from "@/lib/commerce/fulfilment";
 import { useCart, removeFromCart } from "@/lib/cart/selections";
 import styles from "../checkout.module.css";
 
 export default function Receipt() {
-  const [receipt, setReceipt] = useState<{ id?: string; status?: string; error?: string }>({});
+  const [receipt, setReceipt] = useState<{ id?: string; status?: string; error?: string; shipment?: Shipment }>({});
   const cart = useCart();
   useEffect(() => {
     const controller = new AbortController();
@@ -64,6 +65,7 @@ export default function Receipt() {
   return (
     <section className={styles.status}>
       <p role="status">{message}</p>
+      {receipt.shipment && <p>{deliveryStatus(receipt.shipment)}</p>}
       {receipt.id && <p>Order reference {receipt.id}</p>}
       <Link href={receipt.status === "paid" ? "/shop/all" : "/shop/checkout"}>
         {receipt.status === "paid" ? "Back to the collection" : "Return to your bag"}
