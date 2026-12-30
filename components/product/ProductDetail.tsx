@@ -42,10 +42,18 @@ export default function ProductDetail({ product, children }: { product: Product;
         </button>)}
       </div>}
       <dialog onClose={() => setEnlarged(false)} ref={zoom} className={s.zoom} aria-label={product.name}>
-        <button type="button" aria-label="Close enlarged photo" onClick={() => zoom.current?.close()}>
-          {enlarged && <ProductPhoto product={product} colour={colour} index={index} sizes="100vw" eager />}
-          <span className={s.zoomIcon}>×</span>
-        </button>
+        <button type="button" className={s.dismiss} aria-label="Close enlarged photo" onClick={() => zoom.current?.close()}>×</button>
+        {enlarged && <div className={s.inspect} tabIndex={0} role="region" aria-label="Scroll to inspect the fabric"
+          ref={node => {
+            if (node) {
+              node.scrollLeft = (node.scrollWidth - node.clientWidth) / 2;
+              node.scrollTop = (node.scrollHeight - node.clientHeight) / 4;
+            }
+          }}>
+          <button type="button" aria-label="Return to product" onClick={() => zoom.current?.close()}>
+            <ProductPhoto product={product} colour={colour} index={index} sizes="(max-width: 650px) 180vw, 1200px" eager />
+          </button>
+        </div>}
       </dialog>
     </div>
     <div className={s.info}>

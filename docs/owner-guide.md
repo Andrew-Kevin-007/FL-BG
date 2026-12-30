@@ -15,7 +15,7 @@ If someone else changed the same product, reopen it and verify the latest stock 
 
 ## Photograph a garment
 
-Use indirect daylight and a plain backdrop. Include the full garment. Keep original files separately. The shop stores processed images at 1200 × 1500 with 480 × 600 thumbnails.
+Use indirect daylight and a plain backdrop. Include the full garment. Keep original files separately. The shop stores processed images at 1600 × 2000 with 480 × 600 thumbnails.
 
 - **Original photo** centres the picture and fits it inside a white frame. Use this for real hangers, folded garments and details.
 - **Shirt on a hanger** is for a front-facing shirt laid straight, without a hanger, on a contrasting solid backdrop. It isolates the outline and adds a wood hanger behind the neckline. It cannot unfold a shirt, reconstruct a missing sleeve or accurately separate similar colours. Check for missing edges, haloing and collar alignment. Remove a poor preview and retake the photo or use Original photo.

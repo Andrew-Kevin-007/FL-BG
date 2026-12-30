@@ -44,7 +44,7 @@ export default function Home() {
   return (
     <main id="mainContent" tabIndex={-1} className={styles.page}>
       <section className={styles.hero}>
-        <Image className={styles.cover} src="/campaign/opening.webp" alt="" fill sizes="(max-width: 700px) 1250px, 100vw" preload />
+        <Image className={styles.cover} src="/campaign/opening.webp" alt="" quality={90} fill sizes="(max-width: 700px) 1250px, 100vw" preload />
         <HomeFilm />
         <div className={styles.intro}>
           <h1>{HOME.film.caption}</h1>

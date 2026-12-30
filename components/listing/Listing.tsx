@@ -43,16 +43,18 @@ export default function Listing({ products: inventory }: { products: Product[] }
   return (
     <main id="mainContent" tabIndex={-1} className={s.page}>
       <div className={s.heading}>
-        <h1>{question ? "Search the collection" : heading}</h1>
+        <div className={s.title}>
+          <h1>{question ? "Search the collection" : heading}</h1>
+          <span className={s.count} role="status">{selected.length} {selected.length === 1 ? "piece" : "pieces"}</span>
+        </div>
         {(question || heading === "The collection") && <p>{question ? `Results for “${question}”` : "Shirts for the long lunch. Layers for the way home. Pieces for the days in between."}</p>}
         {preview && <small>Collection preview · Sample styles and prices</small>}
       </div>
       <div className={s.toolbar}>
         <button type="button" onClick={() => modal.current?.showModal()}>Filter{filters.length ? ` (${filters.length})` : ""}</button>
-        <label className={s.sort}>Sort <select aria-label="Sort pieces" value={current.get("sort") || "featured"} onChange={(event) => set("sort", event.target.value === "featured" ? "" : event.target.value)}>
+        <label className={s.sort}><span>Sort</span> <select aria-label="Sort pieces" value={current.get("sort") || "featured"} onChange={(event) => set("sort", event.target.value === "featured" ? "" : event.target.value)}>
           {SORT_OPTIONS.map((option) => <option key={option.key} value={option.key}>{option.label}</option>)}
         </select></label>
-        <span className={s.count} role="status">{selected.length} {selected.length === 1 ? "piece" : "pieces"}</span>
         <button type="button" className={s.view} aria-pressed={roomy} onClick={() => set("view", roomy ? "" : "roomy")}>Larger view</button>
       </div>
       {(filters.length > 0 || question) && <div className={s.chips}>
@@ -62,7 +64,7 @@ export default function Listing({ products: inventory }: { products: Product[] }
         }} aria-label={`Remove ${chipLabel(name, value)} filter`}>{chipLabel(name, value)} ×</button>)}
       </div>}
       {selected.length > 0 ? (
-        <div className={`${s.grid} ${roomy ? s.roomy : ""}`}>{selected.map((product) => <ProductCard key={product.slug} product={product} />)}</div>
+        <div className={`${s.grid} ${roomy ? s.roomy : ""}`}>{selected.map((product) => <ProductCard key={product.slug} product={product} roomy={roomy} />)}</div>
       ) : (
         <div className={s.empty}><h2>{products.length ? "No pieces in this selection" : "The collection is being prepared"}</h2>
           {products.length ? <button type="button" onClick={() => update(new URLSearchParams())}>View all pieces</button> : <Link href="/journal">Read the Journal</Link>}

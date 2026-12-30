@@ -16,8 +16,10 @@
 .thumbs button { width: 56px; aspect-ratio: 4/5; }
 .thumbs button[aria-pressed=true] { border-bottom: 2px solid #23211c; }
 .zoom { max-width: none; max-height: none; width: 100vw; height: 100dvh; margin: 0; padding: 0; border: none; }
-.zoom button { width: 100%; height: 100%; cursor: zoom-out; }
-.zoom .zoomIcon { top: 1rem; }
+.zoom { overflow: hidden; background: #f7f5f0; }
+.zoom .dismiss { position: absolute; z-index: 1; top: 1rem; right: 1rem; width: 44px; background: #fff; font: 26px/44px var(--font-text); color: #25231f; }
+.inspect { height: 100%; overflow: auto; overscroll-behavior: contain; }
+.inspect button { width: clamp(630px, 180vw, 1200px); aspect-ratio: 4 / 5; margin-inline: auto; cursor: zoom-out; }
 @media (prefers-reduced-motion: no-preference) {
   .shot img { animation: focusIn .32s ease-out; }
   @keyframes focusIn { from { opacity: .55; } }

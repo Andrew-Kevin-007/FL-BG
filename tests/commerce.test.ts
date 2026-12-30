@@ -66,7 +66,7 @@ test("catalogue, reservations and signed payment transitions", { timeout: 60000 
   const stored = photographed.photos![0].src;
   assert.ok(stored.startsWith("/api/commerce/photos/"));
   const params = Promise.resolve({ id: stored.split("/").at(-1)! });
-  for (const [suffix, width] of [["", 1200], ["?size=small", 480]] as const) {
+  for (const [suffix, width] of [["", 1600], ["?size=small", 480]] as const) {
     const response = await readPhoto(new Request("https://store.example.test" + stored + suffix), { params });
     assert.equal(response.status, 200);
     const meta = await sharp(Buffer.from(await response.arrayBuffer())).metadata();

@@ -21,7 +21,10 @@
 .toolbar button:hover, .cardFoot button:hover, .dialogHeader button:hover, .formFoot button:hover, .empty button:hover { text-decoration: underline; text-underline-offset: .3em; }
 .sort { display: inline-flex; align-items: center; gap: .45rem; }
 .sort select { max-width: 10rem; min-height: 44px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.count { margin-left: auto; color: #666057; }
+.title { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .35rem 1rem; }
+.count { color: #666057; font-size: .8rem; white-space: nowrap; }
+.toolbar .view { margin-left: auto; }
+.heading p, .chips button { overflow-wrap: anywhere; }
 .toolbar button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .3em; }
 .chips { flex-wrap: wrap; margin-top: .8rem; }
 .chips button { min-height: 36px; border-bottom: 1px solid #bdb7ae; }
@@ -86,12 +89,16 @@
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .roomy { grid-template-columns: 1fr; }
   .heading { padding: 2rem 0 1.5rem; }
-  .heading h1 { font-size: 2.2rem; }
   .toolbar { column-gap: .7rem; font-size: .8125rem; }
-  .sort select { max-width: 25vw; }
-  .count { padding-bottom: .25rem; }
-  .toolbar .view { margin-left: auto; }
-  .count { order: 1; width: 100%; margin-left: 0; padding-bottom: .3rem; font-size: .79rem; }
+  .sort select { max-width: 30vw; }
+  .title { gap: .5rem; }
+  .heading h1 { font-size: clamp(1.65rem, 8vw, 2.2rem); }
+  .count { align-self: end; padding-bottom: .12rem; }
+}
+@media (max-width: 370px) {
+  .sort span { display: none; }
+}
+@media (max-width: 650px) {
   .caption { align-items: start; flex-direction: column; }
   .cardFoot { display: grid; justify-content: start; gap: 0; margin-top: .2rem; }
   .cardFoot button { text-align: left; }

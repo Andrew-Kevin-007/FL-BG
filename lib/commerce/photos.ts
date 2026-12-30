@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
+import { PHOTO_WIDTH, PHOTO_HEIGHT, THUMB_WIDTH } from "./photo-size";
 import type { PoolClient } from "pg";
 import { SecurityError } from "@/lib/auth/security";
 import type { Photo } from "@/lib/data/products";
@@ -40,9 +41,9 @@ export async function preparePhotos(photos: Photo[]) {
       const source = sharp(bytes, { limitInputPixels: 8_000_000, failOn: "warning" });
       const meta = await source.metadata();
       if (!["jpeg", "webp"].includes(meta.format) || (meta.pages ?? 1) > 1) throw invalid();
-      const full = await source.rotate().resize(1200, 1500, { fit: "contain", background: "#fff" })
-        .flatten({ background: "#fff" }).webp({ quality: 88 }).toBuffer();
-      const thumb = await sharp(full).resize(480, 600).webp({ quality: 82 }).toBuffer();
+      const full = await source.rotate().resize(PHOTO_WIDTH, PHOTO_HEIGHT, { fit: "contain", background: "#fff" })
+        .flatten({ background: "#fff" }).webp({ quality: 90 }).toBuffer();
+      const thumb = await sharp(full).resize(THUMB_WIDTH).webp({ quality: 85 }).toBuffer();
       const id = randomUUID();
       images.push({ id, full, thumb });
       refs.push({ src: prefix + id, colour: photo.colour });

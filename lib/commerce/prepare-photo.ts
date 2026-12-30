@@ -1,4 +1,5 @@
 import { hangShirt } from "./hanger";
+import { PHOTO_WIDTH, PHOTO_HEIGHT } from "./photo-size";
 
 // This runs in the owner's browser. Preserve the entire garment, including the hem and hanger.
 export async function preparePhoto(file: File, hanger = false): Promise<string> {
@@ -9,8 +10,8 @@ export async function preparePhoto(file: File, hanger = false): Promise<string> 
   });
   try {
     const canvas = document.createElement("canvas");
-    canvas.width = 1200;
-    canvas.height = 1500;
+    canvas.width = PHOTO_WIDTH;
+    canvas.height = PHOTO_HEIGHT;
     const context = canvas.getContext("2d");
     if (!context) throw new Error("Photo processing is unavailable in this browser.");
     const scale = Math.min(canvas.width / bitmap.width, canvas.height / bitmap.height);
@@ -21,7 +22,7 @@ export async function preparePhoto(file: File, hanger = false): Promise<string> 
     context.imageSmoothingQuality = "high";
     if (hanger) hangShirt(context, bitmap);
     else context.drawImage(bitmap, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
-    for (const quality of [.9, .82, .72, .62]) {
+    for (const quality of [.94, .88, .82, .74, .66]) {
       const data = canvas.toDataURL("image/jpeg", quality);
       if (data.length <= 640_000) return data;
     }

@@ -12,7 +12,7 @@ import s from "./listing.module.css";
 
 const HEART = "M16.794 3.75c1.324 0 2.568.516 3.504 1.451a4.96 4.96 0 010 7.008L12 20.508l-8.299-8.299a4.96 4.96 0 010-7.007A4.923 4.923 0 017.205 3.75c1.324 0 2.568.516 3.504 1.451l.76.76.531.531.53-.531.76-.76a4.926 4.926 0 013.504-1.451";
 
-export default function ProductCard({ product, editorial = false }: { product: Product; editorial?: boolean }) {
+export default function ProductCard({ product, editorial = false, roomy = false }: { product: Product; editorial?: boolean; roomy?: boolean }) {
   const { market, money } = useMarket();
   const { price, mrp } = localizedProduct(product, market);
   const saved = useWishlist().includes(product.slug);
@@ -26,7 +26,7 @@ export default function ProductCard({ product, editorial = false }: { product: P
     <article className={editorial ? `${s.card} ${s.editorial}` : s.card}>
       <Link href={path} className={s.productLink}>
         {editorial ? <span className={s.category}>{product.category}</span> : <div aria-hidden="true" className={s.photo}>
-          <ProductPhoto product={product} sizes="(max-width: 900px) 50vw, 25vw" />
+          <ProductPhoto product={product} sizes={roomy ? "(max-width: 650px) 100vw, (max-width: 900px) 50vw, 33vw" : "(max-width: 650px) 50vw, (max-width: 900px) 33vw, 25vw"} />
         </div>}
         <div className={s.caption}><h3>{product.name}</h3><p>{money(price)}{mrp && <del>{money(mrp)}</del>}</p></div>
         {editorial && <p className={s.description}>{product.subtitle}</p>}

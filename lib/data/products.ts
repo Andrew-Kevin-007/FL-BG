@@ -39,7 +39,7 @@ export function isAvailable(product: Product, colour: string, size: string) {
 
 // The sample catalogue is never used as the source of stock or pricing for checkout.
 const pieces = [
-  ["The Day Shirt", "Ivory", "shirt1", "A shirt for the early train and the long way home.", "collar"],
+  ["The Day Shirt", "Ivory", "day-shirt", "A shirt for the early train and the long way home.", "collar"],
   ["The House T-Shirt", "Burgundy", "sport1", "For the voices at the touchline and the team on the field.", "sportswear"],
   ["The Studio Jacket", "Indigo", "work1", "For the hours spent making something by hand.", "workwear"],
   ["The Sunday Shirt", "Blue", "shirt2", "Breakfast runs late. The shirt stays on.", "shirts"],

@@ -4,6 +4,12 @@ Created using the built-in imagegen tool. These concept photographs represent st
 
 The opening uses `public/campaign/opening.webp`. The two square editorial sheets provide the category and detail images in `public/campaign/`. The remaining sheets provide six products each in `public/preview/` with shirt, sport and work prefixes. All tiles were separated at their frame boundaries and encoded as WebP.
 
+## Day Shirt detail preview
+
+The built-in imagegen tool supplied a separate 1122 × 1402 portrait for `public/preview/day-shirt.webp`. The collection uses this higher-resolution sample in place of the first tile.
+
+Single premium studio catalogue photograph, portrait 4:5 full-bleed. One beautiful unbranded warm ivory long-sleeved men's linen shirt, natural and relaxed but neatly pressed, full front view with an open spread collar and delicate bone white buttons. No pocket. It hangs by itself on a simple light maple wood hanger with a fine brushed steel curved hook. Exactly ONE shirt. The hook starts just 5 percent below the top of frame and the whole shirttail hem ends 8 percent above bottom, cuffs fully visible. All edges inside frame. Sleeves hang naturally down with a little separation. Visible fine linen slubs and stitch detail, life-like natural creases, soft daylight from upper left making tactile shadows. Even pale warm off-white seamless studio backdrop, barely visible contact shadow behind shirt. Straight-on immaculate composition, centered, almost symmetrical. Professional medium-format product photograph for an independent luxury Indian menswear brand. No people, lettering, logos, borders, props or rail.
+
 ## Original prompt set
 
 ### campaign

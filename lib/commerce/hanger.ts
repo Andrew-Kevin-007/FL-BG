@@ -46,7 +46,7 @@ export function outline(pixels: Uint8ClampedArray, width: number, height: number
 
 export function hangShirt(context: CanvasRenderingContext2D, bitmap: ImageBitmap) {
   const layer = document.createElement("canvas");
-  const scale = Math.min(1200 / bitmap.width, 1500 / bitmap.height);
+  const scale = Math.min(context.canvas.width / bitmap.width, context.canvas.height / bitmap.height);
   layer.width = Math.round(bitmap.width * scale);
   layer.height = Math.round(bitmap.height * scale);
   const source = layer.getContext("2d");
@@ -61,6 +61,9 @@ export function hangShirt(context: CanvasRenderingContext2D, bitmap: ImageBitmap
   const width = box.width * fit, height = box.height * fit;
   const top = 180 + (1240 - height) * .3;
   context.save();
+  // Draw hanger coordinates in a fixed 1200 × 1500 design space.
+  const ratio = context.canvas.width / 1200;
+  context.scale(ratio, ratio);
   context.translate(600, top);
   context.strokeStyle = "#77736b";
   context.lineWidth = 6;
@@ -71,8 +74,8 @@ export function hangShirt(context: CanvasRenderingContext2D, bitmap: ImageBitmap
   context.fillStyle = "#d9b581";
   context.fill(new Path2D("M-180 66 Q-26 -38 0 -38 Q26 -38 180 66 L180 79 Q0 1 -180 79 Z"));
   context.shadowColor = "rgba(40,32,20,.12)";
-  context.shadowBlur = 18;
-  context.shadowOffsetY = 9;
+  context.shadowBlur = 18 * ratio;
+  context.shadowOffsetY = 9 * ratio;
   context.drawImage(layer, box.left, box.top, box.width, box.height, -width/2, 0, width, height);
   context.restore();
 }
