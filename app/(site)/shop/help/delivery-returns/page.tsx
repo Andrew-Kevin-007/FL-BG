@@ -1,7 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import CareArticle from "@/components/help/CareArticle";
 import { consumerRules } from "@/lib/customerCare";
 
-export const metadata = { title: "Delivery and returns", alternates: { canonical: "/shop/help/delivery-returns" } };
+export const metadata = pageMetadata("/shop/help/delivery-returns", "Delivery and returns",
+  "Review delivery information, exchanges, cancellations and how to report an issue with your order.", "/campaign/uniforms.webp");
 
 export default function DeliveryReturns() {
   return (

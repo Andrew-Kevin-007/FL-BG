@@ -1,0 +1,24 @@
+.page {
+  color: #26251f;
+  max-width: 40rem;
+  min-height: 60svh;
+  margin: auto;
+  padding: clamp(4rem, 12vh, 10rem) 1.5rem;
+  font: 400 1rem/1.65 var(--font-text);
+}
+.page h1 { font: 400 clamp(2.5rem, 6vw, 4.75rem)/1.08 var(--font-display); letter-spacing: -.04em; margin: 1.5rem 0; }
+.page p { max-width: 45ch; color: #575548; }
+.page a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1.25rem; text-underline-offset: .28em; }
+.page .brand { font: 1.5rem var(--font-display); text-decoration: none; }
+.page .action {
+  box-sizing: border-box;
+  background: #292721;
+  color: white;
+  padding: .8rem 1.35rem;
+  margin: 1.5rem 1rem .5rem 0;
+  border: 0;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.action:hover { background: #4b4a39; }

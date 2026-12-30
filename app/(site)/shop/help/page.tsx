@@ -1,9 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
 import CareLayout from "@/components/help/CareLayout";
 import FaqList from "@/components/help/FaqList";
 import { consumerHelpline, consumerRules, seller } from "@/lib/customerCare";
 import styles from "@/components/help/help.module.css";
 
-export const metadata = { title: "Help and FAQs", description: "Shopping, delivery, returns and consumer grievance information from Blossom.", alternates: { canonical: "/shop/help" } };
+export const metadata = pageMetadata("/shop/help", "Help and FAQs",
+  "Find answers about sizing, shopping, delivery, returns and consumer support at Blossom.", "/campaign/collar.webp");
 
 export default function HelpPage() {
   return (

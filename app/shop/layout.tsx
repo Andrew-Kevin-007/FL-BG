@@ -1,6 +1,7 @@
+import OrganizationJsonLd from "@/components/site/OrganizationJsonLd";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
-  return <><SiteHeader />{children}<SiteFooter /></>;
+  return <><OrganizationJsonLd /><SiteHeader />{children}<SiteFooter /></>;
 }

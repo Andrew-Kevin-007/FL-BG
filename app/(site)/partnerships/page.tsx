@@ -1,19 +1,19 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
+import { enquiryMailbox } from "@/lib/email/subscriptions";
 import { INSTITUTIONS, PARTNERS } from "@/lib/content/site";
 import { getBookingUrl, partnershipEmail } from "@/lib/partnershipContact";
 import styles from "./partnerships.module.css";
 
-export const metadata: Metadata = {
-  title: "Partnerships",
-  description: "Work with Blossom on uniforms, workwear, sports kits and retail partnerships. Explore the process from first fitting to delivery.",
-  alternates: { canonical: "/partnerships" },
-};
+export const metadata = pageMetadata("/partnerships", "Uniforms and partnerships",
+  "Work with Blossom on school uniforms, workwear, sports kits and retail partnerships. Follow the process from the first fitting to delivery.", "/campaign/uniforms.webp");
 
 export default function PartnershipsPage() {
   const { hero, offerings, institutionalHistory, steps, enquiryText } = PARTNERS;
   const institutions = INSTITUTIONS.filter(({ name }) => !name.startsWith("["));
   const bookingUrl = getBookingUrl();
+  const contactable = enquiryMailbox() || BRAND.phone || /^\d{7,15}$/.test(BRAND.whatsapp) || process.env.BLOSSOM_CARE_EMAIL;
 
   return (
     <main tabIndex={-1} id="mainContent" className={styles.page}>
@@ -21,7 +21,11 @@ export default function PartnershipsPage() {
         <h1 id="partnerships-title" className={styles.headline}>{hero.headline}</h1>
         <div className={styles.intro}>
           <p>{hero.lede}</p>
-          <Link href="#enquire" className={styles.link}>Tell us what you have in mind</Link>
+          <nav className={styles.enquiryLinks} aria-label="Plan a partnership">
+            <Link href="#partners" className={styles.link}>What we make</Link>
+            <Link href="#process" className={styles.link}>How it works</Link>
+            <Link href="#enquire" className={styles.link}>Plan a fitting</Link>
+          </nav>
         </div>
       </section>
 
@@ -89,7 +93,8 @@ export default function PartnershipsPage() {
             : null}
           {partnershipEmail
             ? <a href={`mailto:${partnershipEmail}?subject=Blossom%20partnership`} className={styles.link}>Write to Blossom</a>
-            : <Link href="/contact" className={styles.link}>Contact Blossom</Link>}
+            : contactable && <Link href="/contact" className={styles.link}>Contact Blossom</Link>}
+          <Link href="/journal#uniform-sample" className={styles.link}>How to check a sample</Link>
         </div>
       </section>
     </main>

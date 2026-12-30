@@ -1,18 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import ProductCard from "@/components/listing/ProductCard";
 import HomeFilm from "@/components/site/HomeFilm";
 import { catalogConfigured, getCatalogProducts } from "@/lib/commerce/catalog";
-import { HOME } from "@/lib/content/site";
+import { HOME, PARTNERS } from "@/lib/content/site";
 import styles from "./home.module.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "Blossom | Shirts, Sportswear & Workwear" },
-  description: "Shirts, sportswear and workwear by Blossom. Made to be worn.",
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata("/", "Blossom | Shirts, Sportswear & Workwear",
+  "Discover everyday shirts, sportswear and uniforms made in Dindigul, Tamil Nadu. Meet Blossom’s makers and explore the collection.", "/campaign/opening.webp");
 
 const collections = [
   { name: "Shirts", image: "shirts" },
@@ -60,7 +57,7 @@ export default function Home() {
         </div>
         <div className={styles.words}>
           <h2>{HOME.story.line}</h2>
-          <p>A sleeve has to follow an arm as it reaches. A collar has to sit comfortably through a long day.</p>
+          <p>{HOME.story.text}</p>
           <Link href={HOME.story.href}>{HOME.story.cta} <span aria-hidden="true">→</span></Link>
         </div>
       </section>
@@ -77,7 +74,7 @@ export default function Home() {
       <section className={styles.partners}>
         <Image src="/campaign/uniforms.webp" alt="" fill sizes="(max-width: 700px) 100vw, 44vw" />
         <div className={styles.words}>
-          <h2>Made for the people who wear your name.</h2>
+          <h2>{PARTNERS.hero.headline}</h2>
           <p>Uniforms, sports kits and workwear for schools, teams and businesses.</p>
           <Link href="/partnerships">Explore partnerships <span aria-hidden="true">→</span></Link>
         </div>

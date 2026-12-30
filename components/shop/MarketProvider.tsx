@@ -9,6 +9,7 @@ export default function MarketProvider({ children }: { children: ReactNode }) {
   const [market, setMarket] = useState(india);
 
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_BLOSSOM_CATALOGUE_ONLY === "1") return;
     const controller = new AbortController();
     fetch("/api/market", { signal: controller.signal })
       .then((response) => response.ok ? response.json() as Promise<Market> : india)

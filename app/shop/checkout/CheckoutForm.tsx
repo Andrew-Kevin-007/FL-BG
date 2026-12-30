@@ -2,8 +2,9 @@
 
 import ProductPhoto from "@/components/product/ProductPhoto";
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
-import { useCart, removeFromCart } from "@/lib/cart/selections";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { maxLineQuantity, totalUnits, MAX_ORDER_UNITS } from "@/lib/cart/cart";
+import { useCart, removeFromCart, setCartQuantity } from "@/lib/cart/selections";
 import { useMarket } from "@/components/shop/MarketProvider";
 import { isAvailable, type Product } from "@/lib/data/products";
 import { localizedProduct } from "@/lib/market";
@@ -32,33 +33,58 @@ export default function CheckoutForm({
   const [busy, setBusy] = useState(false);
   const active = useRef(false);
   const attempt = useRef({ key: "", fingerprint: "" });
+  // Browsers can restore the busy form from back/forward cache after hosted checkout.
+  useEffect(() => {
+    function restore(event: PageTransitionEvent) {
+      if (!event.persisted) return;
+      active.current = false;
+      setBusy(false);
+      setError("If you completed payment, check your order status before trying again.");
+    }
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
+  }, []);
   if (!cart.length)
     return (
       <div className={styles.empty}>
-        <p>Your bag is empty.</p>
+        <p>Your cart is empty.</p>
         <Link href="/shop/all">Explore the collection</Link>
       </div>
     );
   const pieces = cart.map((line) => {
     const p = products.find((product) => product.slug === line.slug);
-    return { line, p: p ? localizedProduct(p, market) : undefined };
+    return {
+      line,
+      p: p ? localizedProduct(p, market) : undefined,
+      inStock: !!p && isAvailable(p, line.colour, line.size),
+    };
   });
   const subtotal = pieces.reduce(
     (total, { line, p }) => total + (p ? Math.round(p.price * 100) * line.qty : 0),
     0,
   );
+  const count = totalUnits(cart);
+  const preview = pieces.some(({ p }) => p?.preview);
   const available =
     market.country === "IN" &&
     shipping !== null &&
-    pieces.every(({ line, p }) => p && !p.preview && isAvailable(p, line.colour, line.size));
+    !preview &&
+    pieces.every(({ inStock }) => inStock);
   async function pay(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!available || active.current) return;
+    const form = event.currentTarget;
+    const phone = form.elements.namedItem("phone") as HTMLInputElement;
+    if (!/^(?:\+91)?[6-9]\d{9}$/.test(phone.value.replace(/[\s()-]/g, ""))) {
+      phone.setCustomValidity("Enter a 10-digit Indian mobile number, with or without +91.");
+      phone.reportValidity();
+      return;
+    }
     active.current = true;
     setBusy(true);
     setError("");
     try {
-      const delivery = Object.fromEntries(new FormData(event.currentTarget));
+      const delivery = Object.fromEntries(new FormData(form));
       delete delivery.terms;
       const order = {
         country: market.country,
@@ -90,23 +116,38 @@ export default function CheckoutForm({
       }
       const response = await fetch("/api/checkout", {
         method: "POST",
+        cache: "no-store",
+        redirect: "error",
+        signal: AbortSignal.timeout(30_000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...order, attempt: attempt.current.key }),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
+      if (!data) throw new Error("invalid-response");
       if (response.status === 409 && data.expired === true) {
         attempt.current = { fingerprint: "", key: "" };
         try { sessionStorage.removeItem("blossom-payment-attempt"); } catch { /* Storage is optional. */ }
       }
-      if (!response.ok) throw new Error(data.error ?? "Checkout is temporarily unavailable.");
+      if (!response.ok) {
+        setError(typeof data.error === "string" ? data.error : "Checkout is temporarily unavailable.");
+        if (response.status === 422) (form.elements.namedItem("pincode") as HTMLInputElement).focus();
+        setBusy(false);
+        active.current = false;
+        return;
+      }
+      if (typeof data.id !== "string" || typeof data.url !== "string") throw new Error("invalid-response");
+      const destination = new URL(data.url, window.location.origin);
+      if (data.url !== "/shop/checkout/return" &&
+          (destination.origin !== "https://rzp.io" || destination.username || destination.password))
+        throw new Error("invalid-redirect");
       try {
         sessionStorage.setItem("blossom-paid-bag", JSON.stringify({ id: data.id, lines: cart }));
       } catch {
         /* The receipt remains available. */
       }
-      window.location.assign(data.url);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Please try again.");
+      window.location.assign(destination.href);
+    } catch {
+      setError("We couldn’t confirm your checkout. Check the payment status before you try again.");
       setBusy(false);
       active.current = false;
     }
@@ -114,31 +155,39 @@ export default function CheckoutForm({
   return (
     <div className={styles.grid}>
       <section aria-labelledby="order">
-        <h2 id="order">Your order</h2>
+        <h2 id="order">{preview ? "Your selection" : "Your order"} <span className={styles.count} aria-live="polite">{count} {count === 1 ? "piece" : "pieces"}</span></h2>
         <ul className={styles.items}>
-          {pieces.map(({ line, p }) => (
+          {pieces.map(({ line, p, inStock }) => (
             <li key={[line.slug, line.size, line.colour].join("/")}>
               {p && <span className="bag-photo"><ProductPhoto product={p} colour={line.colour} sizes="60px" /></span>}
               <div>
                 <strong>
-                  {p ? <Link href={"/shop/product/" + p.slug}>{p.name}</Link> : "Unavailable piece"}
+                  {p ? <Link href={"/shop/product/" + p.slug + (p.colours.length > 1 ? "?colour=" + encodeURIComponent(line.colour) : "")}>{p.name}</Link> : "Unavailable piece"}
                 </strong>
                 <small>
-                  {line.colour} · {line.size} · Qty {line.qty}
+                  {line.colour} · {line.size}{!inStock && " · Unavailable"}
                 </small>
-                <button type="button" className={styles.remove} onClick={() => removeFromCart(line)}>
-                  Remove
-                </button>
+                <div className={styles.controls}>
+                  {inStock && <label>Qty <select value={line.qty} disabled={busy}
+                    aria-label={`Quantity for ${p?.name}, ${line.colour}, ${line.size}`}
+                    onChange={event => { setError(""); setCartQuantity(line, Number(event.target.value)); }}>
+                    {Array.from({ length: maxLineQuantity(cart, line) }, (_, i) => <option key={i + 1}>{i + 1}</option>)}
+                  </select></label>}
+                  <button type="button" className={styles.remove} disabled={busy}
+                    aria-label={`Remove ${p?.name ?? "unavailable piece"}, ${line.colour}, ${line.size}`}
+                    onClick={() => { setError(""); removeFromCart(line); }}>Remove</button>
+                </div>
               </div>
               <span>{p ? money(line.qty * p.price) : "—"}</span>
             </li>
           ))}
         </ul>
-        <p className={styles.total}>
+        {count >= MAX_ORDER_UNITS && <p>Online orders are limited to {MAX_ORDER_UNITS} pieces. <Link href="/partnerships">Enquire about larger orders</Link></p>}
+        <p className={styles.total} aria-live="polite">
           <span>Subtotal</span>
           <span>{money(subtotal / 100)}</span>
         </p>
-        {market.country === "IN" && shipping !== null && (
+        {available && (
           <>
             <p className={styles.total}>
               <span>Delivery</span>
@@ -153,33 +202,36 @@ export default function CheckoutForm({
         <Link href="/shop/all">Continue shopping</Link>
       </section>
       {available ? (
-        <form onSubmit={pay} className={styles.form}>
+        <form onSubmit={pay} className={styles.form} aria-busy={busy}>
           <h2>Delivery in India</h2>
           {fields.map(([name, label, complete, type, max]) => (
             <label key={name}>
               {label}
               <input
                 required
+                readOnly={busy}
                 name={name}
                 autoComplete={complete}
                 type={type}
                 maxLength={max}
                 inputMode={name === "pincode" ? "numeric" : undefined}
                 pattern={name === "pincode" ? "[1-9][0-9]{5}" : undefined}
+                title={name === "pincode" ? "Enter the six-digit delivery PIN code." : undefined}
+                onInput={event => event.currentTarget.setCustomValidity("")}
               />
             </label>
           ))}
           <label className={styles.terms}>
-            <input type="checkbox" required name="terms" />
+            <input type="checkbox" required name="terms" disabled={busy} />
             <span>
               I agree to the <Link href="/shop/help/terms">Terms of Use</Link> and have read the{" "}
               <Link href="/shop/help/privacy">Privacy Policy</Link>.
             </span>
           </label>
           <button className={styles.pay} disabled={busy}>
-            {busy ? "Opening secure payment…" : "Continue to secure payment"}
+            {busy ? "Opening payment…" : `Continue to payment · ${money((subtotal + shipping) / 100)}`}
           </button>
-          <p>Payment is handled by Razorpay.</p>
+          <p>Choose your payment method on Razorpay.</p>
           {error && (
             <div role="alert">
               <p>{error}</p>
@@ -189,15 +241,18 @@ export default function CheckoutForm({
         </form>
       ) : (
         <section className={styles.notice}>
-          <h2>Order availability</h2>
+          <h2>{preview ? "Collection preview" : "Order availability"}</h2>
           <p>
             {market.country !== "IN"
               ? "Online checkout currently supports delivery in India."
-              : shipping === null
-                ? "Online orders are currently closed. Your selections are saved in this browser."
-                : "One or more pieces are unavailable in the selected size or colour."}
+              : preview
+                ? "These are sample pieces and prices. You can edit your cart while the collection is being prepared."
+                : shipping === null
+                  ? "Online orders are currently closed. You can keep browsing the collection."
+                  : "Remove the unavailable pieces or choose a different size or colour to continue."}
           </p>
-          <Link href="/contact">Contact Blossom</Link>
+          {preview ? <Link href="/journal#material-care">How to measure a shirt</Link> :
+            <Link href="/contact">Contact Blossom</Link>}
         </section>
       )}
     </div>

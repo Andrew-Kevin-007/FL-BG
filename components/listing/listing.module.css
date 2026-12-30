@@ -25,15 +25,16 @@
 .count { color: #666057; font-size: .8rem; white-space: nowrap; }
 .toolbar .view { margin-left: auto; }
 .heading p, .chips button { overflow-wrap: anywhere; }
-.toolbar button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .3em; }
 .chips { flex-wrap: wrap; margin-top: .8rem; }
-.chips button { min-height: 36px; border-bottom: 1px solid #bdb7ae; }
+.chips button { min-height: 44px; border-bottom: 1px solid #bdb7ae; }
 .grid, .roomy { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.45rem, 3vw, 3rem) clamp(.65rem, 1.5vw, 1.5rem); padding-top: 1.25rem; }
 .roomy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card { position: relative; min-width: 0; color: #25231f; font: 400 .8125rem/1.5 "Blossom Nav", Arial, sans-serif; }
 .productLink { display: block; color: inherit; text-decoration: none; }
 .photo, .quickPhoto { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #f6f4ef; }
-.quickPhoto { width: min(160px, 40vw); margin-top: 1rem; }
+.quickSummary { display: grid; align-items: center; gap: 1.15rem; grid-template-columns: min(38vw, 9rem) minmax(0, 1fr); margin: 1.25rem 0 .35rem; overflow-wrap: anywhere; }
+.quickSummary p { margin: .35rem 0; }
+.quickSummary p:not(.quickPrice) { font-size: .82rem; color: #615c54; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .photo img { transition: transform .65s cubic-bezier(.2,.65,.25,1); }
   .productLink:hover .photo img { transform: scale(1.045); }
@@ -57,20 +58,23 @@
   font: 400 .9rem/1.5 "Blossom Nav", Arial, sans-serif; overscroll-behavior: contain;
 }
 .dialog::backdrop { background: rgb(30 27 21 / 32%); }
-.dialogHeader { align-items: baseline; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #dad6cf; }
-.dialogHeader h2 { font-size: clamp(1.9rem, 3vw, 2.7rem); }
+.dialogHeader { align-items: center; justify-content: space-between; padding-bottom: .75rem; border-bottom: 1px solid #dad6cf; }
+.dialogHeader h2 { font-size: clamp(1.75rem, 3vw, 2.7rem); overflow-wrap: anywhere; }
+.dialogHeader button { flex: 0 0 auto; min-width: 44px; }
 .filterForm { padding-block: .35rem 1rem; }
 .checks { min-width: 0; margin: 1.25rem 0; padding: 0; border: 0; }
 .checks legend { margin-bottom: .25rem; padding: 0; font-weight: 550; }
 .checks > div { display: flex; flex-wrap: wrap; gap: 0 .95rem; }
-.checks label { display: inline-flex; align-items: center; min-height: 44px; gap: .4rem; }
+.checks label { display: inline-flex; align-items: center; min-height: 44px; gap: .4rem; cursor: pointer; }
 .checks input[type=checkbox] { accent-color: #292621; width: 1rem; height: 1rem; }
 .checks .range { flex-wrap: nowrap; }
 .range label { display: grid; width: 50%; }
-.range input { width: 100%; min-height: 42px; border: 1px solid #aaa498; background: #fff; padding: 0 .55rem; color: inherit; font: inherit; }
-.formFoot { flex-wrap: wrap; border-top: 1px solid #d8d5ce; padding-top: 1rem; }
-.formFoot .primary { padding: 0 1rem; background: #282520; color: white; }
-.quickPrice { margin: 1rem 0 1.4rem; }
+.range input { min-width: 0; width: 100%; min-height: 44px; border: 1px solid #aaa498; background: #fff; padding: 0 .55rem; color: inherit; font: inherit; font-size: 1rem; }
+.range label { min-width: 0; }
+.formFoot { position: sticky; bottom: 0; flex-wrap: wrap; border-top: 1px solid #d8d5ce; padding: .9rem 0 max(.9rem, env(safe-area-inset-bottom)); background: #fff; }
+.formFoot .primary { flex: 1; padding: 0 .65rem; background: #282520; color: white; }
+.formFoot .primary:hover { background: #49443d; }
+.quickPrice { font-size: 1rem; }
 .fullDetails { display: inline-flex; align-items: center; min-height: 44px; margin-top: .85rem; }
 .editorial { display: flex; flex-direction: column; padding: clamp(1rem, 2.4vw, 2.4rem); background: #f3f1eb; }
 .editorial .productLink { flex: 1; }
@@ -97,6 +101,7 @@
 }
 @media (max-width: 370px) {
   .sort span { display: none; }
+  .sort select { max-width: 28vw; }
 }
 @media (max-width: 650px) {
   .caption { align-items: start; flex-direction: column; }
@@ -105,6 +110,11 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .save svg { transition: transform .16s ease; }
+  .save[aria-pressed=true] svg { animation: save .24s ease-out; }
+  .formFoot .primary { transition: background-color .2s ease; }
+  .dialog[open]::backdrop { animation: shade .2s ease-out; }
   .dialog[open] { animation: panel-in .18s ease-out; }
+  @keyframes save { 50% { transform: scale(1.22); } }
+  @keyframes shade { from { background-color: transparent; } }
   @keyframes panel-in { from { opacity: .6; transform: translateX(.5rem); } }
 }

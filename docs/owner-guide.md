@@ -1,5 +1,11 @@
 # Managing the collection
 
+## Sign in to the owner workspace
+
+The public review site only shows the sample collection. Once the merchant service is connected, open `/admin` on the store domain. Enter your owner email and password, then the six-digit code from your authenticator. Never share a code. If you lose the phone, contact the person who set up your account for recovery.
+
+Save your work before leaving the desk. Access expires after 15 minutes and signing in again closes the previous session. Sign out on shared devices.
+
 ## Update stock from a phone
 
 Sign in at `/admin`. Search by name, choose **Update stock** and select a colour. Enter the total pieces on hand, including pieces held for checkout. Blank means the size is not offered. Zero means sold out. The held quantity is the minimum until those checkouts settle. Switch colours without saving between them. Choose **Save stock** once.

@@ -19,7 +19,7 @@
 .arrivals,.categories { padding: var(--space) var(--inset); }
 .arrivals { padding-top: clamp(2.6rem, 4vw, 5rem); }
 .loading { height: 40vw; }
-.heading { display: flex; align-items: center; justify-content: space-between; }
+.heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 .preview { margin-top: .6rem; color: #666359; font-size: .8rem; }
 .products,.categories { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.65rem clamp(.7rem,1.4vw,1.7rem); }
 .products { margin-top: 1.8rem; }
@@ -47,6 +47,7 @@
   .intro h1 { font-size: clamp(3rem,13vw,4.7rem); text-wrap: balance; }
   .intro a { margin-top: .5rem; }
   .heading a { gap: .6rem; }
+  .intro a { margin-right: 3rem; }
   .story,.partners { display: flex; flex-direction: column; align-items: stretch; }
   .partners > img { position: static !important; width: 100% !important; aspect-ratio: 1.65; height: auto !important; }
   .words { padding: 2.25rem var(--inset) 2.8rem; }
@@ -62,8 +63,9 @@
   @keyframes settle { from { transform: scale(1.04); } }
   @keyframes rise { from { opacity: 0; transform: translateY(15px); } }
   @media(hover:hover) {
-    .categories a:hover img { transform: scale(1.045); }
-    .page a:hover > span[aria-hidden] { transform: translateX(.25rem); }
+    .categories a:is(:hover, :focus-visible) img { transform: scale(1.045); }
+    .categories a:is(:hover, :focus-visible) span, .heading a:is(:hover, :focus-visible) span { transform: translate(.18rem, -.18rem); }
+    .intro a:is(:hover, :focus-visible) span, .words a:is(:hover, :focus-visible) span { transform: translateX(.25rem); }
   }
   @supports (animation-timeline: view()) {
     .detail img { animation: unfold linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }

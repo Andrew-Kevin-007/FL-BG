@@ -16,6 +16,11 @@
 # next.js
 /.next/
 /out/
+/cloudflare/out/
+/cloudflare/.cloudflare/
+/cloudflare/.releases/
+/cloudflare/node_modules/
+.cloudflare/
 
 # production
 /build

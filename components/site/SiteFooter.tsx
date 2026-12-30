@@ -8,38 +8,44 @@ import styles from "./footer.module.css";
 
 const brandLinks = [
   { label: "Our Story", href: "/our-story" },
-  { label: "Our Production", href: "/our-story#craft" },
-  { label: "Material & Care", href: "/journal#material-care" },
+  { label: "How we make clothes", href: "/our-story#craft" },
+  { label: "Fit and care", href: "/journal#material-care" },
   { label: "Partnerships", href: "/partnerships" },
   { label: "Journal", href: "/journal" },
-  { label: "Shop all", href: "/shop" },
+  { label: "Shop all", href: "/shop/all" },
 ];
 
 const careLinks = [
-  { label: "My account", href: "/account" },
+  ...(process.env.NEXT_PUBLIC_BLOSSOM_CATALOGUE_ONLY === "1" ? [] : [{ label: "My account", href: "/account" }]),
   { label: "Contact", href: "/contact" },
-  { label: "FAQ", href: "/shop/help" },
+  { label: "Help and FAQs", href: "/shop/help" },
   { label: "Shipping", href: "/shop/help/delivery-returns#shipping" },
   { label: "Returns", href: "/shop/help/delivery-returns#returns" },
-  { label: "Privacy Policy", href: "/shop/help/privacy" },
-  { label: "Terms & Conditions", href: "/shop/help/terms" },
+  { label: "Privacy policy", href: "/shop/help/privacy" },
+  { label: "Terms of use", href: "/shop/help/terms" },
 ];
 
 export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <section><Link aria-label="Blossom home" className={styles.brand} href="/"><BrandLogo /></Link><EmailSignup /></section>
+      <section>
+        <Link aria-label="Blossom home" className={styles.brand} href="/"><BrandLogo /></Link>
+        <p className={styles.origin}>Dindigul, Tamil Nadu · Since {BRAND.founded}</p>
+        <EmailSignup />
+      </section>
       <MarketDetails className={styles.locale} />
       <nav aria-label="Blossom" className={styles.links}>
+        <h2>Blossom</h2>
         {brandLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
         {BRAND.socials.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
       </nav>
       <nav aria-label="Customer care" className={styles.links}>
+        <h2>Customer care</h2>
         {careLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
       </nav>
       <div className={styles.credits}>
         <small>© <CurrentYear /> {BRAND.name}. All rights reserved.</small>
-        <small>Made by <a href="https://edith-plum.vercel.app" target="_blank" rel="noopener" className={styles.credit}>Edith Studio</a></small>
+        <small>Made by <a href="https://edith-plum.vercel.app" target="_blank" rel="noopener noreferrer" className={styles.credit}>Edith Studio</a></small>
       </div>
     </footer>
   );

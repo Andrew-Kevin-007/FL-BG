@@ -5,6 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:storefront": "node scripts/build-storefront.mjs",
+    "test:production": "node --test tests/production.test.mjs",
+    "check:storefront": "node scripts/check-storefront.mjs",
+    "test:storefront": "node --test tests/storefront.test.mjs",
     "start": "next start",
     "lint": "eslint",
     "check:launch": "node --env-file-if-exists=.env.local scripts/check-launch.mjs",

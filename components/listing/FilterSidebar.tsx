@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { useMarket } from "@/components/shop/MarketProvider";
 import { COLOURS, SIZES, type Product } from "@/lib/data/products";
-import { priceBounds } from "@/lib/listing/filtering";
+import { matchingProducts, priceBounds } from "@/lib/listing/filtering";
 import s from "./listing.module.css";
 
 export const FACETS = ["category", "colour", "size", "min", "max", "new", "stock", "discount"] as const;
@@ -19,31 +20,46 @@ function Checks({ name, title, values, selected }: { name: string; title: string
 }
 
 export default function FilterSidebar({ products, current, onApply }: {
-  products: Product[]; current: URLSearchParams; onApply: (data: FormData) => void;
+  products: Product[]; current: URLSearchParams; onApply: (next: URLSearchParams) => void;
 }) {
   const { money, market, colourLabel } = useMarket();
   const [min, max] = priceBounds(products);
   const categories = [...new Set(products.map((product) => product.category))];
+  const [draft, setDraft] = useState<URLSearchParams | null>(null);
+  const count = matchingProducts(products, draft ?? current).length;
+  function selection(data: FormData) {
+    const next = new URLSearchParams(current);
+    for (const name of FACETS) {
+      next.delete(name);
+      for (const value of data.getAll(name)) if (typeof value === "string" && value) next.append(name, value);
+    }
+    return next;
+  }
   return (
-    <form className={s.filterForm} onSubmit={(event) => {
+    <form className={s.filterForm} onReset={event => {
+      const minInput = event.currentTarget.elements.namedItem("min") as HTMLInputElement;
+      minInput.setCustomValidity("");
+      setDraft(null);
+    }} onSubmit={(event) => {
       event.preventDefault();
       const form = event.currentTarget;
       const data = new FormData(form);
       const minInput = form.elements.namedItem("min") as HTMLInputElement;
       const high = data.get("max");
       if (high && Number(data.get("min")) > Number(high)) {
-        minInput.setCustomValidity("Enter a minimum below the maximum.");
+        minInput.setCustomValidity("The minimum price cannot exceed the maximum.");
         minInput.reportValidity();
         return;
       }
-      onApply(data);
+      onApply(selection(data));
     }} onInput={(event) => {
       const minInput = event.currentTarget.elements.namedItem("min") as HTMLInputElement;
       minInput?.setCustomValidity("");
+      setDraft(selection(new FormData(event.currentTarget)));
     }}>
       <Checks name="category" title="Category" values={categories} selected={current.getAll("category")} />
       <Checks name="colour" title={colourLabel} values={COLOURS.filter((colour) => products.some((product) => product.colours.includes(colour)))} selected={current.getAll("colour")} />
-      <Checks name="size" title="Size" values={SIZES} selected={current.getAll("size")} />
+      <Checks name="size" title="Size" values={SIZES.filter(size => products.some(product => product.sizes.includes(size)))} selected={current.getAll("size")} />
       <fieldset className={s.checks}>
         <legend>Price in {market.currency}</legend>
         <div className={s.range}>
@@ -59,8 +75,12 @@ export default function FilterSidebar({ products, current, onApply }: {
           <label><input type="checkbox" name="discount" value="1" defaultChecked={Boolean(current.get("discount"))} />Reduced price</label>
         </div>
       </fieldset>
-      <div className={s.formFoot}><button className={s.primary} type="submit">Show selection</button>
-        <button type="button" onClick={() => onApply(new FormData())}>Clear filters</button></div>
+      <div className={s.formFoot}>
+        <button className={s.primary} type="submit"><span aria-live="polite">
+          {count ? `Show ${count} ${count === 1 ? "piece" : "pieces"}` : "Show results (0)"}
+        </span></button>
+        <button type="button" onClick={() => onApply(selection(new FormData()))}>Clear filters</button>
+      </div>
     </form>
   );
 }

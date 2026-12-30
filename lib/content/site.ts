@@ -1,5 +1,4 @@
-/** Site copy. Text in [brackets] waits on the uncle's real material; everything else is brand voice
- *  and can be edited freely. Pages read only from here, so content changes never touch layout. */
+/** Editorial copy. Bracketed entries stay hidden until the business approves them. */
 
 export interface Stat {
   value: string;
@@ -39,7 +38,12 @@ export interface Founder {
 
 export const HOME = {
   film: { caption: "Made to be worn.", cta: "Explore the collection", href: "/shop/all" },
-  story: { line: "The hands behind every seam.", cta: "Meet the makers", href: "/our-story" },
+  story: {
+    line: "Five machines in Dindigul.",
+    text: "We began with school uniforms in 2012. A request for house T-shirts led us to knitting. Today we make the shirts people choose for themselves, too.",
+    cta: "Our story",
+    href: "/our-story",
+  },
 };
 
 /* ---------- Partnerships ---------- */
@@ -47,9 +51,9 @@ export const HOME = {
 export const PARTNERS = {
   hero: {
     headline: "Made for the people who wear your name.",
-    lede: "A uniform belongs to everyone who wears it. We begin with their working day, then cut, fit and refine a piece around it.",
+    lede: "A school shirt, a house jersey, a coat for a hospital shift. Each begins with a conversation about the day ahead.",
   },
-  offeringsTitle: "Cloth for the days we share.",
+  offeringsTitle: "What we make together.",
   uniformCaption: "Uniform cloth and stitched garments.",
   offerings: [
     { slug: "education", title: "Schools and colleges", text: "Uniform cloth and stitched sets for everyday wear, Scout and NCC uniforms, and gowns for graduation day." },
@@ -57,21 +61,21 @@ export const PARTNERS = {
     { slug: "workwear", title: "Hospitals and workplaces", text: "Staff uniforms and overcoats made for a full shift." },
     { slug: "retail", title: "Retail partners", text: "Formal and casual shirts from the Blossom collection." },
   ] satisfies Offering[],
-  institutionsTitle: "What our partners teach us.",
+  institutionsTitle: "Lessons from the fitting room.",
   institutionalHistory: [
-    "Years of making for schools, hospitals and businesses have sharpened our sense of what a garment owes its wearer. It should allow someone to move freely and hold its shape through repeated wear. What we learn from each partner goes into the next piece we make.",
+    "A collar should sit easily through a full day of classes. A sleeve needs room to reach across a ward. A jersey has to move with the player. These are the things we look for at a fitting.",
     "Our school-uniform work has included Jesuit and Capuchin schools and colleges, Salesian schools, and schools run by diocesan and Servite communities.",
   ],
   processTitle: "The first piece sets the measure.",
-  processLead: "A sample gives everyone something real to judge. This is where we can question a proportion, refine a seam and agree on the piece the full order will follow.",
+  processLead: "We make a sample for the people who will wear it. Once the fit and cloth feel right, that first piece guides the rest of the order.",
   processCaptions: ["Cutting cloth for the first fitting.", "The finished seam, checked by hand."],
   steps: [
-    { title: "Read the brief", text: "We ask how the garment needs to move, what it will be worn for and when it must be ready." },
-    { title: "Refine the fit", text: "Try the sample in motion. We agree on any changes to the cloth, colour or fit before cutting the full order." },
-    { title: "Hold to what we agreed", text: "We check the finished garments against the approved sample and work to the delivery date we set together." },
+    { title: "Plan the order", text: "We ask how the garment needs to move, what it will be worn for and when it must be ready." },
+    { title: "Try the sample", text: "Try the sample in motion. We agree on any changes to the cloth, colour or fit before cutting the full order." },
+    { title: "Check the finished pieces", text: "We check the finished garments against the approved sample and work to the delivery date we set together." },
   ] satisfies Step[],
-  enquiryTitle: "There’s more we could make together.",
-  enquiryText: "Tell us who you’re dressing and what you’d like to improve about the clothes they wear today.",
+  enquiryTitle: "Plan a first fitting.",
+  enquiryText: "Start with the garment, the number of people who will wear it and your delivery date. A note about what you’d change in the current uniform helps us plan the sample.",
   family: {
     headline: "Families order online. No queues.",
     text: "Every partner gets its own page in the Blossom store. Families pick the partner, pick the size, and we deliver to their door.",
@@ -102,16 +106,16 @@ export const TESTIMONIALS: Testimonial[] = [
 /* ---------- About ---------- */
 
 export const ABOUT = {
-  intro: "Blossom began in a small Dindigul workshop, where V. X. Samuel Selva Rajan started making uniforms in 2012. Today the cloth leaving our workrooms takes many shapes. It becomes workwear for a long shift, a kit for the playing field or a shirt for everyday wear.",
+  intro: "In 2012, V. X. Samuel Selva Rajan opened a workshop in Dindigul with five industrial sewing machines. The first pieces to leave it were uniforms. Today we also dress teams on the field, people at work and anyone looking for a good everyday shirt.",
   founders: [
     { name: "V. X. Samuel Selva Rajan", role: "Founder and proprietor", bio: "In 2012, V. X. Samuel Selva Rajan founded Blossom in Dindigul with five industrial sewing machines. Our early work was in uniforms. Orders from schools and colleges helped us grow, and making house T-shirts and track pants took us into knitting." },
   ] satisfies Founder[],
   work: {
     lead: "We think of cloth in motion.",
-    text: "A sleeve has to follow an arm as it reaches. A collar has to sit comfortably through a long day. We make a sample for each institutional order so the people who will wear it can feel how it fits before we cut the rest.",
+    text: "Reach for the top shelf. Sit down. Roll up a sleeve. On a school or workwear order, the people who will wear the finished garment try it first. That’s when we adjust a cuff or give a shoulder a little more room.",
   },
   people: {
-    text: "The women in our workrooms turn a fitted sample into clothes people wear day after day. At Blossom’s free tailoring school, women learn to sew a garment and look closely at the piece they’ve made.",
+    text: "In our workrooms, women turn a fitted sample into clothes for a whole school or team. At Blossom’s free tailoring school, women learn to sew a garment and inspect their own work.",
   },
   label: {
     text: "We want a shirt made in Tamil Nadu to feel at home anywhere. As we work to bring Blossom beyond India, we want that growth to give more people here a chance to learn the trade.",
@@ -134,6 +138,6 @@ export const ABOUT = {
 /* ---------- Contact ---------- */
 
 export const CONTACT = {
-  headline: "Write to Blossom.",
+  headline: "Talk to Blossom.",
   lede: "Tell us about a piece you have in mind, a wardrobe for your team, or an order already on its way.",
 };

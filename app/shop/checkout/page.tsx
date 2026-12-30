@@ -22,7 +22,7 @@ export default function CheckoutPage() {
   return (
     <main id="mainContent" tabIndex={-1} className={styles.page}>
       <h1>Checkout</h1>
-      <Suspense fallback={<p>Opening your bag…</p>}>
+      <Suspense fallback={<p>Opening your cart…</p>}>
         <Bag />
       </Suspense>
     </main>

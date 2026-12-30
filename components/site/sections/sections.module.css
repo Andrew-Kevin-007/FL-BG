@@ -120,7 +120,19 @@ a:hover > .arrowLink::after,.arrowLink:hover::after{transform:translateX(4px);}
 .contactList li{display:flex;justify-content:space-between;gap:1rem;padding:1.125rem 0;border-bottom:1px solid var(--line);}
 .contactList li > span:first-child{color:var(--ink-muted);}
 .contactList a,.contactValue{color:var(--ink);text-decoration:none;font:500 1rem/1.5 var(--font-medium);text-align:right;}
-.contactList a:hover{text-decoration:underline;}
+.contactList a { min-width: 0; overflow-wrap: anywhere; }
+.contactList a:hover { text-decoration: underline; }
+.book .headline { font-size: clamp(2.75rem, 5.5vw, 5.5rem); line-height: 1.05; text-wrap: balance; }
+.book .heroLede { font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.65; margin: 1.5rem 0; }
+.book .eyebrow { font-size: .875rem; }
+.helpLinks { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+.helpLinks a, .booking a { align-items: center; min-height: 44px; display: inline-flex; text-underline-offset: .3em; font-size: .875rem; }
+.booking { scroll-margin-top: 6rem; }
+.book :where(button, a, input, textarea):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .helpLinks a { transition: text-underline-offset .2s ease; }
+  .helpLinks a:hover { text-underline-offset: .48em; }
+}
 .profileLink{margin-top:2rem;}
 .calendar{display:block;width:100%;height:700px;border:0;background:var(--surface);}
 .cloth { aspect-ratio: 5/4; background: url("/campaign/cut.webp") center/cover; }

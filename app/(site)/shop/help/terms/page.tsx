@@ -1,8 +1,10 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CareArticle from "@/components/help/CareArticle";
 import { consumerAct } from "@/lib/customerCare";
 
-export const metadata = { title: "Terms of use", alternates: { canonical: "/shop/help/terms" } };
+export const metadata = pageMetadata("/shop/help/terms", "Terms of use",
+  "Read the terms for browsing Blossom’s collection, placing an order and contacting the seller.", "/campaign/cloth.webp");
 
 export default function Terms() {
   return (

@@ -3,18 +3,15 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import Listing from "@/components/listing/Listing";
 import { catalogConfigured, getCatalogProducts } from "@/lib/commerce/catalog";
-import { publicOrigin } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import s from "@/components/listing/listing.module.css";
 
-export const metadata: Metadata = {
-  title: "The clothing collection",
-  description: "Browse Blossom shirts, sportswear and workwear. Explore colours, compare sizes and save the pieces you return to.",
-  alternates: publicOrigin ? { canonical: "/shop/all" } : undefined,
-  robots: { index: Boolean(publicOrigin && catalogConfigured()), follow: true },
-};
+export const metadata: Metadata = pageMetadata("/shop/all", "The clothing collection",
+  "Browse Blossom shirts, sportswear and workwear. Compare sizes, explore colours and save your favourites.",
+  "/campaign/shirts.webp", catalogConfigured());
 
 async function Collection() {
-  await connection();
+  if (catalogConfigured()) await connection();
   return <Listing products={await getCatalogProducts()} />;
 }
 

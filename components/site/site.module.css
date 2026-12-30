@@ -29,9 +29,10 @@
 }
 
 .utilities { justify-content: flex-end; gap: .25rem; }
-.utilities button { min-width: 44px; justify-content: center; }
+.utilities button { position: relative; min-width: 44px; justify-content: center; }
 .account { margin-right: 1rem; }
-.count { margin-left: .2rem; font-size: .8rem; }
+.count { position: absolute; top: 1px; left: calc(50% + 8px); font-size: .72rem; line-height: 1; }
+.savedCount { margin-left: .5rem; color: #676459; }
 .saved { text-align: left; }
 .utilities > button:last-child { min-width: 44px; justify-content: center; }
 .wordmark { display: block; width: 115px; }
@@ -58,8 +59,29 @@
 }
 
 .bar :is(a, button):hover { color: #636363; }
-.bar :is(a, button, input):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.mobileMenu { display: none; }
+.bar :is(a, button, input, select):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.mobileMenu { display: none; min-width: 44px; }
+.primary > a, .account { position: relative; }
+.primary > a::after, .account::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 7px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.bar :is(.primary > a, .account):is([aria-current], :focus-visible)::after { transform: scaleX(1); }
+.bar .utilities button[aria-expanded=true] { color: #635d51; }
+@media (hover:hover) {
+  .bar :is(.primary > a, .account):hover::after { transform: scaleX(1); }
+  .utilities button:hover svg { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .primary > a::after, .account::after, .utilities button svg { transition: transform .25s cubic-bezier(.22,.61,.36,1); }
+  .utilities button:active svg { transform: scale(.9); }
+  .count { animation: reveal .24s ease-out; }
+}
 .skip { position: absolute; left: 1rem; top: 0; transform: translateY(-150%); background: white; padding: .5rem; color: #111; z-index: 2; }
 .skip:focus { transform: translateY(0); }
 
@@ -88,7 +110,11 @@
   font-size: 21px;
   line-height: 1;
 }
-.left > :is(a, button) { display: flex; align-items: center; min-height: 44px; text-align: left; }
+.left > a, .secondary > :is(a, button) { display: flex; align-items: center; min-height: 44px; text-align: left; }
+.left > a { font: 400 1.7rem/1.2 var(--font-display); letter-spacing: -.025em; padding-block: .18rem; }
+.left > a[aria-current], .secondary a[aria-current] { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; border-top: 1px solid #dedbd5; margin-top: 1rem; padding-top: .6rem; }
+.secondary button { justify-self: start; }
 
 @keyframes reveal {
   from { opacity: 0; transform: translateY(-3px); }
@@ -101,7 +127,7 @@
   .mobileMenu { display: inline-flex; justify-self: start; }
   .primary, .utilities .account, .utilities button[aria-label="Wishlist"] { display: none; }
   .utilities { gap: 0; }
-  .utilities button, .utilities > button:last-child { min-width: 38px; }
+  .utilities button, .utilities > button:last-child { min-width: 44px; }
   .panel { width: 100%; border-inline: 0; }
 }
 

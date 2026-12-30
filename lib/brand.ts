@@ -1,4 +1,4 @@
-/** Brand settings used across both front doors. Replace the placeholders once the uncle confirms them. */
+/** Public business information shared by the story and shopping pages. */
 export interface Brand {
   name: string;
   tagline: string;
@@ -10,7 +10,7 @@ export interface Brand {
   whatsapp: string;
   email: string;
   address: string;
-  /** Calendly scheduling link. Empty = show the placeholder booking panel. */
+  /** Calendly scheduling link. Omit until online meetings are available. */
   calendlyUrl: string;
   /** Company profile PDF in /public. Empty = button hidden. */
   profilePdf: string;
@@ -22,7 +22,7 @@ export const BRAND: Brand = {
   name: "Blossom",
   tagline: "Clothing made to be lived in.",
   description:
-    "Shirts, sportswear and workwear by Blossom, made to be worn. Browse the collection, find your fit and shop with confidence.",
+    "Blossom makes shirts, sportswear and workwear in Dindigul, Tamil Nadu. Explore the collection and our work with schools, teams and businesses.",
   founded: "2012",
   city: "Dindigul",
   region: "Tamil Nadu",
@@ -42,7 +42,7 @@ export interface NavLink {
 
 /** Main navigation: real pages only (they become search-result sitelinks). */
 export const SITE_NAV: NavLink[] = [
-  { label: "Shop", href: "/shop" },
+  { label: "Shop", href: "/shop/all" },
   { label: "Partnerships", href: "/partnerships" },
   { label: "Our Story", href: "/our-story" },
   { label: "Contact", href: "/contact" },

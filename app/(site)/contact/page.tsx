@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import BookMeeting from "@/components/site/sections/BookMeeting";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Blossom about a garment, a retail order or a uniform partnership. Find meeting and customer care details.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata("/contact", "Contact and enquiries",
+  "Find help with garment measurements, delivery, returns and uniform enquiries from Blossom in Dindigul.", "/campaign/cloth.webp");
 
 export default function ContactPage() {
   return (

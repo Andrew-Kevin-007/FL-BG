@@ -62,7 +62,7 @@
 .institutions {
   padding-block: var(--section-space);
   border-top: 1px solid var(--rule);
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 5rem;
 }
 
 .split {
@@ -188,15 +188,17 @@
 
 .processPhotos .figure:last-child .frame {
   aspect-ratio: 4 / 3;
-  background: #efede8;
+  background-color: #efede8;
 }
 
 .enquiry {
   padding: clamp(3rem, 7vw, 6rem) var(--inset);
-  background: #f3f1ed url("/campaign/uniforms.webp") center/cover;
-  scroll-margin-top: 4.5rem;
+  color: #f9f7ef;
+  background: #262a23;
+  scroll-margin-top: 5rem;
 }
 
+.enquiry .link { text-decoration-color: currentColor; }
 .enquiryLinks {
   display: flex;
   align-items: center;
@@ -223,8 +225,10 @@
   text-underline-offset: .35em;
 }
 
-.link:hover {
-  text-decoration-color: currentColor;
+.link:hover { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .link { transition: text-decoration-color .18s ease, text-underline-offset .18s ease; }
+  .link:hover { text-underline-offset: .48em; }
 }
 
 .link:focus-visible {
@@ -262,7 +266,8 @@
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
+  .opening .enquiryLinks { column-gap: 1rem; }
   .offering {
     grid-template-columns: 1fr;
   }

@@ -1,7 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CareArticle from "@/components/help/CareArticle";
 
-export const metadata = { title: "Privacy policy", alternates: { canonical: "/shop/help/privacy" } };
+export const metadata = pageMetadata("/shop/help/privacy", "Privacy policy",
+  "Read how Blossom handles account details, orders, browser storage and customer enquiries.", "/campaign/cloth.webp");
 
 export default function Privacy() {
   return (

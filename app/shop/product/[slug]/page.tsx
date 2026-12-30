@@ -6,11 +6,10 @@ import ProductCard from "@/components/listing/ProductCard";
 import ProductDetail from "@/components/product/ProductDetail";
 import EmailSignup from "@/components/shop/EmailSignup";
 import s from "@/components/product/product.module.css";
-import { BRAND } from "@/lib/brand";
 import { catalogConfigured, getCatalogProduct, getRelatedProducts } from "@/lib/commerce/catalog";
 import { PRODUCTS } from "@/lib/data/products";
 import { signupOptions } from "@/lib/email/subscriptions";
-import { publicOrigin } from "@/lib/seo";
+import { pageMetadata, publicOrigin } from "@/lib/seo";
 
 type Params = Promise<{ slug: string }>;
 const readProduct = cache(getCatalogProduct);
@@ -22,14 +21,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const product = await readProduct((await params).slug);
   if (!product) return { title: "Piece unavailable", robots: { index: false, follow: true } };
-  const canonical = `/shop/product/${product.slug}`;
-  return {
-    title: product.name, description: product.subtitle,
-    robots: { index: Boolean(publicOrigin && !product.preview), follow: true },
-    alternates: publicOrigin ? { canonical } : undefined,
-    // openGraph replaces the root object wholesale, so repeat the site-wide fields.
-    openGraph: { type: "website", siteName: BRAND.name, locale: "en_IN", title: product.name, description: product.subtitle, url: publicOrigin ? canonical : undefined },
-  };
+  return pageMetadata("/shop/product/" + product.slug, product.name, product.subtitle,
+    product.photos?.[0]?.src, !product.preview);
 }
 
 export default async function ProductPage({ params }: { params: Params }) {
@@ -45,9 +38,10 @@ export default async function ProductPage({ params }: { params: Params }) {
       { "@type": "Product", "@id": publicOrigin + path + "#product", url: publicOrigin + path, name: product.name,
         image: product.photos?.map(photo => publicOrigin + photo.src),
         description: product.subtitle, category: product.category, brand: { "@type": "Brand", name: "Blossom" },
-        color: product.colours, size: product.sizes,
+        sku: product.slug, material: product.fabric || undefined, color: product.colours, size: product.sizes,
         // Checkout prices in INR only (see README), so the offer is always INR.
         offers: { "@type": "Offer", url: publicOrigin + path, priceCurrency: "INR", price: product.price,
+          seller: { "@id": publicOrigin + "/#organization" },
           availability: !product.availableVariants || product.availableVariants.length
             ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" } },
       { "@type": "BreadcrumbList", itemListElement: [

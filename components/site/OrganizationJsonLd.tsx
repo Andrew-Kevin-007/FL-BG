@@ -18,7 +18,8 @@ export default function OrganizationJsonLd() {
         foundingDate: BRAND.founded,
         telephone: BRAND.phone || undefined,
         email: BRAND.email || undefined,
-        sameAs: BRAND.socials.map((s) => s.href),
+        sameAs: BRAND.socials.length ? BRAND.socials.map(s => s.href) : undefined,
+        foundingLocation: { "@type": "Place", name: BRAND.city + ", " + BRAND.region },
       },
       {
         "@type": "WebSite",

@@ -1,0 +1,12 @@
+{
+  "name": "blossom-storefront",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node ../scripts/deploy-storefront.mjs --dry-run",
+    "deploy": "node ../scripts/deploy-storefront.mjs --publish"
+  },
+  "devDependencies": {
+    "cf": "1.1.0"
+  }
+}

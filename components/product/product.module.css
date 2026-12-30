@@ -13,7 +13,8 @@
 .shot { width: 100%; aspect-ratio: 4/5; cursor: zoom-in; touch-action: pan-y pinch-zoom; }
 .zoomIcon { position: absolute; right: 1rem; bottom: 1rem; color: #25231f; background: white; width: 44px; font: 26px/44px var(--font-text); }
 .thumbs { display: flex; gap: .6rem; margin-top: .75rem; overflow: auto; }
-.thumbs button { width: 56px; aspect-ratio: 4/5; }
+.thumbs button { flex: 0 0 56px; aspect-ratio: 4/5; }
+.thumbs button:focus-visible { outline-offset: -3px; }
 .thumbs button[aria-pressed=true] { border-bottom: 2px solid #23211c; }
 .zoom { max-width: none; max-height: none; width: 100vw; height: 100dvh; margin: 0; padding: 0; border: none; }
 .zoom { overflow: hidden; background: #f7f5f0; }
@@ -36,6 +37,9 @@
 .preview { margin-bottom: .4rem; }
 .picker { display: grid; gap: 1rem; padding-top: .9rem; color: #292621; font: 400 .875rem/1.5 "Blossom Nav", Arial, sans-serif; }
 .picker fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.fit { margin: .25rem 0 .6rem; }
+.fit summary { cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+.fit p { white-space: pre-line; overflow-wrap: anywhere; margin: .75rem 0; }
 .picker legend { padding: 0; }
 .picker legend span { padding-left: .7rem; color: #686158; font-size: .8125rem; }
 .swatches, .sizes { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
@@ -46,7 +50,8 @@
 .sizes label > span { display: grid; place-items: center; width: 100%; height: 100%; min-width: 44px; padding: 0 .4rem; border: 1px solid #d3cfc7; }
 .sizes input:checked + span { background: #282520; border-color: #282520; color: white; }
 .sizes input:disabled { cursor: not-allowed; }
-.sizes input:disabled + span { color: #89847c; text-decoration: line-through; border-style: dashed; }
+.sizes input:disabled + span { color: #706b62; text-decoration: line-through; border-style: dashed; }
+.sizes label:has(input:enabled):hover > span { border-color: #6f695f; }
 .picker label:has(input:focus-visible), .page :focus-visible { outline: 2px solid #494439; outline-offset: 2px; }
 .picker button.add { display: block; width: 100%; min-height: 48px; margin-top: .35rem; padding: .4rem 1rem; border: 1px solid #292621; background: #292621; color: #fff; cursor: pointer; font: inherit; }
 .picker button.add:disabled { cursor: default; color: #676057; background: #efede8; border-color: #d3cfc7; }
@@ -60,7 +65,7 @@
 .details summary { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; list-style: none; cursor: pointer; }
 .details summary::-webkit-details-marker { display: none; }
 .details summary::after { content: "+"; }
-.details details[open] summary::after { content: "−"; }
+.details details[open] summary::after { transform: rotate(45deg); }
 .details p { margin: 0 0 1rem; color: #514d45; }
 .related { margin-top: clamp(3.5rem, 8vw, 8rem); }
 .relatedHeader { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; border-top: 1px solid #dbd7d0; padding: clamp(1.75rem, 4vw, 4rem) 0 1.5rem; }
@@ -73,5 +78,9 @@
   .relatedGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .picker button.add, .sizes label > span { transition: background-color .15s ease, color .15s ease; }
+  .picker button.add, .sizes label > span { transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease; }
+  .picker button.add:enabled:active { transform: scale(.99); }
+  .details summary::after, .swatch { transition: transform .2s ease; }
+  .swatches input:checked + .swatch { transform: scale(1.06); }
+  .details details[open] p, .fit[open] p { animation: focusIn .2s ease; }
 }

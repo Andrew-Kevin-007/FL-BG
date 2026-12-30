@@ -6,16 +6,19 @@ import ContactForm from "@/components/help/ContactForm";
 import Link from "next/link";
 import s from "./sections.module.css";
 
-/** Contact page body: direct contact details beside the Calendly scheduler.
- *  Shows a placeholder panel until the Calendly link is set in lib/brand.ts. */
 export default function BookMeeting() {
   const calendlySrc = getBookingUrl();
+  const mailbox = enquiryMailbox();
+  const care = process.env.BLOSSOM_CARE_EMAIL?.trim();
+  const email = care && /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(care) ? care : partnershipEmail;
   const contacts = [
     ...(BRAND.phone ? [{ label: "Phone", value: BRAND.phone, href: `tel:${BRAND.phone.replace(/\s/g, "")}` }] : []),
     ...(/^\d{7,15}$/.test(BRAND.whatsapp) ? [{ label: "WhatsApp", value: "Message us", href: `https://wa.me/${BRAND.whatsapp}` }] : []),
-    ...(partnershipEmail ? [{ label: "Email", value: partnershipEmail, href: `mailto:${partnershipEmail}` }] : []),
+    ...(email ? [{ label: "Email", value: email, href: `mailto:${email}` }] : []),
     ...(BRAND.address ? [{ label: "Visit", value: BRAND.address, href: `https://maps.google.com/?q=${encodeURIComponent(BRAND.address)}` }] : []),
   ];
+
+  const available = Boolean(mailbox || calendlySrc || BRAND.phone || email || /^\d{7,15}$/.test(BRAND.whatsapp));
 
   return (
     <section className={`${s.wrap} ${s.pageHero}`} aria-labelledby="page-heading">
@@ -23,10 +26,10 @@ export default function BookMeeting() {
         <div>
           <p className={s.eyebrow}>Contact</p>
           <h1 id="page-heading" className={s.headline}>
-            {CONTACT.headline}
+            {available ? CONTACT.headline : "How can we help?"}
           </h1>
-          <p className={s.heroLede}>{CONTACT.lede}</p>
-          <ul className={s.contactList}>
+          <p className={s.heroLede}>{available ? CONTACT.lede : "For an existing order, use the contact details on your invoice and include the order reference. Online enquiries are closed during this preview."}</p>
+          {contacts.length > 0 && <ul className={s.contactList}>
             {contacts.map((c) => (
               <li key={c.label}>
                 <span>{c.label}</span>
@@ -35,8 +38,13 @@ export default function BookMeeting() {
                 </a>
               </li>
             ))}
-          </ul>
-          {enquiryMailbox() ? <ContactForm /> : <Link className={s.profileLink} href="/shop/help">Visit customer care</Link>}
+          </ul>}
+          {mailbox && <ContactForm />}
+          <nav className={s.helpLinks} aria-label="Customer care">
+            <Link href="/journal#material-care">Measuring a shirt</Link>
+            <Link href="/shop/help/delivery-returns">Delivery and returns</Link>
+            <Link href="/shop/help">Help and FAQs</Link>
+          </nav>
           {BRAND.profilePdf && (
             <p className={s.profileLink}>
               <a href={BRAND.profilePdf} className={`${s.pill} ${s.pillGhost}`} download>
@@ -46,9 +54,12 @@ export default function BookMeeting() {
           )}
         </div>
 
-        <div id="book">
+        <div id="book" className={s.booking}>
           {calendlySrc ? (
-            <iframe className={s.calendar} src={calendlySrc.href} title={`Book a meeting with ${BRAND.name}`} loading="lazy" />
+            <>
+              <iframe className={s.calendar} src={calendlySrc.href} title={`Book a meeting with ${BRAND.name}`} loading="lazy" referrerPolicy="no-referrer" />
+              <a href={calendlySrc.href}>Open the meeting calendar</a>
+            </>
           ) : (
             <div className={s.cloth} aria-hidden="true" />
           )}
