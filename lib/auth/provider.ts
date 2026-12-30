@@ -1,4 +1,4 @@
-import { SecurityError, unavailable } from "./security";
+import { httpsOrigin, SecurityError, unavailable } from "./security";
 
 export type ProviderUser = {
   id: string;
@@ -12,15 +12,23 @@ export type ProviderUser = {
 export type ProviderGrant = { access_token: string; expires_in: number; user?: ProviderUser };
 
 export function identityConfigured() {
-  return Boolean(process.env.BLOSSOM_AUTH_URL && process.env.BLOSSOM_AUTH_PUBLISHABLE_KEY &&
-    process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN &&
+  return Boolean(httpsOrigin(process.env.BLOSSOM_AUTH_URL) && process.env.BLOSSOM_AUTH_PUBLISHABLE_KEY?.trim() &&
+    httpsOrigin(process.env.UPSTASH_REDIS_REST_URL) && process.env.UPSTASH_REDIS_REST_TOKEN?.trim() &&
     /^[a-f0-9]{64}$/i.test(process.env.BLOSSOM_SESSION_KEY ?? ""));
 }
 
+export function practiceEnabled() {
+  return process.env.NODE_ENV === "development" && process.env.BLOSSOM_OWNER_PRACTICE === "1" &&
+    !process.env.DATABASE_URL && !process.env.BLOSSOM_AUTH_URL && !process.env.BLOSSOM_AUTH_PUBLISHABLE_KEY &&
+    !process.env.BLOSSOM_OWNER_USER_ID && !process.env.BLOSSOM_SESSION_KEY && !process.env.UPSTASH_REDIS_REST_URL &&
+    !process.env.UPSTASH_REDIS_REST_TOKEN && !process.env.RAZORPAY_KEY_ID && !process.env.RAZORPAY_KEY_SECRET &&
+    !process.env.RAZORPAY_WEBHOOK_SECRET;
+}
+
 export async function authCall<T>(path: string, method: "GET" | "POST" | "PUT", data?: object, bearer?: string): Promise<T> {
-  const endpoint = process.env.BLOSSOM_AUTH_URL?.trim();
+  const endpoint = httpsOrigin(process.env.BLOSSOM_AUTH_URL?.trim());
   const key = process.env.BLOSSOM_AUTH_PUBLISHABLE_KEY?.trim();
-  if (!endpoint || !key || new URL(endpoint).protocol !== "https:") throw unavailable();
+  if (!endpoint || !key) throw unavailable();
   try {
     const response = await fetch(new URL(`/auth/v1/${path}`, endpoint), {
       method, headers: { apikey: key, ...(bearer && { Authorization: `Bearer ${bearer}` }), "Content-Type": "application/json" },
@@ -44,6 +52,13 @@ export async function authCall<T>(path: string, method: "GET" | "POST" | "PUT", 
 }
 
 export function isOwnerUser(user: ProviderUser) {
-  return Boolean(user.email_confirmed_at && process.env.BLOSSOM_OWNER_USER_ID &&
+  return Boolean(user.email && user.email_confirmed_at && process.env.BLOSSOM_OWNER_USER_ID &&
     user.id === process.env.BLOSSOM_OWNER_USER_ID && user.app_metadata?.blossom_role === "owner");
+}
+
+export function ownerFactor(user: ProviderUser, enrolledId?: string) {
+  if (!isOwnerUser(user) || !Array.isArray(user.factors)) return;
+  return user.factors.find(factor => typeof factor.id === "string" && !!factor.id &&
+    factor.factor_type === "totp" && factor.status === "verified" &&
+    (enrolledId === undefined || factor.id === enrolledId))?.id;
 }

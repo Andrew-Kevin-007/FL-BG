@@ -21,14 +21,27 @@ export function securityResponse(error: unknown) {
   return Response.json({ error: problem.message }, { status: problem.status, headers });
 }
 
+export function httpsOrigin(value?: string) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash || url.pathname !== "/") return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
 export function checkMutationOrigin(request: Request) {
   const origin = request.headers.get("origin");
   const configured = process.env.BLOSSOM_APP_ORIGIN?.trim() || process.env.BLOSSOM_PUBLIC_URL?.trim();
   const target = new URL(request.url);
   const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(target.hostname);
-  const expected = configured ? new URL(configured).origin : loopback ? target.origin : undefined;
+  const local = process.env.NODE_ENV !== "production" && loopback && (!configured || target.origin === configured);
+  const expected = local ? target.origin : httpsOrigin(configured);
   if (!expected) throw unavailable();
-  if (origin !== expected || request.headers.get("sec-fetch-site") === "cross-site") {
+  const site = request.headers.get("sec-fetch-site");
+  if (origin !== expected || (site !== null && site !== "same-origin")) {
     throw new SecurityError(403, "Please submit this request from the Blossom site.");
   }
 }
@@ -64,9 +77,9 @@ export async function readJson(request: Request, maxBytes = 8192): Promise<Recor
 }
 
 function redisConfig() {
-  const endpoint = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const endpoint = httpsOrigin(process.env.UPSTASH_REDIS_REST_URL?.trim());
   const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
-  if (!endpoint || !token || new URL(endpoint).protocol !== "https:") throw unavailable();
+  if (!endpoint || !token) throw unavailable();
   return { endpoint, token };
 }
 

@@ -1,5 +1,5 @@
-import { authCall, identityConfigured, isOwnerUser, type ProviderGrant, type ProviderUser } from "@/lib/auth/provider";
-import { currentSession, endSession, startSession } from "@/lib/auth/session";
+import { authCall, identityConfigured, ownerFactor, type ProviderGrant, type ProviderUser } from "@/lib/auth/provider";
+import { currentSession, endSession, requireOwner, startSession } from "@/lib/auth/session";
 import { checkMutationOrigin, clientNetwork, limitRequest, privateHeaders, readJson, SecurityError, securityResponse, unavailable } from "@/lib/auth/security";
 
 const actions = new Set(["code", "register", "verify", "owner-login", "owner-verify", "profile", "logout"]);
@@ -19,6 +19,15 @@ function verificationCode(value: unknown, totp = false) {
   return value;
 }
 
+export async function GET(request: Request, context: { params: Promise<{ action: string }> }) {
+  try {
+    if ((await context.params).action !== "owner-status") throw new SecurityError(404, "This action could not be found.");
+    const owner = await requireOwner();
+    await limitRequest(request, "owner-status", 30, 60, owner.id);
+    return ok();
+  } catch (error) { return securityResponse(error); }
+}
+
 export async function POST(request: Request, context: { params: Promise<{ action: string }> }) {
   try {
     checkMutationOrigin(request);
@@ -28,7 +37,7 @@ export async function POST(request: Request, context: { params: Promise<{ action
       await endSession();
       return ok();
     }
-    if (!identityConfigured()) throw unavailable();
+    if (!identityConfigured() || (action.startsWith("owner-") && !process.env.BLOSSOM_OWNER_USER_ID?.trim())) throw unavailable();
     await limitRequest(request, `auth:${action}:network`, 18, 600);
     const data = await readJson(request);
     if (action === "code" || action === "register" || action === "verify" || action === "owner-login") {
@@ -53,26 +62,27 @@ export async function POST(request: Request, context: { params: Promise<{ action
       }
       const grant = await authCall<ProviderGrant>("token?grant_type=password", "POST", { email, password: data.password });
       // Same failure as a wrong password, so this step never confirms that a password was correct.
-      if (!grant.user || !isOwnerUser(grant.user) ||
-        !grant.user.factors?.some(factor => factor.factor_type === "totp" && factor.status === "verified")) {
+      const factorId = grant.user && ownerFactor(grant.user);
+      if (!factorId) {
         throw new SecurityError(401, "We could not verify those details. Please try again.");
       }
-      await startSession(grant, "owner-password");
+      await startSession(grant, "owner-password", factorId);
       return ok({ next: "authenticator" });
     }
-    const session = await currentSession();
+    const session = await currentSession(action === "owner-verify");
     if (!session) throw new SecurityError(401, "Please sign in to continue.");
     if (action === "owner-verify") {
-      const factor = session.user.factors?.find(f => f.factor_type === "totp" && f.status === "verified");
-      if (session.method !== "owner-password" || !isOwnerUser(session.user) || !factor) {
+      if (session.method !== "owner-password" || !session.factorId) {
         throw new SecurityError(403, "Please sign in with the owner account.");
       }
       await limitRequest(request, "auth:owner-factor", 5, 600, session.identity.id);
       const code = verificationCode(data.code, true);
-      const path = `factors/${encodeURIComponent(factor.id)}`;
+      const path = `factors/${encodeURIComponent(session.factorId)}`;
       const challenge = await authCall<{ id: string }>(`${path}/challenge`, "POST", {}, session.token);
+      if (typeof challenge?.id !== "string" || !challenge.id) throw unavailable();
       const grant = await authCall<ProviderGrant>(`${path}/verify`, "POST", { challenge_id: challenge.id, code }, session.token);
-      await startSession(grant, "owner-mfa");
+      if (session.expiresAt <= Date.now()) throw new SecurityError(401, "Please sign in again.");
+      await startSession(grant, "owner-mfa", session.factorId);
       return ok();
     }
     const name = typeof data.name === "string" ? data.name.trim() : "";
