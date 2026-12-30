@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check:launch": "node --env-file-if-exists=.env.local scripts/check-launch.mjs",
+    "test:launch": "node --test tests/launch.test.mjs",
     "test:identity": "node --test tests/identity.test.mjs",
     "test:commerce": "tsx --test tests/commerce.test.ts"
   },

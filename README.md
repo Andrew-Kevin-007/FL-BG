@@ -30,6 +30,12 @@ The footer uses Brevo double opt-in. Set `BREVO_API_KEY`, `BREVO_DOI_TEMPLATE_ID
 
 For contact enquiries set `BREVO_SENDER_EMAIL` to a verified sender and `BLOSSOM_CARE_EMAIL` to the receiving mailbox. The partnership address is a fallback. Configure `BLOSSOM_PARTNERSHIP_EMAIL` and `BLOSSOM_CALENDLY_URL` to enable the direct partnership channels. Owner inventory reminders use the separate scheduler and recipients in the account guide.
 
+## Before going live
+
+Run `npm run check:launch` with Node 24 in the target environment. It checks production settings in the current process and optional `.env.local` and prints field names only. A local preview, test payment key or missing live settings should return a non-zero exit code. Keep real credentials in the deployment secret store.
+
+The check makes no network requests. Separately verify the database migrations, owner MFA, mail delivery, background jobs, signed test payments and order fulfilment. Confirm the client's prices, delivery terms and contact details before opening checkout.
+
 ## Verify
 
-Run `npm run lint`, `npm run build`, `npm run test:commerce` and `npm run test:identity`. The commerce tests use an isolated PostgreSQL-compatible test instance. Neither suite sends email or charges a card.
+Run `npm run lint`, `npm run build`, `npm run test:commerce`, `npm run test:identity` and `npm run test:launch`. The commerce tests use an isolated PostgreSQL-compatible test instance. No suite sends email or charges a card.

@@ -341,6 +341,8 @@ test("migration upgrades the previous schema and is idempotent", async () => {
   const schema = await readFile("docs/commerce/schema.sql", "utf8");
   await db.exec(
     schema
+      .replace(/ALTER TABLE blossom_store\.products[\s\S]*?(?=CREATE VIEW blossom_store\.prices)/, "")
+      .replace(/ALTER TABLE blossom_store\.orders[\s\S]*?(?=CREATE INDEX pending_expiry)/, "")
       .replace(", contact_email text NOT NULL, contact_phone text NOT NULL", "")
       .replace(/CREATE INDEX pending_(email|phone|customer).*\n/g, ""),
   );
@@ -360,6 +362,10 @@ test("migration upgrades the previous schema and is idempotent", async () => {
   const fulfilment = await readFile("docs/commerce/migration-fulfilment.sql", "utf8");
   await db.exec(fulfilment);
   await db.exec(fulfilment);
+  const migrated = await db.query("SELECT fulfilment FROM blossom_store.orders");
+  assert.deepEqual(migrated.rows, [{ fulfilment: "processing" }]);
+  await db.exec("INSERT INTO blossom_store.products (slug,name,subtitle,category,is_new,active,draft,threshold) VALUES ('new','New','','Shirts',false,false,true,3)");
+  await assert.rejects(db.exec("UPDATE blossom_store.products SET active=true WHERE slug='new'"), /published_piece/);
   const indexes = await db.query("SELECT indexname FROM pg_indexes WHERE indexname LIKE 'pending_%' ORDER BY 1");
   assert.deepEqual((indexes.rows as { indexname: string }[]).map((r) => r.indexname), [
     "pending_customer", "pending_email", "pending_expiry", "pending_phone",
