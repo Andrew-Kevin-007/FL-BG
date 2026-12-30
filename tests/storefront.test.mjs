@@ -46,6 +46,31 @@ test("long cache rules only target existing bundles", () => {
   }
 });
 
+test("category and navigation arrows render as artwork, independent of phone fonts", () => {
+  const section = read("index.html").match(/<section[^>]*aria-label="Shop by category"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(section);
+  const categories = [...section.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)];
+  assert.equal(categories.length, 3);
+  for (const [, title] of categories) {
+    assert.match(title, /<svg[^>]*aria-hidden="true"[^>]*stroke="currentColor"[^>]*><path/);
+  }
+  for (const path of files) {
+    if (/\.(html|css)$/.test(path)) assert.doesNotMatch(read(path), /[\u2190-\u2199\u27a1\ufe0f]/u, path);
+  }
+});
+
+test("the shirt guide and its three labelled controls are in the initial HTML", () => {
+  const doc = read("journal.html");
+  assert.match(doc, /id="material-care"/);
+  for (const measurement of ["chest", "length", "sleeve"]) {
+    const id = measurement + "-direction";
+    assert.ok(doc.includes('aria-describedby="' + id + '"'));
+    assert.ok(doc.includes('id="' + id + '"'));
+  }
+  const shirt = products.find(p => p.category === "Shirts");
+  assert.match(read("shop/product/" + shirt.slug + ".html"), /href="\/journal#material-care"/);
+});
+
 test("Next navigation segments follow the browser filename convention on every OS", () => {
   for (const path of files) assert.doesNotMatch(path, /__next\..*\/.*\.txt$/);
   assert.ok(files.has("shop/all/__next.shop.all.__PAGE__.txt"));

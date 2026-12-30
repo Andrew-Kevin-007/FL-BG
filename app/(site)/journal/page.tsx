@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { TESTIMONIALS } from "@/lib/content/site";
+import ShirtGuide from "./ShirtGuide";
 import styles from "./journal.module.css";
 
 export const metadata = pageMetadata("/journal", "Workroom journal",
@@ -12,11 +13,12 @@ export default function JournalPage() {
   return (
     <main id="mainContent" tabIndex={-1} className={styles.journal}>
       <header className={styles.opening}>
-        <h1>Journal</h1>
-        <p>Notes on making clothes and living in them.</p>
+        <h1>Workroom journal</h1>
+        <p>Notes from Dindigul on how clothes are made, how they fit and how to care for them.</p>
         <nav className={styles.index} aria-label="In this journal">
           <Link href="#owner-notes">Workroom notes</Link>
-          <Link href="#material-care">Fit and care</Link>
+          <Link href="#material-care">Measure a shirt</Link>
+          <Link href="#washing">Care</Link>
           <Link href="#uniform-sample">Uniform fittings</Link>
         </nav>
       </header>
@@ -24,27 +26,17 @@ export default function JournalPage() {
       <section id="owner-notes" className={styles.entry} aria-labelledby="owner-notes-title">
         <h2 id="owner-notes-title">From a school shirt to a sports kit</h2>
         <div className={styles.copy}>
-          <p>A student might change out of a school shirt and into a house T-shirt in the space of a lunch break. For the workroom, that change of clothes meant learning a different way to make cloth.</p>
-          <p>The interlocking loops in a knit give a T-shirt room to stretch. Making house T-shirts and track pants for schools brought knitting into Blossom’s workrooms and opened the way to sportswear.</p>
-          <p className={styles.source}>Adapted from Blossom’s company profile.</p>
+          <p>At school, the change from a uniform shirt to a house T-shirt takes a few minutes. For our workroom, it meant learning to knit.</p>
+          <p>Pull gently on the sleeve of a T-shirt and you’ll feel the tiny loops of yarn open up. That stretch is what gives a player room to reach. Our first orders for house T-shirts and track pants led to the sportswear we make today.</p>
           <Link href="/shop/all?category=Sportswear">Explore sportswear</Link>
         </div>
       </section>
 
+      <ShirtGuide />
+
       <section className={styles.entry} aria-labelledby="recommendations-title">
-        <h2 id="recommendations-title">A guide to fit and care</h2>
+        <h2 id="recommendations-title">Care and fittings</h2>
         <div className={styles.recommendations}>
-          <article id="material-care" className={styles.copy}>
-            <h3>Start with the shirt you reach for</h3>
-            <p>Button it up, lay it flat and smooth the fabric without stretching it. Use one unit of measurement throughout.</p>
-            <dl className={styles.measures}>
-              <div><dt>Chest</dt><dd>Measure straight across from one underarm seam to the other. Double this width for the garment’s chest circumference.</dd></div>
-              <div><dt>Length</dt><dd>Start at the shoulder beside the collar and follow the front down to the hem.</dd></div>
-              <div><dt>Sleeve</dt><dd>Measure from the shoulder seam along the outside of the sleeve to the cuff.</dd></div>
-            </dl>
-            <p>Compare like with like. A garment measurement includes room to move, while a body measurement is taken against the skin.</p>
-            <Link href="/shop/all?category=Shirts">Explore shirts</Link>
-          </article>
           <article id="washing" className={styles.copy}>
             <h3>Before the first wash</h3>
             <p>Read the label inside the garment. Check the recommended temperature, whether the piece can go in a dryer and how much heat the fabric can take when pressed.</p>

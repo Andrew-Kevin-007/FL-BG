@@ -38,6 +38,7 @@ function Collection({ products: inventory, query }: { products: Product[]; query
   const roomy = current.get("view") === "roomy";
   function update(next: URLSearchParams) {
     const query = next.toString();
+    if (query === current.toString()) return;
     window.history.pushState(null, "", query ? `?${query}` : window.location.pathname);
   }
   function set(name: string, value: string) {
@@ -59,15 +60,25 @@ function Collection({ products: inventory, query }: { products: Product[]; query
           <h1>{question ? "Search the collection" : heading}</h1>
           <span className={s.count} role="status">{selected.length} {selected.length === 1 ? "piece" : "pieces"}</span>
         </div>
-        {(question || heading === "The collection") && <p>{question ? `Results for “${question}”` : "Shirts, sportswear and workwear from our Dindigul workshop."}</p>}
-        {preview && <small>Collection preview · Sample styles and prices</small>}
+        {(question || heading === "The collection") && <p>{question ? `Results for “${question}”` : "Shirts, workwear and sportswear, made in Dindigul."}</p>}
+        {preview && <small>A first look at sample styles and prices.</small>}
       </div>
       <div className={s.toolbar}>
-        <button type="button" aria-haspopup="dialog" onClick={() => modal.current?.showModal()}>Filter{filters.length ? ` (${filters.length})` : ""}</button>
-        <label className={s.sort}><span>Sort</span> <select aria-label="Sort pieces" value={current.get("sort") || "featured"} onChange={(event) => set("sort", event.target.value === "featured" ? "" : event.target.value)}>
+        <button type="button" aria-haspopup="dialog" onClick={() => modal.current?.showModal()}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M0 5h4m3 0h9M0 11h9m3 0h4" /><circle cx="5.5" cy="5" r="1.5" /><circle cx="10.5" cy="11" r="1.5" />
+          </svg>
+          Filter{filters.length ? ` (${filters.length})` : ""}
+        </button>
+        <label className={s.sort}><span>Sort by</span> <select aria-label="Sort pieces" value={current.get("sort") || "featured"} onChange={(event) => set("sort", event.target.value === "featured" ? "" : event.target.value)}>
           {SORT_OPTIONS.map((option) => <option key={option.key} value={option.key}>{option.label}</option>)}
         </select></label>
-        <button type="button" className={s.view} onClick={() => set("view", roomy ? "" : "roomy")}>{roomy ? "Grid view" : "Larger view"}</button>
+        <button type="button" className={s.view} onClick={() => set("view", roomy ? "" : "roomy")} aria-label={roomy ? "Grid view" : "Larger view"}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d={roomy ? "M1 1h5.5v5.5H1zM9.5 1H15v5.5H9.5zM1 9.5h5.5V15H1zM9.5 9.5H15V15H9.5z" : "M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5"} />
+          </svg>
+          <span>{roomy ? "Grid view" : "Larger view"}</span>
+        </button>
       </div>
       {(filters.length > 0 || question) && <div className={s.chips}>
         {question && <button type="button" onClick={() => set("q", "")} aria-label={`Remove search ${question}`}>{question} ×</button>}
@@ -86,7 +97,8 @@ function Collection({ products: inventory, query }: { products: Product[]; query
           return <ProductCard key={product.slug + ":" + colour} product={product} roomy={roomy} initialColour={colour} />;
         })}</div>
       ) : (
-        <div className={s.empty}><h2>{products.length ? "No pieces in this selection" : "The collection is being prepared"}</h2>
+        <div className={s.empty}><h2>{products.length ? "No pieces match" : "The collection is being prepared"}</h2>
+          {products.length > 0 && <p>{filters.length ? "Remove a filter above to see more pieces." : "Try a garment name or colour in search."}</p>}
           {products.length ? <button type="button" onClick={() => update(new URLSearchParams())}>View all pieces</button> : <Link href="/journal">Read the Journal</Link>}
         </div>
       )}

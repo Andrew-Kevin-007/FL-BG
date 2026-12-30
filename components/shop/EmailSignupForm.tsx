@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Arrow from "@/components/ui/Arrow";
 import { useActionState } from "react";
 import { subscribeByEmail } from "@/lib/email/actions";
 import s from "./emailSignup.module.css";
@@ -24,9 +25,9 @@ export default function EmailSignupForm({ options, productName }: { options: Opt
       <form action={submit} className={s.mailingForm}>
         <input name="topic" type="hidden" value={options[0]?.topic ?? ""} />
         <div className={s.emailLine}>
-          <input aria-label="Email address" placeholder="Enter e-mail" type="email" name="email" autoComplete="email" maxLength={254} required disabled={closed} />
+          <input aria-label="Email address" placeholder="Your email address" type="email" name="email" autoComplete="email" maxLength={254} required disabled={closed} />
           <button type="submit" aria-label="Subscribe to Blossom emails" disabled={closed || pending}>
-            <span aria-hidden="true">›</span>
+            <Arrow />
           </button>
         </div>
         {!closed && (

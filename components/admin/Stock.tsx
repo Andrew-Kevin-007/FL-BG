@@ -3,12 +3,16 @@ import { COLOURS, SIZES, type Colour, type Size } from "@/lib/data/products";
 import type { AdminVariant } from "@/lib/commerce/types";
 import s from "./inventory.module.css";
 
+const available = (rows: AdminVariant[]) =>
+  rows.reduce((total, row) => total + Math.max(0, (row.onHand || 0) - row.reserved), 0);
+
 export default function Stock({ variants, onChange, initialColour }: {
   initialColour?: Colour;
   variants: AdminVariant[]; onChange: (rows: AdminVariant[]) => void;
 }) {
   const [colour, setColour] = useState<Colour>(initialColour ?? variants[0]?.colour ?? "White");
-  const colours = [...new Set([...variants.map(v => v.colour), colour])];
+  // Keep controls in place while the edited variant moves to the end of the list.
+  const colours = COLOURS.filter(c => c === colour || variants.some(v => v.colour === c));
   const rows = variants.filter(v => v.colour === colour);
   const unused = COLOURS.filter(c => !colours.includes(c));
 
@@ -29,9 +33,9 @@ export default function Stock({ variants, onChange, initialColour }: {
           {!!unused.length && <optgroup label="Add a colour">{unused.map(c => <option key={c}>{c}</option>)}</optgroup>}
         </select>
       </label>
-      <p>{variants.reduce((sum, v) => sum + (v.onHand || 0) - v.reserved, 0)} available across all colours</p>
+      <p aria-live="polite">{available(variants)} available across all colours</p>
     </div>
-    <p>Enter total stock. Leave unoffered sizes blank. Use 0 for sold out.</p>
+    <p>Enter the total on hand, including held pieces. Leave a size blank if you don’t offer it. Enter 0 for sold out.</p>
     <div className={s.sizes}>
       {SIZES.map(size => {
         const row = rows.find(v => v.size === size);
@@ -45,7 +49,7 @@ export default function Stock({ variants, onChange, initialColour }: {
     </div>
     {colours.length > 1 && <div className={s.colours}>
       {colours.map(c => <button type="button" key={c} aria-pressed={colour === c} onClick={() => setColour(c)}>
-        {c} · {variants.filter(v => v.colour === c).reduce((sum, v) => sum + (v.onHand || 0), 0)}
+        {c} · {available(variants.filter(v => v.colour === c))}
       </button>)}
     </div>}
   </fieldset>;

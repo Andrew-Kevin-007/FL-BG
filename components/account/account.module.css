@@ -1,5 +1,18 @@
 .page { max-width: 1040px; margin: 0 auto; padding: clamp(3.5rem,9vw,8rem) clamp(1.25rem,5vw,5rem); min-height: 52vh; color: #292721; font: 400 .94rem/1.65 "Blossom Nav",Arial,sans-serif; }
+.page, .page * { box-sizing: border-box; }
 .content { width: 100%; max-width: 27rem; margin: auto; }
+.warning {
+  position: sticky;
+  top: 77px;
+  z-index: 4;
+  margin: 0;
+  padding: .75rem 1.25rem;
+  color: white;
+  background: #573927;
+  text-align: center;
+  font: 500 .9rem/1.45 var(--font-text);
+}
+@media (max-width: 960px) { .warning { top: 63px; } }
 .history { margin: 2rem auto 0; max-width: 27rem; overflow-wrap: anywhere; }
 .history h2 { font: 400 2rem/1.25 var(--font-display); }
 .history details { border-top: 1px solid #d9d5cc; padding-block: .85rem; }
@@ -7,7 +20,8 @@
 .content h1 { font: 400 clamp(2.65rem,6vw,4.35rem)/1.08 var(--font-display); letter-spacing: -.035em; margin: 0; }
 .intro { margin: 1rem 0 2rem; overflow-wrap: anywhere; color: #59554d; }
 .form { display: grid; gap: 1rem; }
-.form label { display: grid; gap: .35rem; font-size: .875rem; }
+.form label { display: grid; min-width: 0; gap: .35rem; font-size: .875rem; }
+.form input[name=code] { font-variant-numeric: tabular-nums; letter-spacing: .2em; }
 .form input { border: 1px solid #a69f94; border-radius: 0; min-height: 46px; width: 100%; padding: .65rem .75rem; color: inherit; background: white; font-size: 1rem; }
 .primary { min-height: 46px; border: 1px solid #292721; background: #292721; color: white; padding: .5rem 1rem; font: inherit; cursor: pointer; }
 .primary:hover { background: #403e38; }

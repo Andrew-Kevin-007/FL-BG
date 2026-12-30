@@ -40,8 +40,8 @@ export const HOME = {
   film: { caption: "Made to be worn.", cta: "Explore the collection", href: "/shop/all" },
   story: {
     line: "Five machines in Dindigul.",
-    text: "We began with school uniforms in 2012. A request for house T-shirts led us to knitting. Today we make the shirts people choose for themselves, too.",
-    cta: "Our story",
+    text: "In 2012, our first shirts went to school. Today, the same attention to a collar, a cuff and the way a sleeve sits goes into the shirts you choose for yourself.",
+    cta: "Read our story",
     href: "/our-story",
   },
 };
@@ -51,10 +51,10 @@ export const HOME = {
 export const PARTNERS = {
   hero: {
     headline: "Made for the people who wear your name.",
-    lede: "A school shirt, a house jersey, a coat for a hospital shift. Each begins with a conversation about the day ahead.",
+    lede: "A school shirt, a house jersey, a coat for a hospital shift. Tell us what a day in your uniform looks like.",
   },
   offeringsTitle: "What we make together.",
-  uniformCaption: "Uniform cloth and stitched garments.",
+  uniformCaption: "School shirts, from cloth to finished collar.",
   offerings: [
     { slug: "education", title: "Schools and colleges", text: "Uniform cloth and stitched sets for everyday wear, Scout and NCC uniforms, and gowns for graduation day." },
     { slug: "sport", title: "Sport and house programmes", text: "House T-shirts, track pants and jackets with room to move." },
@@ -66,16 +66,16 @@ export const PARTNERS = {
     "A collar should sit easily through a full day of classes. A sleeve needs room to reach across a ward. A jersey has to move with the player. These are the things we look for at a fitting.",
     "Our school-uniform work has included Jesuit and Capuchin schools and colleges, Salesian schools, and schools run by diocesan and Servite communities.",
   ],
-  processTitle: "The first piece sets the measure.",
-  processLead: "We make a sample for the people who will wear it. Once the fit and cloth feel right, that first piece guides the rest of the order.",
+  processTitle: "One sample before the full order.",
+  processLead: "The first fitting is where a sleeve gets a little longer or a shoulder a little more room. The approved sample guides every piece that follows.",
   processCaptions: ["Cutting cloth for the first fitting.", "The finished seam, checked by hand."],
   steps: [
     { title: "Plan the order", text: "We ask how the garment needs to move, what it will be worn for and when it must be ready." },
-    { title: "Try the sample", text: "Try the sample in motion. We agree on any changes to the cloth, colour or fit before cutting the full order." },
+    { title: "Try the sample", text: "Sit, reach and move in it. We agree on any changes to the cloth, colour or fit before cutting the full order." },
     { title: "Check the finished pieces", text: "We check the finished garments against the approved sample and work to the delivery date we set together." },
   ] satisfies Step[],
   enquiryTitle: "Plan a first fitting.",
-  enquiryText: "Start with the garment, the number of people who will wear it and your delivery date. A note about what you’d change in the current uniform helps us plan the sample.",
+  enquiryText: "Start with the garments, quantities and delivery date. Tell us what works about the current uniform and what you’d like to change.",
   family: {
     headline: "Families order online. No queues.",
     text: "Every partner gets its own page in the Blossom store. Families pick the partner, pick the size, and we deliver to their door.",
@@ -106,19 +106,19 @@ export const TESTIMONIALS: Testimonial[] = [
 /* ---------- About ---------- */
 
 export const ABOUT = {
-  intro: "In 2012, V. X. Samuel Selva Rajan opened a workshop in Dindigul with five industrial sewing machines. The first pieces to leave it were uniforms. Today we also dress teams on the field, people at work and anyone looking for a good everyday shirt.",
+  intro: "In 2012, V. X. Samuel Selva Rajan opened a workshop with five sewing machines. The first pieces to leave it were school uniforms. Requests for house T-shirts and track pants taught us to knit. Today our workrooms also make sportswear, workwear and everyday shirts.",
   founders: [
     { name: "V. X. Samuel Selva Rajan", role: "Founder and proprietor", bio: "In 2012, V. X. Samuel Selva Rajan founded Blossom in Dindigul with five industrial sewing machines. Our early work was in uniforms. Orders from schools and colleges helped us grow, and making house T-shirts and track pants took us into knitting." },
   ] satisfies Founder[],
   work: {
-    lead: "We think of cloth in motion.",
-    text: "Reach for the top shelf. Sit down. Roll up a sleeve. On a school or workwear order, the people who will wear the finished garment try it first. That’s when we adjust a cuff or give a shoulder a little more room.",
+    lead: "The real fitting starts when you move.",
+    text: "Reach for the top shelf. Sit down. Roll up a sleeve. We ask the people who’ll wear a uniform to try the first sample. A cuff that catches or a hem that pulls tells us where to adjust the pattern.",
   },
   people: {
     text: "In our workrooms, women turn a fitted sample into clothes for a whole school or team. At Blossom’s free tailoring school, women learn to sew a garment and inspect their own work.",
   },
   label: {
-    text: "We want a shirt made in Tamil Nadu to feel at home anywhere. As we work to bring Blossom beyond India, we want that growth to give more people here a chance to learn the trade.",
+    text: "We want a shirt made in Tamil Nadu to feel at home anywhere. And as our shirts travel further, we want more people here to have the chance to learn the trade.",
   },
   stats: [
     { value: "2012", label: "Founded in Dindigul" },

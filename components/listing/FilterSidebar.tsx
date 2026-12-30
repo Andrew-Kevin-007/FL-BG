@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useMarket } from "@/components/shop/MarketProvider";
-import { COLOURS, SIZES, type Product } from "@/lib/data/products";
+import { COLOURS, SIZES, SWATCHES, type Colour, type Product } from "@/lib/data/products";
 import { matchingProducts, priceBounds } from "@/lib/listing/filtering";
 import s from "./listing.module.css";
 
@@ -13,7 +13,10 @@ function Checks({ name, title, values, selected }: { name: string; title: string
     <fieldset className={s.checks}>
       <legend>{title}</legend>
       <div>{values.map((value) => (
-        <label key={value}><input type="checkbox" name={name} value={value} defaultChecked={selected.includes(value)} />{value}</label>
+        <label key={value}><input type="checkbox" name={name} value={value} defaultChecked={selected.includes(value)} />
+          {name === "colour" && <span className={s.sample} aria-hidden="true" style={{ backgroundColor: SWATCHES[value as Colour] }} />}
+          {value}
+        </label>
       ))}</div>
     </fieldset>
   );
@@ -26,7 +29,9 @@ export default function FilterSidebar({ products, current, onApply }: {
   const [min, max] = priceBounds(products);
   const categories = [...new Set(products.map((product) => product.category))];
   const [draft, setDraft] = useState<URLSearchParams | null>(null);
-  const count = matchingProducts(products, draft ?? current).length;
+  const pending = draft ?? current;
+  const count = matchingProducts(products, pending).length;
+  const inverted = Boolean(pending.get("max")) && Number(pending.get("min")) > Number(pending.get("max"));
   function selection(data: FormData) {
     const next = new URLSearchParams(current);
     for (const name of FACETS) {
@@ -63,8 +68,8 @@ export default function FilterSidebar({ products, current, onApply }: {
       <fieldset className={s.checks}>
         <legend>Price in {market.currency}</legend>
         <div className={s.range}>
-          <label>From<input type="number" name="min" min="0" step="0.01" defaultValue={current.get("min") ?? ""} placeholder={money(min)} /></label>
-          <label>To<input type="number" name="max" min="0" step="0.01" defaultValue={current.get("max") ?? ""} placeholder={money(max)} /></label>
+          <label>From<input type="number" name="min" inputMode="decimal" min="0" step="0.01" defaultValue={current.get("min") ?? ""} placeholder={money(min)} /></label>
+          <label>To<input type="number" name="max" inputMode="decimal" min="0" step="0.01" defaultValue={current.get("max") ?? ""} placeholder={money(max)} /></label>
         </div>
       </fieldset>
       <fieldset className={s.checks}>
@@ -76,8 +81,8 @@ export default function FilterSidebar({ products, current, onApply }: {
         </div>
       </fieldset>
       <div className={s.formFoot}>
-        <button className={s.primary} type="submit"><span aria-live="polite">
-          {count ? `Show ${count} ${count === 1 ? "piece" : "pieces"}` : "Show results (0)"}
+        <button className={s.primary} type="submit" disabled={!count && !inverted}><span aria-live="polite">
+          {inverted ? "Check price range" : count ? `Show ${count} ${count === 1 ? "piece" : "pieces"}` : "No matches"}
         </span></button>
         <button type="button" onClick={() => onApply(selection(new FormData()))}>Clear filters</button>
       </div>

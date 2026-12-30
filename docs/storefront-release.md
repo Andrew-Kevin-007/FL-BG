@@ -27,7 +27,15 @@ npm.cmd --prefix cloudflare run check
 npm.cmd --prefix cloudflare run deploy
 ```
 
-The build uses a disposable copy, passes through only the public sharing origin and required system variables, and writes `cloudflare/out`. The checks cover the page list, local links, navigation segments, cache rules and script hashes. Only the final command publishes to the configured Worker. It runs the checks again and compares public responses with the local build. Run `npm run check:storefront` to repeat this comparison without deploying.
+The build uses a disposable copy, passes through only the public sharing origin and required system variables, and writes `cloudflare/out`. The checks cover the page list, local links, navigation segments, SVG arrows, the measuring guide, cache rules and script hashes. Only the final command publishes to the configured Worker. It runs the checks again and compares public responses with the local build. Run `npm run check:storefront` to repeat this comparison without deploying.
+
+### Check the phone experience
+
+- At 320px and a wider phone width, open the menu, choose Shirts and switch the grid size. Category links should use the same drawn arrows regardless of the device font.
+- Open Quick shop and follow **How to measure a shirt**. Select Chest, Length and Sleeve using touch and the keyboard. The drawing and directions should agree even with reduced motion enabled. The guide shows a measuring method and makes no size recommendation.
+- Add a sample item, change its quantity and remove it. Undo should restore the selection even if it was the last item in the cart.
+- Open the partnership enquiry outline. Copying it should only update the clipboard. If copying is unavailable, the page should display selectable text.
+- In isolated local practice, check the discard warning, save a private draft and update a colour’s stock. Never use practice settings in the merchant environment.
 
 Keep the last verified export in the ignored `cloudflare/.releases/` directory on the release machine. With that history, the deploy script publishes both sets of bundles alongside the old pages, verifies new assets and then switches the pages. This reduces [version skew](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/). A machine without history publishes in one step. Checking one location cannot guarantee global propagation.
 

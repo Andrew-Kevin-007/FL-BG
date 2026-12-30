@@ -4,18 +4,26 @@ export interface Faq {
   topic: string;
   question: string;
   answer: string;
+  link?: { href: string; label: string };
 }
 
 export const TOPICS = ["Shopping", "Delivery", "Returns", "Email updates", "Complaints"] as const;
 
 export const FAQS: Faq[] = [
   {
+    id: "measure", topic: "Shopping", question: "How can I check my shirt size?",
+    answer: "Choose a shirt that fits you well. Measure it flat across the chest, down the front and along the sleeve. Compare those numbers with the garment measurements on the product page when available.",
+    link: { href: "/journal#material-care", label: "See where to measure" },
+  },
+  {
     id: "uniforms", topic: "Shopping", question: "Can Blossom make uniforms for our school or team?",
-    answer: "Yes. Blossom supplies uniforms and sports kits for institutions. Open Partnerships to see the range and how fittings and samples work. When you enquire, include the garments you need, approximate quantities and your delivery date.",
+    answer: "Yes. Tell us which garments you need, roughly how many people will wear them and when you need them. We’ll start with a sample for the first fitting.",
+    link: { href: "/partnerships#process", label: "How fittings work" },
   },
   {
     id: "shirts", topic: "Shopping", question: "Where can I find Blossom’s shirts?",
-    answer: "Choose Shop in the navigation to open Blossom’s retail catalogue. You can browse styles and sizes there, or use the heart on a product to keep it in your wishlist.",
+    answer: "Browse the shirt collection by colour and size. Tap the heart beside a shirt to save it for later.",
+    link: { href: "/shop/all?category=Shirts", label: "Browse shirts" },
   },
   {
     id: "wishlist", topic: "Shopping", question: "How is my wishlist different from my cart?",
@@ -23,11 +31,14 @@ export const FAQS: Faq[] = [
   },
   {
     id: "payment", topic: "Shopping", question: "Can I place an order or pay here?",
-    answer: "Open your cart and choose Review checkout. You’ll see whether your selection and destination are eligible and can review the total before payment. Sample pieces are for preview only. For a direct order, use the seller contact on your quotation or invoice.",
+    answer: process.env.NEXT_PUBLIC_BLOSSOM_CATALOGUE_ONLY === "1"
+      ? "Online orders are closed during this preview. You can still try different sizes and colours in your cart. No payment or delivery information is collected."
+      : "Open your cart to check availability and review the total before payment. Sample pieces are for preview only. For an existing order, use the seller details on your invoice.",
   },
   {
     id: "delivery", topic: "Delivery", question: "When will my garments arrive, and what will delivery cost?",
     answer: "For an online order, review the delivery charge in checkout. For a direct purchase, check the delivery date, destination and charges in your written order. Ask the seller to confirm any missing details before paying.",
+    link: { href: "/shop/help/delivery-returns", label: "Delivery and returns" },
   },
   {
     id: "wrong-item", topic: "Returns", question: "I ordered a medium and received a small. What should I do?",

@@ -1,9 +1,12 @@
 body { margin: 0; font-family: var(--font-text); }
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-:where(main, section, h2, details)[id] { scroll-margin-top: 6rem; }
+:where(main, section, article, h2, details)[id] { scroll-margin-top: 6rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-scroll-behavior="smooth"] { scroll-behavior: smooth; }
+}
 @media (prefers-reduced-motion: reduce) {
   html:focus-within { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }
 a { color: inherit; }
 button, input, textarea, select { font-family: inherit; }

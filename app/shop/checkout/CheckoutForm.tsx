@@ -3,8 +3,8 @@
 import ProductPhoto from "@/components/product/ProductPhoto";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { maxLineQuantity, totalUnits, MAX_ORDER_UNITS } from "@/lib/cart/cart";
-import { useCart, removeFromCart, setCartQuantity } from "@/lib/cart/selections";
+import { maxLineQuantity, totalUnits, MAX_ORDER_UNITS, sameVariant, type CartLine } from "@/lib/cart/cart";
+import { useCart, addToCart, removeFromCart, setCartQuantity } from "@/lib/cart/selections";
 import { useMarket } from "@/components/shop/MarketProvider";
 import { isAvailable, type Product } from "@/lib/data/products";
 import { localizedProduct } from "@/lib/market";
@@ -31,8 +31,13 @@ export default function CheckoutForm({
   const { market, money } = useMarket();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [removed, setRemoved] = useState<{ line: CartLine; name: string } | null>(null);
+  const undoButton = useRef<HTMLButtonElement>(null);
   const active = useRef(false);
   const attempt = useRef({ key: "", fingerprint: "" });
+  useEffect(() => {
+    if (removed) undoButton.current?.focus();
+  }, [removed]);
   // Browsers can restore the busy form from back/forward cache after hosted checkout.
   useEffect(() => {
     function restore(event: PageTransitionEvent) {
@@ -44,10 +49,24 @@ export default function CheckoutForm({
     window.addEventListener("pageshow", restore);
     return () => window.removeEventListener("pageshow", restore);
   }, []);
+  const count = totalUnits(cart);
+  const undo = removed && !cart.some(item => sameVariant(item, removed.line)) && (
+    <div className={styles.undo} role="status">
+      <span>Removed {removed.name} · {removed.line.colour} · {removed.line.size}{removed.line.qty > 1 && ` × ${removed.line.qty}`}</span>
+      {count + removed.line.qty <= MAX_ORDER_UNITS ?
+        <button type="button" ref={undoButton} className={styles.remove} disabled={busy} onClick={() => {
+          if (addToCart(removed.line)) {
+            setRemoved(null);
+            setError("");
+          }
+        }}>Undo</button> : <span>Cart limit reached</span>}
+    </div>
+  );
   if (!cart.length)
     return (
       <div className={styles.empty}>
         <p>Your cart is empty.</p>
+        {undo}
         <Link href="/shop/all">Explore the collection</Link>
       </div>
     );
@@ -63,7 +82,6 @@ export default function CheckoutForm({
     (total, { line, p }) => total + (p ? Math.round(p.price * 100) * line.qty : 0),
     0,
   );
-  const count = totalUnits(cart);
   const preview = pieces.some(({ p }) => p?.preview);
   const available =
     market.country === "IN" &&
@@ -175,13 +193,18 @@ export default function CheckoutForm({
                   </select></label>}
                   <button type="button" className={styles.remove} disabled={busy}
                     aria-label={`Remove ${p?.name ?? "unavailable piece"}, ${line.colour}, ${line.size}`}
-                    onClick={() => { setError(""); removeFromCart(line); }}>Remove</button>
+                    onClick={() => {
+                      setError("");
+                      setRemoved(p && inStock ? { line, name: p.name } : null);
+                      removeFromCart(line);
+                    }}>Remove</button>
                 </div>
               </div>
               <span>{p ? money(line.qty * p.price) : "—"}</span>
             </li>
           ))}
         </ul>
+        {undo}
         {count >= MAX_ORDER_UNITS && <p>Online orders are limited to {MAX_ORDER_UNITS} pieces. <Link href="/partnerships">Enquire about larger orders</Link></p>}
         <p className={styles.total} aria-live="polite">
           <span>Subtotal</span>
@@ -246,12 +269,14 @@ export default function CheckoutForm({
             {market.country !== "IN"
               ? "Online checkout currently supports delivery in India."
               : preview
-                ? "These are sample pieces and prices. You can edit your cart while the collection is being prepared."
+                ? "Orders are closed while we prepare the collection. The pieces and prices shown here are samples."
                 : shipping === null
                   ? "Online orders are currently closed. You can keep browsing the collection."
                   : "Remove the unavailable pieces or choose a different size or colour to continue."}
           </p>
-          {preview ? <Link href="/journal#material-care">How to measure a shirt</Link> :
+          {preview ? (pieces.some(({ p }) => p?.category === "Shirts")
+            ? <Link href="/journal#material-care">How to measure a shirt</Link>
+            : <Link href="/journal#washing">Read the care guide</Link>) :
             <Link href="/contact">Contact Blossom</Link>}
         </section>
       )}

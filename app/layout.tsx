@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   preload("/fonts/inter-latin-opsz-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   preload("/fonts/Marcellus-Regular.ttf", { as: "font", type: "font/ttf", crossOrigin: "anonymous" });
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" data-scroll-behavior="smooth">
       <body><MarketProvider>{children}</MarketProvider></body>
     </html>
   );

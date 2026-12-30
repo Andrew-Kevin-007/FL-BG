@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { deliveryStatus, nextStage, type Shipment } from "@/lib/commerce/fulfilment";
 import type { Delivery, OrderLine, Order } from "@/lib/commerce/types";
 import { request } from "./request";
@@ -16,6 +16,7 @@ const sample: Summary = {
   items: [{ slug: "product-01", name: "The Day Shirt", size: "M", colour: "Ivory", qty: 1, unit: 249500 }],
 };
 const actions = { packed: "Mark packed", shipped: "Mark dispatched", delivered: "Confirm delivery" };
+const paymentStates = { pending: "Awaiting payment", expired: "Payment expired", review: "Payment needs review" };
 
 function OrderRow({ order, demo, update }: {
   order: Summary; demo: boolean; update: (shipment: Shipment) => void;
@@ -23,14 +24,30 @@ function OrderRow({ order, demo, update }: {
   const [delivery, setDelivery] = useState<Delivery | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const revealId = useRef(0);
   const next = nextStage(order.fulfilment);
+  const status = order.status !== "paid" ? paymentStates[order.status] :
+    order.fulfilment === "processing" ? "Ready to pack" : deliveryStatus(order);
+  // A delayed response must not reopen a private address after the row or tab closes.
+  useEffect(() => {
+    if (!delivery && !busy) return;
+    function hide() {
+      if (document.hidden) {
+        revealId.current++;
+        setDelivery(null);
+      }
+    }
+    document.addEventListener("visibilitychange", hide);
+    return () => document.removeEventListener("visibilitychange", hide);
+  }, [delivery, busy]);
   async function reveal() {
     if (delivery) return setDelivery(null);
+    const current = ++revealId.current;
     setBusy(true);
     setError("");
     try {
       const response = await request<{ delivery: Delivery }>(api + "?delivery=" + order.id);
-      setDelivery(response.delivery);
+      if (current === revealId.current && !document.hidden) setDelivery(response.delivery);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Delivery details unavailable.");
     } finally { setBusy(false); }
@@ -42,7 +59,8 @@ function OrderRow({ order, demo, update }: {
     const courier = String(form.get("courier") ?? "").trim();
     const tracking = String(form.get("tracking") ?? "").trim();
     if (next === "shipped" && !courier) return setError("Enter a courier or delivery method.");
-    if (!window.confirm(actions[next] + " for " + order.id + "? This updates the customer's order.")) return;
+    const changeNotice = demo ? "This only changes the practice order." : "This updates the customer's order.";
+    if (!window.confirm(actions[next] + " for " + order.id + "? " + changeNotice)) return;
     setBusy(true);
     setError("");
     try {
@@ -55,9 +73,14 @@ function OrderRow({ order, demo, update }: {
       setError(e instanceof Error ? e.message : "Unable to update order.");
     } finally { setBusy(false); }
   }
-  return <details className={styles.order} onToggle={event => { if (!event.currentTarget.open) setDelivery(null); }}>
-    <summary>{currency.format(order.total)} · {order.status === "paid" ? deliveryStatus(order) : order.status}
-      <small>{new Date(order.createdAt).toLocaleDateString("en-IN")} · {order.id}</small>
+  return <details className={styles.order} onToggle={event => {
+    if (!event.currentTarget.open) {
+      revealId.current++;
+      setDelivery(null);
+    }
+  }}>
+    <summary>{currency.format(order.total)} · {status}
+      <small>{new Date(order.createdAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })} · {order.id}</small>
     </summary>
     <ul>{order.items.map(item => <li key={[item.slug,item.colour,item.size].join("/")}>
       {item.name} · {item.colour} · {item.size} × {item.qty}
@@ -65,13 +88,13 @@ function OrderRow({ order, demo, update }: {
     {order.status === "review" && <p>Check this payment with the provider before fulfilment.</p>}
     {order.status === "paid" && <>
       {demo ? <p>Practice order · No customer address</p> :
-        <button disabled={busy} onClick={reveal}>{delivery ? "Hide delivery details" : "Show delivery details"}</button>}
+        <button disabled={busy} aria-expanded={!!delivery} onClick={reveal}>{delivery ? "Hide delivery details" : "Show delivery details"}</button>}
       {delivery && <address>{delivery.name}<br />{delivery.address}, {delivery.city}, {delivery.state} {delivery.pincode}
         <br />{delivery.email} · {delivery.phone}</address>}
       {next && <form onSubmit={advance} key={next}>
         {next === "shipped" && <>
           <label>Courier or delivery method<input name="courier" maxLength={60} required /></label>
-          <label>Tracking number (optional)<input name="tracking" maxLength={80} /></label>
+          <label>Tracking number (optional)<input name="tracking" autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={80} /></label>
         </>}
         <button className={styles.primary} disabled={busy}>{actions[next]}</button>
       </form>}
@@ -119,7 +142,7 @@ export default function Orders({ demo }: { demo: boolean }) {
       if (!demo) refresh();
       setOpen(e.target.checked);
     }} />Needs attention</label>
-    <p role="status">{error || (busy ? "Loading orders…" : !visible.length ? "No orders here." : "")}</p>
+    <p role="status">{error || (busy ? "Loading orders…" : !visible.length ? open ? "No orders need attention." : "No orders yet." : "")}</p>
     {visible.map(order => <OrderRow key={order.id} order={order} demo={demo}
       update={shipment => setResults(prev => ({
         ...prev, orders: prev.orders.map(o => o.id === order.id ? { ...o, ...shipment } : o),

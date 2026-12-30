@@ -4,8 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import BrandLogo from "@/components/ui/BrandLogo";
+import Arrow from "@/components/ui/Arrow";
 import { useCart, useWishlist } from "@/lib/cart/selections";
 import { totalUnits } from "@/lib/cart/cart";
+import { CATEGORIES } from "@/lib/data/products";
 import NavShopPanel from "./NavShopPanel";
 import styles from "./site.module.css";
 
@@ -92,15 +94,13 @@ export default function SiteHeader() {
           <><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none">
             <path stroke="currentColor" strokeWidth="1.5" d="M8.25 8.25V6a2.25 2.25 0 012.25-2.25h3a2.25 2.25 0 110 4.5H3.75v8.25a3.75 3.75 0 003.75 3.75h9a3.75 3.75 0 003.75-3.75V8.25H17.5" />
           </svg>{count > 0 && <span key={count} className={styles.count} aria-hidden="true">{count}</span>}</>
-        ) : (label === "Wishlist" && !className) || label === "Search" ? (
+        ) : label === "Wishlist" || label === "Search" ? (
           <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             {label === "Search" ? <><circle cx="10" cy="10" r="7.4"/><path d="m15.3 15.3 6 6"/></>
-              : <path d="M12 21 3.5 12.3C-2 6.4 6.3-.6 12 5.8 17.7-.6 26 6.4 20.5 12.3Z"/>}
+              : <path fill={saved > 0 ? "currentColor" : "none"} d="M12 21 3.5 12.3C-2 6.4 6.3-.6 12 5.8 17.7-.6 26 6.4 20.5 12.3Z"/>}
           </svg>
         ) : (
-          <>{label === "Menu" && panel === label ? "Close" : label}
-            {label === "Wishlist" && saved > 0 && <span className={styles.savedCount}>{saved}</span>}
-          </>
+          panel === label ? "Close" : label
         )}
       </button>
     );
@@ -129,6 +129,8 @@ export default function SiteHeader() {
           {accounts && <Link className={styles.account} href="/account" aria-current={pathname === "/account" ? "page" : undefined} onClick={() => setPanel(null)}>Account</Link>}
           {utilities.map((label) => trigger(label))}
         </div>
+        {panel && <button type="button" className={styles.shade} tabIndex={-1}
+          aria-label="Dismiss panel" onClick={dismiss} />}
         {panel && (
           <div
             key={`panel-${panel}`}
@@ -140,9 +142,13 @@ export default function SiteHeader() {
           >
             {panel === "Menu" ? (
               <>
-                {pages.map(([label, href]) => link(label, href))}
+                <Link href="/shop/all" aria-current={pathname === "/shop/all" ? "page" : undefined}
+                  onClick={() => setPanel(null)}>Shop all <Arrow diagonal /></Link>
+                <div className={styles.categories}>
+                  {CATEGORIES.map(category => link(category, "/shop/all?category=" + encodeURIComponent(category)))}
+                </div>
+                {pages.slice(1).map(([label, href]) => link(label, href))}
                 <div className={styles.secondary}>
-                  {trigger("Wishlist", styles.saved)}
                   {accounts && link("My account", "/account")}
                   {link("Customer care", "/shop/help")}
                   {link("Contact", "/contact")}
@@ -156,7 +162,11 @@ export default function SiteHeader() {
                   className={styles.close}
                   aria-label={`Close ${panel.toLowerCase()}`}
                   onClick={dismiss}
-                >×</button>
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none">
+                    <path d="m4 4 12 12M16 4 4 16" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </button>
               </>
             )}
           </div>

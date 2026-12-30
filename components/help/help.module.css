@@ -31,16 +31,17 @@
 
 .intro h1 {
   margin: 0;
-  font: italic 400 clamp(2rem, 3.2vw, 3.45rem)/1.12 Georgia, serif;
+  font: 400 clamp(2.2rem, 3.5vw, 3.7rem)/1.1 var(--font-display);
   letter-spacing: -.035em;
   text-wrap: balance;
 }
 
-.links { display: grid; justify-items: start; gap: .8rem; margin-top: 2.5rem; }
-.links a { color: #55524f; text-decoration: none; }
+.links { display: grid; justify-items: start; margin-top: 1.8rem; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; color: #55524f; text-decoration: none; }
+.links a[aria-current="page"] { cursor: default; }
 .links a:hover, .links a[aria-current="page"] { color: #171512; text-decoration: underline; text-underline-offset: .32em; }
 .body { width: 100%; max-width: 44rem; min-width: 0; }
-.tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.8rem; margin-bottom: 1.75rem; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.8rem; }
 .tools input, .tools select {
   box-sizing: border-box;
   min-height: 44px;
@@ -56,6 +57,18 @@
 .tools input { flex: 1 1 12rem; min-width: 0; }
 .tools select { flex: 0 1 auto; padding-right: .55rem; cursor: pointer; }
 .tools input::placeholder { color: #716c66; opacity: 1; }
+.filters { display: flex; align-items: center; justify-content: space-between; min-height: 54px; font-size: .82rem; color: #676058; }
+.filters button {
+  cursor: pointer;
+  padding: 0;
+  min-height: 44px;
+  background: none;
+  color: #25211e;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+  font: inherit;
+}
 .faqs { border-top: 1px solid #dfdcd7; }
 .faq { border-bottom: 1px solid #dfdcd7; }
 .faq summary {
@@ -69,8 +82,17 @@
   list-style: none;
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; color: #746f69; font: 400 17px/1 Arial, sans-serif; }
-.faq[open] summary::after { content: "−"; }
+.toggle { flex: none; align-self: center; position: relative; width: 14px; height: 14px; }
+.toggle::before,.toggle::after { content: ""; height: 1.4px; background: currentColor; position: absolute; inset: 6px 0 0; }
+.toggle::after { transform: rotate(90deg); transition: transform .24s ease; }
+.faq[open] .toggle::after { transform: rotate(0); }
+.faq[open] summary { font-weight: 550; }
+.faq p a { display: flex; width: fit-content; gap: .7rem; align-items: center; min-height: 44px; margin-top: .35rem; color: #22201e; text-underline-offset: .32em; }
+.faq p a svg { width: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .faq[open] p { animation: answer .23s ease-out; }
+  @keyframes answer { from { opacity: .3; transform: translateY(-4px); } }
+}
 .faq p, .empty { max-width: 61ch; margin: 0; padding: 0 1.8rem 1.6rem 0; color: #514c46; }
 .empty { padding-top: 1.5rem; }
 
@@ -78,7 +100,7 @@
 .prose h2 {
   margin: 3.5rem 0 .9rem;
   color: #22201e;
-  font: italic 400 clamp(1.3rem, 2vw, 1.65rem)/1.32 Georgia, serif;
+  font: 400 clamp(1.45rem, 2vw, 1.8rem)/1.25 var(--font-display);
 }
 .prose > :first-child { margin-top: 0; }
 .prose p { margin: 0 0 1.05rem; }
@@ -90,10 +112,15 @@
 .page :is(input, select, summary, a):focus-visible { outline: 2px solid #302d29; outline-offset: 3px; }
 
 @media (max-width: 740px) {
-  .layout { grid-template-columns: minmax(0,1fr); gap: 2.75rem; padding-block: 3.5rem 5rem; }
-  .links { display: flex; flex-wrap: wrap; gap: .6rem 1.15rem; margin-top: 1.3rem; font-size: .875rem; }
+  .layout { grid-template-columns: minmax(0,1fr); gap: 1.5rem; padding-block: 2.5rem 4rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .75rem; font-size: .875rem; }
+  .links a { text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #aaa49b; }
+  .links a[aria-current="page"] { display: none; }
+  .tools { gap: .6rem; }
+  .tools input { flex-basis: 9rem; }
+  .tools select { min-width: 0; flex: 0 1 38%; padding-right: 0; }
   .tools input, .tools select { font-size: 16px; }
-  .faq summary { padding-block: 1.25rem; }
+  .faq summary { padding-block: 1.25rem; gap: 1rem; }
   .prose h2 { margin-top: 2.5rem; }
   .prose > :first-child { margin-top: 0; }
   .form { grid-template-columns: 1fr; }

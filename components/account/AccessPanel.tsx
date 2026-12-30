@@ -21,7 +21,10 @@ export default async function AccessPanel({ owner = false }: { owner?: boolean }
   if (!enabled) return unavailable;
   const session = await currentSession(owner).catch(() => undefined);
   if (session === undefined) return unavailable;
-  if (owner && session?.identity.owner) return <OwnerSessionGuard expiresAt={session.expiresAt}><Inventory /></OwnerSessionGuard>;
+  if (owner && session?.identity.owner) {
+    const locksAt = new Date(session.expiresAt).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" });
+    return <OwnerSessionGuard expiresAt={session.expiresAt}><Inventory locksAt={locksAt} /></OwnerSessionGuard>;
+  }
   const showOrders = !owner && session && catalogConfigured();
   const orders = showOrders ? await customerOrders(session.identity.id).catch(() => null) : null;
   return <main id="mainContent" tabIndex={-1} className={styles.page}>

@@ -9,7 +9,7 @@
 .field { display: grid; gap: .3rem; font-size: .875rem; }
 .field input, .field select {
   border: 1px solid #837c74;
-  border-radius: .3rem;
+  border-radius: 0;
   padding: .65rem;
   color: inherit;
   font: inherit;
@@ -22,7 +22,7 @@
 .form button {
   justify-self: start;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0;
   background: #211e1a;
   color: white;
   padding: .7rem 1.2rem;
@@ -48,7 +48,11 @@
 }
 .emailLine input { flex: 1; min-width: 0; }
 .emailLine input::placeholder { color: #64615e; opacity: 1; }
-.emailLine button { width: 44px; font: 400 1rem/1 Georgia, serif; cursor: pointer; }
+.emailLine button { width: 44px; display: grid; place-items: center; cursor: pointer; }
+.emailLine svg { transition: transform .24s ease; }
+.emailLine button:is(:focus-visible,:active) svg { transform: translateX(4px); }
+@media (hover:hover) { .emailLine button:hover svg { transform: translateX(4px); } }
+@media (max-width: 740px) { .emailLine input,.field input,.field select { font-size: 1rem; } }
 .emailLine :disabled { cursor: default; opacity: 1; }
 .permissions { display: none; gap: .45rem; margin-top: .85rem; }
 .mailingForm:focus-within .permissions,

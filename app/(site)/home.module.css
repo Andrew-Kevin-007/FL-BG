@@ -1,7 +1,7 @@
 .page {
   --inset: clamp(1.15rem, 4vw, 5.5rem);
   --space: clamp(3.5rem, 7vw, 8rem);
-  --ease: cubic-bezier(.2, .65, .25, 1);
+  --ease: cubic-bezier(.2, .72, .23, 1);
   color: #22231d;
   font: 400 .9rem/1.5 var(--font-text);
 }
@@ -13,9 +13,26 @@
 .cover { object-fit: cover; object-position: 65% 44%; }
 .intro { position: relative; z-index: 2; margin: 3% 0 0 7%; }
 .intro h1 { font-size: clamp(3.4rem, 5.7vw, 7.4rem); line-height: 1; letter-spacing: -.055em; }
-.intro a,.words a,.heading a { display: inline-flex; gap: 1.6rem; align-items: center; padding-block: .8rem .4rem; border-bottom: 1px solid; font-size: .9rem; }
+.intro a,.words a,.heading a {
+  position: relative;
+  display: inline-flex;
+  gap: 1.35rem;
+  align-items: center;
+  min-height: 46px;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.intro a::after,.words a::after,.heading a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 1px;
+  height: 1px;
+  background: currentColor;
+}
 .intro a,.words a { margin-top: 1rem; }
-.intro span,.words span,.heading span,.categories span { font: 400 1.25rem/1.2 Arial,sans-serif; transition: transform .3s ease; }
+.heading a { gap: .85rem; }
+.intro svg,.words svg,.heading svg,.categories svg { display: block; flex: none; }
+.heading svg { width: 15px; }
 .arrivals,.categories { padding: var(--space) var(--inset); }
 .arrivals { padding-top: clamp(2.6rem, 4vw, 5rem); }
 .loading { height: 40vw; }
@@ -24,15 +41,26 @@
 .products,.categories { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.65rem clamp(.7rem,1.4vw,1.7rem); }
 .products { margin-top: 1.8rem; }
 .story,.partners { background: #f3f1eb; display: grid; grid-template-columns: 54% 46%; align-items: center; }
-.detail,.categories a > div { position: relative; overflow: hidden; }
+.detail,.categories a > div { position: relative; overflow: hidden; background: #f1efe9; }
 .detail { aspect-ratio: 1.28; }
 .detail img,.categories img,.partners img { object-fit: cover; transition: transform 1.1s var(--ease); }
 .words { padding: clamp(2.8rem,6vw,7rem); }
 .words h2 { max-width: 15ch; text-wrap: balance; }
-.words p { margin-top: 1.4rem; max-width: 38ch; line-height: 1.7; font-size: 1rem; }
+.words p { margin-top: 1.25rem; max-width: 38ch; line-height: 1.7; font-size: 1rem; text-wrap: pretty; }
 .categories { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .categories a > div { aspect-ratio: 4/5; }
-.categories h2 { margin-top: 1rem; font-size: clamp(1.45rem, 2.1vw, 2.6rem); display: flex; align-items: center; justify-content: space-between; }
+.categories h2 {
+  min-height: 44px;
+  padding: .7rem .2rem .55rem 0;
+  font-size: clamp(1.4rem, 2.1vw, 2.6rem);
+  display: flex;
+  gap: .3rem;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dedbd5;
+}
+.categories a { display: block; min-width: 0; }
+.categories svg { width: clamp(16px, 1.4vw, 22px); height: auto; aspect-ratio: 1; }
 .partners { position: relative; grid-template-columns: 56% 44%; background: #262a23; color: white; }
 .partners > img { left: auto !important; width: 44% !important; }
 @media(max-width: 900px) {
@@ -51,24 +79,45 @@
   .story,.partners { display: flex; flex-direction: column; align-items: stretch; }
   .partners > img { position: static !important; width: 100% !important; aspect-ratio: 1.65; height: auto !important; }
   .words { padding: 2.25rem var(--inset) 2.8rem; }
-  .categories { grid-template-columns: 1fr 1fr; }
+  .categories { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 2rem; }
   .categories a:last-child { grid-column: 1/-1; }
   .categories a:last-child > div { aspect-ratio: 1.6; }
   .categories a:last-child img { object-position: center 8%; }
-  .categories h2 { margin-top: .6rem; }
+  .categories h2 { font-size: clamp(1.17rem, 5.7vw, 1.7rem); padding-block: .2rem; }
 }
+@media(max-width: 370px) {
+  .page { --inset: 1rem; }
+  .heading h2 { font-size: 1.75rem; }
+}
+.page :where(.intro,.words,.heading,.categories) a:active { opacity: .78; }
 @media(prefers-reduced-motion: no-preference) {
-  .cover { animation: settle 2.2s var(--ease); }
-  .intro { animation: rise .85s .12s var(--ease) both; }
+  .cover { animation: settle 1.9s var(--ease); }
+  .intro h1 { animation: rise .76s var(--ease) both; }
+  .intro a { animation: rise .68s .1s var(--ease) both; }
+  .intro a::after { animation: draw .65s .26s var(--ease) backwards; }
+  .intro svg,.words svg,.heading svg,.categories svg { transition: transform .34s var(--ease); }
+  .categories h2 { transition: border-color .32s var(--ease); }
   @keyframes settle { from { transform: scale(1.04); } }
-  @keyframes rise { from { opacity: 0; transform: translateY(15px); } }
-  @media(hover:hover) {
-    .categories a:is(:hover, :focus-visible) img { transform: scale(1.045); }
-    .categories a:is(:hover, :focus-visible) span, .heading a:is(:hover, :focus-visible) span { transform: translate(.18rem, -.18rem); }
-    .intro a:is(:hover, :focus-visible) span, .words a:is(:hover, :focus-visible) span { transform: translateX(.25rem); }
+  @keyframes rise { from { opacity: .12; transform: translateY(12px); } }
+  @keyframes draw { from { transform: scaleX(0); transform-origin: left; } to { transform-origin: left; } }
+  .categories a:is(:active,:focus-visible) svg,.heading a:is(:active,:focus-visible) svg { transform: translate(2px,-2px); }
+  .intro a:is(:active,:focus-visible) svg,.words a:is(:active,:focus-visible) svg { transform: translateX(4px); }
+  .categories a:active img { transform: scale(1.025); transition-duration: .16s; }
+  @media(hover:hover) and (pointer:fine) {
+    .categories a:hover img { transform: scale(1.04); }
+    .categories a:hover h2 { border-color: currentColor; }
+    .categories a:hover svg,.heading a:hover svg { transform: translate(2px, -2px); }
+    .intro a:hover svg,.words a:hover svg { transform: translateX(5px); }
+    .words a:hover::after,.heading a:hover::after { animation: draw .38s var(--ease); }
   }
   @supports (animation-timeline: view()) {
     .detail img { animation: unfold linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
     @keyframes unfold { from { transform: scale(1.1); } to { transform: scale(1); } }
+    .words,.categories h2 {
+      animation: arrive linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes arrive { from { opacity: .6; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
   }
 }

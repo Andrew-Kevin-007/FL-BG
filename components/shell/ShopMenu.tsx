@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import BrandLogo from "@/components/ui/BrandLogo";
+import Arrow from "@/components/ui/Arrow";
 import { BRAND } from "@/lib/brand";
 import { SHOP_CATEGORIES } from "@/lib/data/shopNav";
 import styles from "./shopMenu.module.css";
@@ -49,7 +50,7 @@ export default function ShopMenu() {
           {SHOP_CATEGORIES.map((c) => (
             <Link key={c.label} href={c.href} onClick={close}>
               {c.label}
-              <span aria-hidden="true">›</span>
+              <Arrow diagonal />
             </Link>
           ))}
         </nav>

@@ -16,7 +16,9 @@ Open **Stock to review** and tap any alert to go directly to its colour.
 
 ## Add a product
 
-Choose **Add product** and type a name. **Save draft** keeps incomplete work private. Use **Edit** to continue later. In practice mode even saved drafts disappear on reload.
+Choose **Add product** and type a name. **Save draft** keeps incomplete work private. Pressing Enter to submit a new piece also saves a draft. Use **Edit** to continue later. In practice mode even saved drafts disappear on reload.
+
+Look for **Unsaved changes** beside the save controls. The desk shows the lock time in India Standard Time and warns you two minutes before it locks. Save before switching devices or closing your phone. Unsaved work cannot be recovered after a session ends.
 
 For a similar piece, use **Duplicate**. The new copy starts with zero stock and no photos, reservations or sale. Check the name and all quantities.
 

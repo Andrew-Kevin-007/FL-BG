@@ -22,18 +22,40 @@ function localDate(value: string | null) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
 
-function Editor({ product, onSaved, onClose, demo, stockOnly, initialColour }: {
+function warnOnUnload(event: BeforeUnloadEvent) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+function Editor({ product, onSaved, onClose, demo, stockOnly, initialColour, dirty, onEdited }: {
   product: AdminProduct; onSaved: (item?: AdminProduct) => void; onClose: () => void; demo: boolean; stockOnly: boolean; initialColour?: AdminProduct["variants"][number]["colour"];
+  dirty: boolean; onEdited: () => void;
 }) {
   const [photos, setPhotos] = useState(product.photos ?? []);
   const [processing, setProcessing] = useState(false);
   const [variants, setVariants] = useState(product.variants);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [confirmArchive, setConfirmArchive] = useState(false);
   const colours = [...new Set(variants.map(v => v.colour))];
   const [showDetails, setShowDetails] = useState(!stockOnly);
-  const [dirty, setDirty] = useState(false);
+  const draftable = !product.version || product.draft;
+  useEffect(() => {
+    if (!dirty && !processing) return;
+    // Next links can change the page without triggering the browser's unload event.
+    function checkLink(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!link || link.hasAttribute("download") || link.target === "_blank" || link.origin !== location.origin ||
+          (link.pathname === location.pathname && link.search === location.search)) return;
+      if (!window.confirm("Leave the editor and discard your unsaved changes?")) event.preventDefault();
+    }
+    document.addEventListener("click", checkLink, true);
+    window.addEventListener("beforeunload", warnOnUnload);
+    return () => {
+      document.removeEventListener("click", checkLink, true);
+      window.removeEventListener("beforeunload", warnOnUnload);
+    };
+  }, [dirty, processing]);
   function close() {
     if (!dirty || window.confirm("Discard your unsaved changes?")) onClose();
   }
@@ -47,13 +69,15 @@ function Editor({ product, onSaved, onClose, demo, stockOnly, initialColour }: {
       const form = new FormData(event.currentTarget);
       const field = (key: string) => String(form.get(key) ?? "").trim();
       const date = (key: string) => field(key) ? new Date(field(key)).toISOString() : null;
-      const draft = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "draft";
+      // Publishing a draft must be explicit, including when Enter submits a form.
+      const draft = Boolean(draftable && (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") !== "publish");
       if (!field("name")) throw new Error("Give this product a name.");
       if (!draft && (!product.version || product.draft) && !photos.length)
         throw new Error("Add a cover photo before publishing or save a draft.");
       if (!draft && !variants.length) throw new Error("Enter at least one size and its quantity.");
-      if (variants.some(v => !Number.isInteger(v.onHand) || v.onHand < v.reserved || v.onHand > 100000))
-        throw new Error("Check stock across all colours. Quantities must cover reserved pieces.");
+      const invalidStock = variants.find(v => !Number.isInteger(v.onHand) || v.onHand < v.reserved || v.onHand > 100000);
+      if (invalidStock)
+        throw new Error(`Check ${invalidStock.colour} ${invalidStock.size}. Enter a whole number from ${invalidStock.reserved} to 100,000.`);
       if (photos.some(p => p.colour && !colours.includes(p.colour)))
         throw new Error("Choose a stocked colour for each photo or select All colours.");
       const slug = field("name").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").slice(0, 80).replace(/^-|-$/g, "");
@@ -75,7 +99,7 @@ function Editor({ product, onSaved, onClose, demo, stockOnly, initialColour }: {
   }
 
   async function archive() {
-    if (!confirmArchive) { setConfirmArchive(true); return; }
+    if (!window.confirm(product.draft ? `Discard the draft “${product.name}”?` : `Remove “${product.name}” from the shop? Shoppers will no longer see it.`)) return;
     setBusy(true);
     try { if (!demo) await request(api, "DELETE", { slug: product.slug, version: product.version }); onSaved(); }
     catch (err) { setError(err instanceof Error ? err.message : "Unable to remove the piece."); }
@@ -87,8 +111,14 @@ function Editor({ product, onSaved, onClose, demo, stockOnly, initialColour }: {
       <h2>{product.version ? product.name : "New product"}</h2>
       <button type="button" onClick={close} disabled={busy || processing}>Close</button>
     </div>
-    {(!product.version || product.draft) && <p>Save a draft with just a name. Only published pieces appear in the shop.</p>}
-    <form onSubmit={save} onChange={() => setDirty(true)}>
+    {draftable && <p>Start with a name and save a private draft. Publish when the details, photos and stock are ready.</p>}
+    <form onSubmit={save} onChange={event => {
+      if (event.target.hasAttribute("name")) onEdited();
+      setError("");
+    }} onInvalidCapture={event => {
+      const section = event.target instanceof Element && event.target.closest("details");
+      if (section) section.open = true;
+    }}>
       <fieldset className={styles.group} disabled={busy || processing}>
       <div hidden={!showDetails}>
       <div className={styles.fields}>
@@ -97,31 +127,36 @@ function Editor({ product, onSaved, onClose, demo, stockOnly, initialColour }: {
         <label>Category<select name="category" defaultValue={product.category}>
           {[...new Set([...CATEGORIES, product.category])].map(c => <option key={c}>{c}</option>)}
         </select></label>
-        <label>Regular price (INR)<input name="price" type="number" step=".01" min="1" max="1000000" required defaultValue={product.price || ""} /></label>
+        <label>Regular price (INR)<input name="price" type="number" inputMode="decimal" step=".01" min="1" max="1000000" required defaultValue={product.price || ""} /></label>
         <label>Material<input name="fabric" maxLength={160} defaultValue={product.fabric} /></label>
         <label className={styles.wide}>Fit and measurements<textarea name="fit" maxLength={500} defaultValue={product.fit} /></label>
         <label className={styles.check}><input type="checkbox" name="isNew" defaultChecked={product.isNew} /> Show in new arrivals</label>
       </div>
-      <Photos photos={photos} colours={colours} onProcessing={setProcessing} onChange={value => { setPhotos(value); setDirty(true); }} />
+      <Photos photos={photos} colours={colours} onProcessing={setProcessing} onChange={value => { setPhotos(value); onEdited(); }} />
       </div>
-      <Stock initialColour={initialColour} variants={variants} onChange={setVariants} />
+      <Stock initialColour={initialColour} variants={variants} onChange={value => { setVariants(value); onEdited(); }} />
       {!showDetails && <button type="button" onClick={() => setShowDetails(true)}>Edit product details and photos</button>}
       <details hidden={!showDetails} className={styles.options}>
         <summary>Sale and stock alerts</summary>
-        <label>Low-stock alert at<input type="number" name="lowStockThreshold" min="0" max="100000" step="1" required defaultValue={product.lowStockThreshold} /></label>
+        <label>Low-stock alert at<input type="number" inputMode="numeric" name="lowStockThreshold" min="0" max="100000" step="1" required defaultValue={product.lowStockThreshold} /></label>
       <fieldset><legend>Sale</legend><p>Dates use your local time. Clear the sale price and dates to end the offer.</p>
         <div className={styles.fields}>
-          <label>Sale price (INR)<input name="salePrice" type="number" min="1" max="1000000" step=".01" defaultValue={product.salePrice ?? ""} /></label>
+          <label>Sale price (INR)<input name="salePrice" inputMode="decimal" type="number" min="1" max="1000000" step=".01" defaultValue={product.salePrice ?? ""} /></label>
           <label>Starts<input name="saleStart" type="datetime-local" defaultValue={localDate(product.saleStart)} /></label>
           <label>Ends<input name="saleEnd" type="datetime-local" defaultValue={localDate(product.saleEnd)} /></label>
         </div>
       </fieldset>
       </details>
       </fieldset>
-      <p role="status">{error}</p>
-      <div className={styles.line}><button className={styles.primary} type="submit" disabled={busy || processing}>{busy ? "Saving…" : !showDetails ? "Save stock" : product.version && !product.draft ? "Save product" : demo ? "Publish in preview" : "Publish product"}</button>
-        {(!product.version || product.draft) && <button type="submit" value="draft" formNoValidate disabled={busy || processing}>Save draft</button>}
-        {showDetails && product.version > 0 && <button disabled={busy || processing} type="button" onClick={archive}>{confirmArchive ? "Confirm removal" : product.draft ? "Discard draft" : "Remove from shop"}</button>}
+      {showDetails && product.version > 0 && <button className={styles.remove} disabled={busy || processing} type="button" onClick={archive}>{product.draft ? "Discard draft" : "Remove from shop"}</button>}
+      <div className={styles.actions}>
+        <p role="status" className={error ? styles.error : undefined}>{busy ? "Saving…" : processing ? "Preparing photos…" : error || (dirty && "Unsaved changes")}</p>
+        <div className={styles.line}>
+          {draftable && <button type="submit" value="draft" formNoValidate disabled={busy || processing}>Save draft</button>}
+          <button className={styles.primary} type="submit" value="publish" disabled={busy || processing}>
+            {!showDetails ? "Save stock" : !draftable ? "Save product" : demo ? "Publish in preview" : "Publish product"}
+          </button>
+        </div>
       </div>
     </form>
   </section>;
@@ -136,7 +171,8 @@ function sampleInventory(): InventoryData {
   return { products, alerts: [] };
 }
 
-export default function Inventory({ demo = false }: { demo?: boolean }) {
+export default function Inventory({ demo = false, locksAt }: { demo?: boolean; locksAt?: string }) {
+  const [dirty, setDirty] = useState(false);
   const [ordersOpen, setOrdersOpen] = useState(false);
   const [stockOnly, setStockOnly] = useState(false);
   const [initialColour, setInitialColour] = useState<AdminProduct["variants"][number]["colour"]>();
@@ -160,6 +196,7 @@ export default function Inventory({ demo = false }: { demo?: boolean }) {
   }, [reload, demo, draft, ordersOpen]);
 
   function start(product: AdminProduct, stock: boolean, colour?: string) {
+    setDirty(false);
     setInitialColour(product.variants.find(v => v.colour === colour)?.colour);
     setConfirmation("");
     setDraft(product);
@@ -186,7 +223,10 @@ export default function Inventory({ demo = false }: { demo?: boolean }) {
   const matches = data?.products.filter(p => p.name.toLowerCase().includes(query) || p.slug.includes(query)) ?? [];
 
   return <main id="mainContent" tabIndex={-1} className={styles.page}>
-    <header className={styles.line}><h1>Collection desk</h1>{!demo && <SignOut />}</header>
+    <header className={styles.line}>
+      <div><h1>Collection desk</h1>{locksAt && <p className={styles.time}>Scheduled lock at {locksAt} IST</p>}</div>
+      {!demo && <SignOut unsaved={!!draft && dirty} onSignedOut={() => window.removeEventListener("beforeunload", warnOnUnload)} />}
+    </header>
     {!ordersOpen && <p role="status">{notice || confirmation || (!data ? "Loading inventory…" : "")}</p>}
     {demo && <p>Practice mode · Changes stay on this page and disappear when you reload.</p>}
     {!draft && <nav className={styles.tabs} aria-label="Owner workspace">
@@ -194,7 +234,8 @@ export default function Inventory({ demo = false }: { demo?: boolean }) {
       <button aria-pressed={ordersOpen} onClick={() => { setConfirmation(""); setOrdersOpen(true); }}>Orders</button>
     </nav>}
     {(demo || ordersOpen) && <div hidden={!ordersOpen}><Orders demo={demo} /></div>}
-    {!ordersOpen && (draft ? <Editor key={draft.slug || "new-product"} product={draft} onSaved={finish} onClose={() => setDraft(null)} demo={demo} stockOnly={stockOnly} initialColour={initialColour} /> : data ? <>
+    {!ordersOpen && (draft ? <Editor key={draft.slug || "new-product"} product={draft} onSaved={finish} onClose={() => setDraft(null)}
+      demo={demo} stockOnly={stockOnly} initialColour={initialColour} dirty={dirty} onEdited={() => setDirty(true)} /> : data ? <>
       {data.alerts.length > 0 && <details className={styles.options}>
         <summary>Stock to review ({data.alerts.length})</summary>
         <ul className={styles.list}>{data.alerts.map(a => <li key={[a.slug,a.size,a.colour].join("/")}>

@@ -16,16 +16,20 @@
 }
 .page h1 {
   font-size: clamp(2.8rem, 6vw, 5rem);
+  letter-spacing: -.04em;
   margin: 0 0 3rem;
 }
 .page h2 {
   font-size: 1.7rem;
+  letter-spacing: -.025em;
   margin: 0 0 1.5rem;
 }
 .count { margin-left: .5rem; font: .85rem/1.4 var(--font-text); color: #615b54; white-space: nowrap; }
 .controls { display: flex; gap: .15rem 1rem; align-items: center; flex-wrap: wrap; font-size: .82rem; }
 .controls select { padding: .25rem; min-width: 44px; min-height: 44px; border: 0; color: inherit; font: inherit; background: transparent; cursor: pointer; }
-.controls button { min-height: 44px; }
+.controls button, .undo button { min-height: 44px; }
+.undo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 36rem; border-block: 1px solid #d9d5cf; padding-block: .25rem; margin: 0 0 1.25rem; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.undo button { flex: none; min-width: 44px; }
 .controls :disabled { opacity: .6; cursor: default; }
 .items li > span:last-child { overflow-wrap: anywhere; max-width: 36%; }
 .items li:focus-within { border-color: #655849; }
@@ -59,6 +63,7 @@
 .items li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .items li {
   align-items: center;
+  font-variant-numeric: tabular-nums;
   gap: .75rem;
   border-top: 1px solid #d9d5cf;
   padding: 1rem 0;
@@ -82,7 +87,12 @@
 }
 .total {
   margin: 1rem 0;
+  font-variant-numeric: tabular-nums;
 }
+.items + .total { border-top: 1px solid #d9d5cf; padding-top: 1.25rem; }
+.notice { padding: clamp(1.5rem, 3vw, 2.75rem); background: #f5f3ed; }
+.notice p { text-wrap: pretty; line-height: 1.7; }
+.notice a, .grid > section > a, .empty a { display: inline-flex; align-items: center; min-height: 44px; }
 .form {
   display: grid;
   gap: 1rem;
@@ -161,15 +171,21 @@
     padding: 3rem 1.25rem;
   }
   .page h1 {
-    margin-bottom: 2rem;
+    margin-bottom: 1.7rem;
   }
   .items li {
     gap: 0.75rem;
   }
+  .notice { padding: 1.5rem 1.25rem .8rem; }
+  .notice p { margin-bottom: .5rem; }
+  .notice h2 { margin-bottom: .85rem; }
+  .controls { column-gap: .75rem; }
 }
 @media (min-width: 900px) and (min-height: 740px) {
   .grid > section:first-child:has(li:nth-child(-n+3)):not(:has(li:nth-child(4))) { position: sticky; top: 6rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .pay, .items li, .controls select { transition: background-color .18s ease, border-color .18s ease, opacity .18s ease; }
+  .undo { animation: restored .22s ease-out; }
+  @keyframes restored { from { opacity: 0; transform: translateY(-.3rem); } }
 }

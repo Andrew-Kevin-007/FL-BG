@@ -57,11 +57,48 @@
 .colours [aria-pressed=true] { font-weight: 600; }
 .options { border-top: 1px solid #c9c6be; margin-top: 1rem; }
 .options summary { cursor: pointer; padding: 1rem 0; }
-.page .editor form > .line { margin-top: .5rem; }
+.time { margin-top: .4rem; color: #595349; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.page button.remove { margin-block: .6rem; color: #803820; }
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 1rem;
+  padding-block: .65rem max(.65rem,env(safe-area-inset-bottom));
+  border-top: 1px solid #c9c6be;
+  background: #f7f6f3;
+}
+.actions .line { justify-content: flex-end; gap: .5rem 1rem; }
+.actions p { color: #595349; font-size: .84rem; line-height: 1.45; }
+.actions p:not(:empty) { margin-bottom: .45rem; }
+.actions .error { color: #803820; }
+.page .editor :where(input, textarea, select, summary, button) {
+  scroll-margin-block: 9.5rem;
+}
+.page button:disabled { cursor: default; }
+.page button.primary:active:not(:disabled) { background: #514b42; }
+.page :where(input, textarea, select):focus { border-color: #292721; }
+@media (prefers-reduced-motion: no-preference) {
+  .page :where(button, input, textarea, select) { transition: background-color .16s ease, border-color .16s ease; }
+  .editor { animation: enter .22s ease-out; }
+  @keyframes enter { from { opacity: .65; transform: translateY(4px); } }
+}
+@media (hover: hover) {
+  .page button.primary:hover:not(:disabled) { background: #413d35; }
+}
 @media(max-width: 640px) {
-  .fields { grid-template-columns: 1fr; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
   .sizes { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .page h1 { font-size: 2.2rem; }
   .editor { margin-inline: 0; }
   .page .primary { flex-grow: 1; }
+  .page .actions .line { gap: .4rem; }
+  .page .actions button { font-size: .875rem; }
+  .page .actions .primary { padding-inline: .6rem; }
+  .list li { gap: .45rem; }
+  .list .line { gap: .4rem; width: 100%; }
+  .page .list button { font-size: .875rem; padding-inline: .25rem; }
+}
+@media(max-height: 510px) {
+  .actions { position: static; }
 }

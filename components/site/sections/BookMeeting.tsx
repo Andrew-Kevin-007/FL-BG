@@ -4,6 +4,7 @@ import { getBookingUrl, partnershipEmail } from "@/lib/partnershipContact";
 import { enquiryMailbox } from "@/lib/email/subscriptions";
 import ContactForm from "@/components/help/ContactForm";
 import Link from "next/link";
+import Arrow from "@/components/ui/Arrow";
 import s from "./sections.module.css";
 
 export default function BookMeeting() {
@@ -28,7 +29,7 @@ export default function BookMeeting() {
           <h1 id="page-heading" className={s.headline}>
             {available ? CONTACT.headline : "How can we help?"}
           </h1>
-          <p className={s.heroLede}>{available ? CONTACT.lede : "For an existing order, use the contact details on your invoice and include the order reference. Online enquiries are closed during this preview."}</p>
+          <p className={s.heroLede}>{available ? CONTACT.lede : "Online enquiries are closed during the preview. For an existing order, contact the seller on your invoice and include your order number."}</p>
           {contacts.length > 0 && <ul className={s.contactList}>
             {contacts.map((c) => (
               <li key={c.label}>
@@ -41,9 +42,10 @@ export default function BookMeeting() {
           </ul>}
           {mailbox && <ContactForm />}
           <nav className={s.helpLinks} aria-label="Customer care">
-            <Link href="/journal#material-care">Measuring a shirt</Link>
-            <Link href="/shop/help/delivery-returns">Delivery and returns</Link>
-            <Link href="/shop/help">Help and FAQs</Link>
+            <Link href="/journal#material-care">How to measure a shirt <Arrow diagonal /></Link>
+            <Link href="/partnerships#enquire">Plan a uniform order <Arrow diagonal /></Link>
+            <Link href="/shop/help/delivery-returns">Delivery and returns <Arrow diagonal /></Link>
+            <Link href="/shop/help">Help and FAQs <Arrow diagonal /></Link>
           </nav>
           {BRAND.profilePdf && (
             <p className={s.profileLink}>

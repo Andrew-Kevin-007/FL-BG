@@ -16,6 +16,7 @@ async function submit(action: string, payload: object = {}) {
 // Remove the desk from an expired tab even if the network is offline.
 export function OwnerSessionGuard({ expiresAt, children }: { expiresAt: number; children: ReactNode }) {
   const [locked, setLocked] = useState(false);
+  const [ending, setEnding] = useState(false);
   useEffect(() => {
     function lock() { setLocked(true); }
     if (locked) return;
@@ -38,6 +39,7 @@ export function OwnerSessionGuard({ expiresAt, children }: { expiresAt: number; 
     }
     function restore(event: PageTransitionEvent) { if (event.persisted) lock(); }
     const timer = window.setTimeout(lock, Math.max(0, expiresAt - Date.now()));
+    const warning = window.setTimeout(() => setEnding(true), Math.max(0, expiresAt - Date.now() - 120_000));
     const interval = window.setInterval(checkAccess, 60_000);
     const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel("blossom-auth") : null;
     channel?.addEventListener("message", lock);
@@ -46,13 +48,17 @@ export function OwnerSessionGuard({ expiresAt, children }: { expiresAt: number; 
     return () => {
       stopped = true;
       window.clearTimeout(timer);
+      window.clearTimeout(warning);
       window.clearInterval(interval);
       channel?.close();
       window.removeEventListener("pageshow", restore);
       document.removeEventListener("visibilitychange", checkAccess);
     };
   }, [expiresAt, locked]);
-  if (!locked) return children;
+  if (!locked) return <>
+    {ending && <p className={styles.warning} role="alert">Less than two minutes left. Save your work before the desk locks.</p>}
+    {children}
+  </>;
   return <main id="mainContent" className={styles.page}>
     <h1>Collection desk locked</h1>
     <p>Check your connection and reopen the desk. You may need to sign in again.</p>
@@ -67,12 +73,13 @@ function notifyTabs() {
   channel.close();
 }
 
-export function SignOut() {
+export function SignOut({ unsaved, onSignedOut }: { unsaved?: boolean; onSignedOut?: () => void }) {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   return <div><button className={styles.textButton} disabled={busy} type="button" onClick={async () => {
+    if (unsaved && !window.confirm("Sign out and discard your unsaved changes?")) return;
     setBusy(true);
-    try { await submit("logout"); notifyTabs(); window.location.reload(); }
+    try { await submit("logout"); onSignedOut?.(); notifyTabs(); window.location.reload(); }
     catch { setBusy(false); setNotice("Sign-out could not finish. Please try again."); }
   }}>Sign out</button><p role="status">{notice}</p></div>;
 }

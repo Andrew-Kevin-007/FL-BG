@@ -4,6 +4,7 @@ import { BRAND } from "@/lib/brand";
 import { enquiryMailbox } from "@/lib/email/subscriptions";
 import { INSTITUTIONS, PARTNERS } from "@/lib/content/site";
 import { getBookingUrl, partnershipEmail } from "@/lib/partnershipContact";
+import EnquiryOutline from "./EnquiryOutline";
 import styles from "./partnerships.module.css";
 
 export const metadata = pageMetadata("/partnerships", "Uniforms and partnerships",
@@ -87,6 +88,7 @@ export default function PartnershipsPage() {
       <section id="enquire" className={styles.enquiry} aria-labelledby="enquiry-title">
         <h2 id="enquiry-title" className={styles.title}>{PARTNERS.enquiryTitle}</h2>
         <p>{enquiryText}</p>
+        <EnquiryOutline />
         <div className={styles.enquiryLinks}>
           {bookingUrl
             ? <a href={bookingUrl.href} className={styles.link}>Book a meeting</a>
@@ -96,6 +98,7 @@ export default function PartnershipsPage() {
             : contactable && <Link href="/contact" className={styles.link}>Contact Blossom</Link>}
           <Link href="/journal#uniform-sample" className={styles.link}>How to check a sample</Link>
         </div>
+        {!contactable && !partnershipEmail && !bookingUrl && <p className={styles.pending}>Online enquiries are closed during this preview. You can still save the outline for your team.</p>}
       </section>
     </main>
   );
